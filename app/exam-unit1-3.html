@@ -175,6 +175,11 @@ img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
 .t4-row3{grid-template-columns:repeat(3,1fr);}
 .t4-row2{grid-template-columns:repeat(2,1fr);max-width:600px;}
 .bracket.wide{min-width:120px;font-size:27px;padding:2px 10px;}
+
+/* ── 三题图选项同格 ── */
+.fig-br-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px;margin:8px auto;}
+.fig-br-row3 .fig-br-cell img{height:130px;object-fit:contain;}
+.fig-br-row3 .abc{font-size:23px;padding:2px 6px;}
 </style>
 </head>
 <body>
@@ -323,9 +328,8 @@ function renderListenAll(){
   h += `<div class="paper"><div class="ptitle">三、听录音，选出与所听内容相符的选项。每小题听两遍。</div></div>` +
   [1,2,3,4,5].map(n=>`<div class="q-block">
     <div class="qline"><b>${n}.</b></div>
-    <img class="fig-img" src="${AS}t3-${n}.jpg" alt="第三题${n}小题图">
-    <div class="abc-row">` +
-    ["A","B","C"].map((L,i)=>`<span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span>`).join("") +
+    <div class="fig-br-row3">` +
+    ["A","B","C"].map((L,i)=>`<div class="fig-br-cell"><img src="${AS}t3-${n}-${i+1}.jpg" alt="第三题${n}${L}"><span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span></div>`).join("") +
     `</div></div>`).join("");
 
   /* 四、听音判断 */
