@@ -148,6 +148,16 @@ img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
 .fig-br-cell{background:#fffdf7;border:1px solid #ece5d2;border-radius:12px;padding:8px 6px;text-align:center;box-shadow:0 2px 8px rgba(30,40,60,.07);}
 .fig-br-cell img{width:100%;border-radius:8px;display:block;}
 .fig-br-cell .bracket{display:inline-block;margin-top:8px;font-size:26px;}
+
+/* ── 首页 ── */
+.home{max-width:900px;margin:0 auto;padding:10px 16px 40px;}
+.home-head{text-align:center;margin:26px 0 10px;}
+.home-head h1{font-size:22px;line-height:1.7;color:#1d2b3f;margin:0 0 6px;}
+.home-head p{font-size:15px;color:#8a97a8;margin:0;}
+.mode-cards{display:flex;gap:22px;justify-content:center;align-items:stretch;margin:26px 0 10px;flex-wrap:wrap;}
+.mode-card{flex:1;min-width:250px;max-width:340px;padding:20px 24px;font-size:20px;font-weight:800;color:#1d2b3f;background:#fffdf7;border:2px solid #e0d8c4;border-radius:16px;cursor:pointer;box-shadow:0 3px 14px rgba(30,40,60,.10);transition:all .15s;line-height:1.8;}
+.mode-card small{display:block;font-size:14px;font-weight:600;color:#8a97a8;margin-top:4px;}
+.mode-card:hover{transform:translateY(-3px);border-color:#e4b54c;box-shadow:0 6px 18px rgba(30,40,60,.14);}
 </style>
 </head>
 <body>
@@ -371,7 +381,7 @@ function renderHome(){
   document.getElementById("nav").style.display = "none";
   app.innerHTML = `<div class="home">
     <div class="home-head">
-      <h1 style="font-size:30px;line-height:1.6">2026—2027 学年度第一学期小学英语三年级上册<br>Unit1——Unit3 单元主题学习成果展示</h1>
+      <h1>2026—2027 学年度第一学期小学英语三年级上册<br>Unit1——Unit3 单元主题学习成果展示</h1>
       <p>整卷上屏 · 可作答可讲评</p>
     </div>
     <div class="mode-cards">
