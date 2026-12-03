@@ -563,7 +563,7 @@ function renderTeacherRiddle(){
 function step(d){
   const S = secAt(sec);
   const single = (S === ORDER || S === FLIP || S === DIALOG);
-  if (single){ nextSec(1); return; }
+  if (single){ nextSec(d); return; }
   const n = S.items ? S.items.length : 1;
   item += d;
   if (item < 0){ nextSec(-1); return; }
