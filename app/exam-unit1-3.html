@@ -119,8 +119,8 @@
 <script>
 /* ═══ 音频约定：assets/u1.mp3 ~ u5.mp3 = 听力第一~五大题录音，上传即生效 ═══ */
 function playAudio(n){
-  const a = new Audio("assets/u" + n + ".mp3");
-  a.play().catch(()=>toast("🎧 还没收到第 " + n + " 大题录音——把 u" + n + ".mp3 传到 assets 文件夹即可在线播放"));
+  const a = new Audio("assets/listen.mp3");
+  a.play().catch(()=>toast("🎧 录音加载中，请稍候再点"));
 }
 function toast(t){
   const d = document.createElement("div"); d.className = "toast"; d.textContent = t;
@@ -225,7 +225,7 @@ function renderHome(){
       <div class="mode-btn" onclick="startMode('teacher')"><div class="em">🏫</div>
         <div class="nm">老师讲评</div><div class="ds">大屏互动订正<br>揭晓彩带 · 抢答计时 · 朗读</div></div>
     </div>
-    <div class="audio-note">🎧 听力音频槽：assets/u1.mp3 ~ u5.mp3 对应听力第一~五大题，上传后点各页「播放录音」按钮即可全班听。</div>
+    <div class="audio-note">🎧 听力录音已上线：一份完整录音（一~五大题连播，约 4 分半），各听力页「播放」按钮即可全班听。</div>
     <div class="backlink"><span class="lk" onclick="location.href='../'">← 返回应用平台</span></div>`;
 }
 function startMode(m){ mode = m; sec = 0; item = 0; view = "sec";
@@ -285,7 +285,7 @@ function renderStudentListen5(){
   let h = `<div class="pbar"><i style="width:${Math.round((visited.size)/totalSections()*100)}%"></i></div>
     <div class="sec-head"><div class="badge">五 · 选答语 ${item+1}/3</div><div class="hint">🎧 先听录音再选</div></div>`
     + paperHead(LISTEN5, " · 第 " + (item+1) + " 小题")
-    + `<div class="inter"><button class="audio-btn" onclick="playAudio(5)">▶ 播放录音 u5.mp3</button>
+    + `<div class="inter"><button class="audio-btn" onclick="playAudio(5)">▶ 播放完整听力录音（一~五大题连播）</button>
     <div class="qtext">${it.q}</div><div class="opts one">`;
   it.opts.forEach((o,i)=>{
     h += `<div class="opt ${ansListen5[item]===i?"picked":""}" onclick="ansListen5[${item}]=${i};render()">${o}</div>`;
@@ -448,7 +448,7 @@ function renderTeacherListen5(){
   app.innerHTML = `<div class="sec-head"><div class="badge">五 · 选答语 ${item+1}/3</div><div class="hint">${LISTEN5.hint}</div></div>`
     + paperHead(LISTEN5, " · 第 " + (item+1) + " 小题")
     + `<div class="inter"><div class="ititle">🎯 互动区 · 宣布答案后点选项点亮</div>
-    <button class="audio-btn" onclick="playAudio(5)">▶ 播放录音 u5.mp3</button>
+    <button class="audio-btn" onclick="playAudio(5)">▶ 播放完整听力录音（一~五大题连播）</button>
     <div class="qtext">${it.q}</div><div class="opts one">`;
   it.opts.forEach((o,i)=>{ h_ = `<div class="opt" id="c${i}" onclick="lit(${i})">${o}</div>`; app.innerHTML += ""; });
   /* 逐个追加 */
@@ -457,7 +457,7 @@ function renderTeacherListen5(){
   app.innerHTML = `<div class="sec-head"><div class="badge">五 · 选答语 ${item+1}/3</div><div class="hint">${LISTEN5.hint}</div></div>`
     + paperHead(LISTEN5, " · 第 " + (item+1) + " 小题")
     + `<div class="inter"><div class="ititle">🎯 互动区 · 宣布答案后点选项点亮</div>
-    <button class="audio-btn" onclick="playAudio(5)">▶ 播放录音 u5.mp3</button>
+    <button class="audio-btn" onclick="playAudio(5)">▶ 播放完整听力录音（一~五大题连播）</button>
     <div class="qtext">${it.q}</div><div class="opts one">${optsHtml}</div>
     <div style="margin-top:14px"><button class="mini-btn" onclick="document.getElementById('ex').classList.add('show')">💡 提示</button></div>
     <div class="explain" id="ex">${it.tip}</div></div>`;
