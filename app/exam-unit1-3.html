@@ -122,17 +122,31 @@ function playAudio(n){
   const a = new Audio("/exam/assets/listen.mp3");
   a.play().catch(()=>toast("🎧 录音加载中，请稍候再点"));
 }
+function circLetter(q, li){
+  const me = document.getElementById("lt-" + q + "-" + li);
+  const was = me.classList.contains("circled");
+  me.parentElement.querySelectorAll(".letter").forEach(b=>b.classList.remove("circled"));
+  if (!was) me.classList.add("circled");
+}
 function toast(t){
   const d = document.createElement("div"); d.className = "toast"; d.textContent = t;
   document.body.appendChild(d); setTimeout(()=>d.remove(), 2600);
 }
 
+/* ── 圈字母版式 ── */
+.part-title{font-size:26px;font-weight:800;text-align:center;letter-spacing:8px;margin:6px 0 2px;color:#1d2b3f;}
+.letter-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 48px;max-width:780px;margin:18px auto 8px;}
+.letter-row{display:flex;align-items:center;gap:6px;font-size:30px;padding:4px 0;}
+.letter-row .qn{font-size:24px;color:#5F7188;min-width:36px;font-weight:700;}
+.letter{display:inline-block;min-width:78px;text-align:center;padding:6px 10px;cursor:pointer;font-family:Georgia,"Times New Roman",serif;font-size:34px;color:#1d2b3f;border-radius:12px;position:relative;transition:background .15s;user-select:none;}
+.letter:hover{background:#f2ede1;}
+.letter.circled::after{content:"";position:absolute;inset:-3px -9px;border:3px solid #d64545;border-radius:50%;pointer-events:none;}
+
 /* ═══ 试卷数据 ═══ */
 const LISTEN = [
-  { name:"一、听音圈字母", stem:"Listen and circle.（听录音，圈出你听到的字母）", zn:"共 5 小题",
-    hint:"🎧 放录音 → 学生卷上圈 → 老师点图块记录：灰→绿(对)→红(错)→灰",
-    figures:["🔈","🔈","🔈","🔈","🔈"], labels:["第 1 题","第 2 题","第 3 题","第 4 题","第 5 题"],
-    note:"原卷此处为字母卡图案——大屏以喇叭块示意。" },
+  { name:"听力部分 · 一、听录音圈字母", stem:"一、听录音，圈出你所听到的字母，每小题听两遍。", zn:"共 6 小题",
+    hint:"🎧 放录音 → 点字母出圈（每小题只圈一个，再点可换）",
+    letters:[["Ee","Ff","Dd"],["Bb","Dd","Ee"],["Aa","Cc","Bb"],["Bb","Gg","Ff"],["Gg","Aa","Cc"],["Dd","Ee","Aa"]] },
   { name:"二、听音标号", stem:"Listen and number.（听录音，按顺序给图片标号）", zn:"共 6 小题",
     hint:"放录音 → 学生标号 → 点图块记录对错",
     figures:["🖼","🖼","🖼","🖼","🖼","🖼"], labels:["图 1","图 2","图 3","图 4","图 5","图 6"],
@@ -265,6 +279,15 @@ function renderStudent(){
   document.getElementById("prog").textContent = `${sec+1}/${totalSections()}`;
   const done = visited.size, total = totalSections();
   const head = `<div class="pbar"><i style="width:${Math.round(done/total*100)}%"></i></div>`;
+  if (S.letters){ /* 一、圈字母：原版式+点字母出圈（单选） */
+    const rows = S.letters.map((g,q)=>`<div class="letter-row"><b class="qn">${q+1}.</b>${g.map((L,li)=>`<span class="letter" id="lt-${q}-${li}" onclick="circLetter(${q},${li})">${L}</span>`).join("")}</div>`).join("");
+    app.innerHTML = head + `<div class="part-title">听力部分</div>`
+      + `<div class="sec-head"><div class="badge">${S.name}</div><div class="hint">🎧 ${S.hint}</div></div>`
+      + paperHead(S)
+      + `<div class="inter"><button class="audio-btn" onclick="playAudio(1)">▶ 播放完整听力录音（一~五大题连播）</button>`
+      + `<div class="letter-grid">${rows}</div></div>`;
+    return;
+  }
   if (S.figures){ /* 听力一~四：听音不作答 */
     app.innerHTML = head + `<div class="sec-head"><div class="badge">${S.name}</div><div class="hint">🎧 点播放录音，全班一起听；答案等老师讲评时核对</div></div>`
       + paperHead(S) + `<div class="inter"><div class="ititle">🎧 听力第 ${LISTEN.indexOf(S)+1} 段</div>
