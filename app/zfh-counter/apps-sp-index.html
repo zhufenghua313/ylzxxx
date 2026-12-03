@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>视频提取器</title>
+<style>
+body{font-family:system-ui;background:#f0f4f8;margin:0;padding:16px;display:flex;justify-content:center;min-height:100vh;box-sizing:border-box}
+.card{background:#fff;border-radius:14px;padding:24px 18px;box-shadow:0 4px 16px rgba(30,60,100,.12);width:min(94vw,520px);height:fit-content}
+h2{color:#1a4a8a;margin:0 0 4px;font-size:20px}
+.sub{color:#8899aa;font-size:13px;margin:0 0 16px}
+textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c8d6e5;border-radius:9px;font-size:15px;height:88px;resize:none}
+button{padding:12px;background:#1a4a8a;color:#fff;border:none;border-radius:9px;font-size:17px;width:100%;margin-top:12px;cursor:pointer}
+button:disabled{background:#9db4cc;cursor:default}
+#res{display:none;margin-top:16px;border-top:1px dashed #c8d6e5;padding-top:14px}
+#t{font-weight:600;color:#234;font-size:15px;line-height:1.5;margin:0 0 6px;word-break:break-all}
+#s{color:#8899aa;font-size:13px;margin:0 0 10px}
+video{width:100%;border-radius:10px;background:#000;max-height:44vh}
+.copy{background:#2e8b57}
+.dl{background:#1a4a8a}
+.row2{display:flex;gap:10px;margin-top:10px}
+.ghost{background:#fff;color:#1a4a8a;border:1.5px solid #b9ccdf;font-size:15px;padding:10px}
+.row2 .ghost{flex:1}
+#msg{color:#c0392b;font-size:14px;min-height:18px;margin:8px 0 0}
+.wxtip{display:none;color:#b06a00;font-size:13px;background:#fff7e0;border:1px solid #f5d98a;border-radius:9px;padding:10px 12px;margin:0 0 12px;line-height:1.6}
+</style>
+</head>
+<body>
+<!-- 主界面（公开使用；v3 2026-12-02：去地址框+下载按钮） -->
+<div class="card" id="main">
+  <div class="wxtip" id="wxtip">您正在微信里打开——点右上角 <b>⋯</b> 选<b>「在浏览器打开」</b>，才能用下载功能。</div>
+  <h2>视频提取器</h2>
+  <p class="sub">粘贴整段分享文本 → 提取 → 复制 / 下载（欢乐工具站）</p>
+  <textarea id="tx" placeholder="把视频的分享内容整段粘贴到这里…（长按输入框→粘贴）"></textarea>
+  <button id="go" onclick="doit()">提 取</button>
+  <p id="msg"></p>
+  <div id="res">
+    <p id="t"></p><p id="s"></p>
+    <video id="v" controls playsinline></video>
+    <button class="copy" id="cp" onclick="cp()">一键复制视频地址</button>
+    <button class="dl" id="dlb" onclick="dl()">⬇ 下载视频</button>
+    <div class="row2">
+      <button class="ghost" onclick="nextOne()">↩ 提取下一个</button>
+    </div>
+  </div>
+  <a class="ghost" href="/" style="text-decoration:none;display:block;text-align:center;margin-top:14px">🏠 返回工具站</a>
+</div>
+
+<script>
+var U = '', T = '';
+/* 微信内置浏览器识别——提示"在浏览器打开"才能下载 */
+(function(){
+  var ua = navigator.userAgent || '';
+  if (/MicroMessenger/i.test(ua)) { document.getElementById('wxtip').style.display='block'; }
+})();
+
+function doit(){
+  var t = document.getElementById('tx').value.trim();
+  var m = document.getElementById('msg'), go = document.getElementById('go');
+  m.textContent=''; if(!t){m.textContent='先粘贴点东西呀';return;}
+  go.disabled=true; go.textContent='提取中…';
+  /* v3.6 2026-12-02：节点抖动自动换路重试——CF 不同节点抓快手质量不一，
+     同节点重试没用（Worker 已试3回）；重新请求=有机会落到别的节点 */
+  var attempt = 0;
+  function tryOnce(){
+    fetch('/sp/api', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:t})})
+    .then(function(r){return r.json()})
+    .then(function(d){
+      if(!d.ok && d.retryable && attempt < 2){
+        attempt++;
+        go.disabled=true; go.textContent='网络抖，换路重试('+attempt+'/2)…';
+        setTimeout(tryOnce, 1200*attempt);
+        return;
+      }
+      go.disabled=false; go.textContent='提 取';
+      if(!d.ok){m.textContent=d.msg;return;}
+      U=d.url; T=d.title||'视频';
+      document.getElementById('res').style.display='block';
+      document.getElementById('t').textContent=T;
+      document.getElementById('s').textContent='大小 '+d.size;
+      document.getElementById('v').src=U;
+    }).catch(function(){
+      if(attempt < 2){attempt++; go.textContent='网络抖，换路重试('+attempt+'/2)…'; setTimeout(tryOnce, 1200*attempt); return;}
+      go.disabled=false; go.textContent='提 取'; m.textContent='网络出错，再点一次试试';
+    });
+  }
+  tryOnce();
+}
+
+function cp(){
+  if(!U)return;
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(U).then(ok);}
+  else{var i=document.createElement('input');i.value=U;document.body.appendChild(i);i.select();document.execCommand('copy');i.remove();ok();}
+  function ok(){var b=document.getElementById('cp');b.textContent='已复制√';setTimeout(function(){b.textContent='一键复制视频地址';},1600);}
+}
+
+function dl(){
+  if(!U)return;
+  /* 照文件分享站 v6.12 配方：Worker 中转下载（同源+网址带文件名）——APP 内置浏览器兼容性最好的方案 */
+  var name = (T||'视频').replace(/[\\/:*?"<>|#\s]+/g,' ').trim().slice(0,60) || '视频';
+  var a = document.createElement('a');
+  a.href = '/sp/dl/' + encodeURIComponent(name) + '.mp4?u=' + encodeURIComponent(U);
+  document.body.appendChild(a); a.click(); a.remove();
+}
+
+function nextOne(){
+  document.getElementById('res').style.display='none';
+  document.getElementById('tx').value='';
+  window.scrollTo({top:0, behavior:'smooth'});
+  document.getElementById('tx').focus();
+}
+</script>
+</body>
+</html>
