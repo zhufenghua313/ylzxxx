@@ -135,6 +135,13 @@ img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
 .optbox{border:1.5px solid #b9c4d4;border-radius:12px;padding:12px 18px;margin:12px auto;max-width:640px;font-size:20px;line-height:2;color:#3a4a5f;background:#fffdf7;}
 .note{font-size:15px;color:#8a97a8;text-align:center;margin:10px 0;}
 .ref-ans{color:#1a9e5c;font-weight:800;font-size:18px;}
+
+/* ── 听力播放器 ── */
+.player{max-width:640px;margin:14px auto;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:14px;padding:14px 20px;text-align:center;box-shadow:0 2px 12px rgba(30,40,60,.08);}
+.seek{height:12px;background:#e8e4d8;border-radius:6px;margin:12px 10px 6px;cursor:pointer;position:relative;overflow:hidden;}
+.seek:hover{height:14px;}
+.seek-fill{height:100%;width:0%;background:linear-gradient(90deg,#e4b54c,#d99f2b);border-radius:6px;transition:width .2s linear;}
+.ptime{font-size:14px;color:#8a97a8;font-variant-numeric:tabular-nums;}
 </style>
 </head>
 <body>
@@ -148,9 +155,35 @@ img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
 </div>
 <script>
 /* ═══ 音频：/exam/assets/listen.mp3 = 完整听力录音（一~五大题连播） ═══ */
-function playAudio(n){
-  const a = new Audio("/exam/assets/listen.mp3");
-  a.play().catch(()=>toast("🎧 录音加载中，请稍候再点"));
+let player = null, playTouched = false;
+function togglePlay(){
+  if (!player){
+    player = new Audio("/exam/assets/listen.mp3");
+    player.addEventListener("timeupdate", updBar);
+    player.addEventListener("ended", ()=>{ playTouched = false; updBar(); });
+    player.addEventListener("loadedmetadata", updBar);
+  }
+  if (player.paused){
+    player.play().then(()=>{ playTouched = true; updBar(); }).catch(()=>toast("🎧 录音加载中，请稍候再点"));
+  } else {
+    player.pause(); updBar();
+  }
+  setTimeout(updBar, 120);
+}
+function fmt(s){ if(!isFinite(s)) return "--:--"; s=Math.floor(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function updBar(){
+  const f = document.getElementById("seekFill"), t = document.getElementById("ptime"), b = document.getElementById("playBtn");
+  if (!f || !t) return;
+  const d = player ? player.duration : 0, c = player ? player.currentTime : 0;
+  f.style.width = (d ? Math.round(c/d*100) : 0) + "%";
+  t.textContent = fmt(c) + " / " + fmt(d);
+  if (b) b.textContent = (player && !player.paused && playTouched) ? "⏸ 暂停录音" : "▶ 播放完整听力录音（一~五大题连播）";
+}
+function seekBar(e){
+  if (!player || !isFinite(player.duration)) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  player.currentTime = Math.max(0, Math.min(0.999, (e.clientX - r.left)/r.width)) * player.duration;
+  updBar();
 }
 function toast(t){
   const d = document.createElement("div"); d.className = "toast"; d.textContent = t;
@@ -230,7 +263,11 @@ function renderListenAll(){
   visited.add(0);
   let h = `<div class="part-title">听力部分</div>
   <div class="sec-head"><div class="badge">听力一~五大题 · 同屏</div><div class="hint">🎧 播放完整录音 → 按原卷作答：点字母出圈、点括号/横线循环选择</div></div>
-  <div style="text-align:center;margin:14px 0"><button class="audio-btn" onclick="playAudio(1)">▶ 播放完整听力录音（一~五大题连播）</button></div>`;
+  <div class="player">
+    <button class="audio-btn" id="playBtn" onclick="togglePlay()">▶ 播放完整听力录音（一~五大题连播）</button>
+    <div class="seek" onclick="seekBar(event)"><div class="seek-fill" id="seekFill"></div></div>
+    <div class="ptime" id="ptime">0:00 / --:--</div>
+  </div>`;
 
   /* 一、圈字母 */
   h += `<div class="paper"><div class="ptitle">一、听录音，圈出你所听到的字母，每小题听两遍。</div></div>
