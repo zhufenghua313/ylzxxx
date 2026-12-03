@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>羊里中心小学 WorkBuddy 应用平台</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+    background: linear-gradient(160deg, #0d1b3e 0%, #12275c 55%, #0d1b3e 100%);
+    color: #e8ecf5; min-height: 100vh;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px 60px; }
+  header { text-align: center; margin-bottom: 46px; }
+  .badge {
+    display: inline-block; padding: 5px 16px; font-size: 13px; letter-spacing: 4px;
+    color: #f5c542; border: 1px solid rgba(245,197,66,.45); border-radius: 999px; margin-bottom: 18px;
+  }
+  h1 { font-size: 40px; font-weight: 800; letter-spacing: 2px; color: #fff; }
+  h1 .gold { color: #f5c542; }
+  .sub { margin-top: 14px; font-size: 15px; color: #9fb0d0; letter-spacing: 1px; }
+  .divider {
+    width: 72px; height: 4px; margin: 22px auto 0; border-radius: 2px;
+    background: linear-gradient(90deg, #f5c542, #4a7dff);
+  }
+  h2 {
+    font-size: 20px; color: #f5c542; margin: 38px 0 16px; padding-left: 12px;
+    border-left: 4px solid #f5c542; letter-spacing: 1px;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+  .card {
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
+    border-radius: 14px; padding: 20px 22px; transition: transform .18s, border-color .18s, background .18s;
+  }
+  .card:hover { transform: translateY(-3px); border-color: rgba(245,197,66,.55); background: rgba(255,255,255,.085); }
+  .card .name { font-size: 18px; font-weight: 700; color: #fff; margin-bottom: 6px; }
+  .card .name .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 9px; vertical-align: middle; }
+  .card .desc { font-size: 13.5px; color: #aebbd6; line-height: 1.7; }
+  .card a { color: #7da2ff; text-decoration: none; font-size: 13px; display: inline-block; margin-top: 10px; }
+  .card a:hover { color: #f5c542; }
+  .tag {
+    display: inline-block; font-size: 11px; padding: 2px 10px; margin: 8px 6px 0 0;
+    border-radius: 999px; background: rgba(245,197,66,.14); color: #f5c542;
+  }
+  footer {
+    text-align: center; margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid rgba(255,255,255,.1); font-size: 13px; color: #7f8db0; letter-spacing: 1px;
+  }
+  footer b { color: #f5c542; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="badge">WORKBUDDY · AI 赋能乡村教育</div>
+    <h1>羊里中心小学 <span class="gold">WorkBuddy</span> 应用平台</h1>
+    <div class="sub">教师 AI 应用成果与教学工具 · 欢乐每一天 Happy Every Day</div>
+    <div class="divider"></div>
+  </header>
+
+  <h2>教学应用工具</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#f5c542"></span>欢乐搜索</div>
+      <div class="desc">学习资源聚合搜索：网盘资源、图片素材一站直达，帮老师和学生快速找到教学材料。</div>
+      <a href="https://afcc.cc" target="_blank">打开 → afcc.cc</a><span class="tag">在线可用</span><span class="tag">源码：app/afcc-search</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#f5c542"></span>欢乐工具站</div>
+      <div class="desc">教师日常小工具集合：格式转换、编码查询、文件处理等，随手即用。</div>
+      <a href="https://tl.efcc.cc" target="_blank">打开 → tl.efcc.cc</a><span class="tag">在线可用</span><span class="tag">源码：app/tl-tools</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#f5c542"></span>校园资源转发</div>
+      <div class="desc">教学资源转发服务：大文件与课件的高速分发通道。</div>
+      <a href="https://tv.efcc.cc" target="_blank">打开 → tv.efcc.cc</a><span class="tag">在线可用</span><span class="tag">源码：app/tv-relay</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#f5c542"></span>校园站点计数器</div>
+      <div class="desc">自研轻量访问统计组件：无 cookie、无第三方依赖，为校园各站点提供浏览量统计。</div>
+      <span class="tag">源码：app/zfh-counter</span>
+    </div>
+  </div>
+
+  <h2>教学资源</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#4a7dff"></span>在线教育资源站</div>
+      <div class="desc">课件下载、儿童成长故事、学习编程、科技启智思维等 20 余个教育栏目，学生与家长随时访问。</div>
+      <a href="https://www.hlchina.cn" target="_blank">打开 → hlchina.cn</a><span class="tag">正式上线</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#4a7dff"></span>信息科技课件与练习</div>
+      <div class="desc">小学信息科技课件、单元练习卷等教学资源，AI 辅助制作，课堂实际使用中。</div>
+      <a href="https://www.hlchina.cn/课件下载/" target="_blank">课件下载栏目 →</a><span class="tag">持续更新</span>
+    </div>
+  </div>
+
+  <h2>WorkBuddy 参赛作品</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#8fd14f"></span>AI 辅助课件制作</div>
+      <div class="desc">四年级《记录时间学问大》：教师主导 + AI 辅助的双版课件工作流。</div><span class="tag">课件类</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#8fd14f"></span>乡村教师 AI 办公工作流</div>
+      <div class="desc">网站、表格、文稿三大场景：AI 让乡村教师日常提效十倍。</div><span class="tag">办公提效类</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#8fd14f"></span>AI 辅助教学设计</div>
+      <div class="desc">五年级《奖品数量好计算》：课标四维素养逐条落实的 AI 备课模板。</div><span class="tag">教学设计类</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#8fd14f"></span>AI 辅助命题</div>
+      <div class="desc">五年级第二单元练习卷：30 分钟出卷，难度梯度可控，附答案。</div><span class="tag">试题类</span>
+    </div>
+    <div class="card">
+      <div class="name"><span class="dot" style="background:#8fd14f"></span>AI 辅助教研成果整理</div>
+      <div class="desc">教研组工作报告 + 16 页汇报文稿：一次整理、两种形态输出。</div><span class="tag">教研成果类</span>
+    </div>
+  </div>
+
+  <footer>
+    羊里中心小学 · <b>WorkBuddy 应用平台</b> · 信息科技组维护<br>
+    AI 时代，乡村学校的课堂也能有星辰大海 ✦
+  </footer>
+</div>
+</body>
+</html>
