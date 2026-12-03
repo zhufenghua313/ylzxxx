@@ -158,6 +158,17 @@ img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
 .mode-card{flex:1;min-width:250px;max-width:340px;padding:20px 24px;font-size:20px;font-weight:800;color:#1d2b3f;background:#fffdf7;border:2px solid #e0d8c4;border-radius:16px;cursor:pointer;box-shadow:0 3px 14px rgba(30,40,60,.10);transition:all .15s;line-height:1.8;}
 .mode-card small{display:block;font-size:14px;font-weight:600;color:#8a97a8;margin-top:4px;}
 .mode-card:hover{transform:translateY(-3px);border-color:#e4b54c;box-shadow:0 6px 18px rgba(30,40,60,.14);}
+
+
+/* ── 图块基础约束 ── */
+.fig-img{display:block;margin:14px auto;max-width:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 3px 12px rgba(30,40,60,.12);background:#fffdf7;padding:6px;border:1px solid #e7e2d3;}
+.q-block .fig-img{max-width:100%;}
+
+/* ── A（√）选项行 ── */
+.abc-row{display:flex;justify-content:space-around;max-width:760px;margin:8px auto 2px;}
+.abc{font-size:26px;font-weight:800;color:#1d2b3f;cursor:pointer;padding:4px 12px;border-radius:10px;letter-spacing:2px;}
+.abc:hover{background:#fdf3d8;}
+.abc .mark{color:#d64545;font-style:normal;font-weight:900;font-size:28px;}
 </style>
 </head>
 <body>
@@ -307,8 +318,8 @@ function renderListenAll(){
   [1,2,3,4,5].map(n=>`<div class="q-block">
     <div class="qline"><b>${n}.</b></div>
     <img class="fig-img" src="${AS}t3-${n}.jpg" alt="第三题${n}小题图">
-    <div class="opt-row">` +
-    ["A","B","C"].map((L,i)=>`<span class="opt${answers.t3[n-1]===i?" picked":""}" onclick="pick('t3',${n-1},${i})">${L}</span>`).join("") +
+    <div class="abc-row">` +
+    ["A","B","C"].map((L,i)=>`<span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span>`).join("") +
     `</div></div>`).join("");
 
   /* 四、听音判断 */
