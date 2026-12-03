@@ -154,7 +154,7 @@ const LISTEN5 = { name:"五、听音选答语", stem:"Listen and choose.（听�
   ]};
 const ORDER = { name:"六、对话排序", stem:"Read and order.（将对话排成通顺的一段话）", zn:"张芳和 Sandy 第一次见面 · 每空 1 分",
   sentences:["My name's Zhang Fang.","Nice to meet you, too.","Nice to meet you.","Hello! I'm Sandy. What's your name?"],
-  order:[4,1,3,2],
+  order:[2,4,3,1],
   explain:"完整对话：Sandy 先问好并询问名字 → Zhang Fang 报名字 → 互致 Nice to meet you。" };
 const FLIP = { name:"七、身体部位", stem:"Look and write.（看玩具熊图，填身体部位标号）", zn:"🧸 A-G 七个标注 · 每空 1 分",
   pairs:[["head","B"],["mouth","E"],["nose","D"],["ear","A"],["hand","F"],["eye","C"],["leg","G"]],
@@ -392,8 +392,9 @@ function renderStudentRiddle(){
 function renderResult(){
   document.getElementById("nav").style.display = "none";
   let score = 0, wrongs = [];
-  /* 六 */
-  ORDER.order.forEach((v,i)=>{ if (ansOrder[i] === v-1) score++; else wrongs.push("六·排序第"+(i+1)+"句：应为 ("+v+") "+ORDER.sentences[v-1]); });
+  /* 六：期望点击序列 = 由括号序号反推（第 k 个说的句子索引） */
+  const expOrd = []; ORDER.order.forEach((v,i)=>expOrd[v-1]=i);
+  ORDER.order.forEach((_,i)=>{ if (ansOrder[i] === expOrd[i]) score++; else wrongs.push("六·对话第"+(i+1)+"句应是原卷第 "+(expOrd[i]+1)+" 句："+ORDER.sentences[expOrd[i]]); });
   /* 七 */
   FLIP.pairs.forEach((p,i)=>{ if (ansFlip[i] === p[1]) score++; else wrongs.push("七·"+p[0]+" 应填 "+p[1]); });
   /* 八 */
@@ -403,7 +404,7 @@ function renderResult(){
   if (ansDialog["X"] === DIALOG.extraAns) score++; else wrongs.push("九·多余项 应选 "+DIALOG.pool[DIALOG.extraAns].split(".")[0]);
   /* 十 */
   RIDDLE.items.forEach((it,i)=>{ if (ansRiddle[i] === it.ans) score++; else wrongs.push("十·第"+(i+1)+"谜 应选 "+RIDDLE.animals[0][it.ans]); });
-  const total = 4+7+5+5+5;
+  const total = 4+7+6+5+5;
   if (score === total) cheer(30);
   app.innerHTML = `<div class="score-box"><div class="big">${score}<span> / ${total}</span></div>
     <p style="color:#5F7188;font-size:19px;margin:12px 0 20px">笔试部分得分（听力部分请和老师一起核对录音）</p>
