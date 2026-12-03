@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三年级英语 Unit 1-3 · 活试卷</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei",sans-serif; background:#f0f4fa; color:#1B2A4A; }
+  #app { max-width:1150px; margin:0 auto; padding:22px 30px 96px; }
+  .home-head { text-align:center; margin:26px 0 8px; }
+  .home-head h1 { font-size:36px; color:#14213D; }
+  .home-head p { color:#5F7188; font-size:18px; margin-top:8px; }
+  .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:760px; margin:30px auto; }
+  .mode-btn { background:#fff; border-radius:18px; padding:34px 24px; text-align:center; cursor:pointer;
+    border:3px solid #E8BC4F; box-shadow:0 4px 14px rgba(20,33,61,.08); transition:.15s; user-select:none; }
+  .mode-btn:hover { transform:translateY(-4px); box-shadow:0 8px 20px rgba(20,33,61,.15); }
+  .mode-btn .em { font-size:44px; }
+  .mode-btn .nm { font-size:24px; font-weight:bold; margin:10px 0 6px; color:#14213D; }
+  .mode-btn .ds { font-size:16px; color:#5F7188; line-height:1.5; }
+  .audio-note { background:#FFF8E6; border-left:6px solid #E8BC4F; padding:12px 18px; border-radius:10px;
+    font-size:15px; color:#6b5310; max-width:760px; margin:0 auto; line-height:1.7; }
+  .backlink { text-align:center; margin-top:22px; }
+  .backlink a, .backlink span.lk { color:#14213D; font-size:16px; cursor:pointer; text-decoration:underline; }
+  /* 进度 */
+  .pbar { background:#dfe6f0; border-radius:10px; height:14px; overflow:hidden; margin:8px 0 18px; }
+  .pbar i { display:block; height:100%; background:#E8BC4F; transition:.3s; }
+  /* 原题还原 */
+  .paper { background:#fff; border-radius:18px; padding:22px 28px; box-shadow:0 4px 16px rgba(20,33,61,.08); margin-bottom:14px; }
+  .paper .ptitle { font-size:24px; font-weight:bold; color:#14213D; margin-bottom:4px; }
+  .paper .pzn { color:#5F7188; font-size:17px; margin-bottom:12px; }
+  .paper .note { font-size:14px; color:#8a94a6; margin-top:10px; }
+  .audio-btn { display:inline-flex; align-items:center; gap:8px; background:#14213D; color:#E8BC4F;
+    border:none; border-radius:12px; padding:10px 22px; font-size:18px; font-weight:bold; cursor:pointer; margin:8px 0; }
+  .audio-btn:active { transform:scale(.96); }
+  /* 互动/作答区 */
+  .inter { background:#fff; border:3px dashed #E8BC4F; border-radius:18px; padding:18px 28px; }
+  .inter .ititle { font-size:16px; color:#8a6d1f; font-weight:bold; margin-bottom:12px; }
+  .qtext { font-size:28px; line-height:1.5; margin-bottom:8px; }
+  .qtext.en { font-weight:bold; }
+  .speak { display:inline-block; background:#14213D; color:#E8BC4F; border:none; border-radius:50%;
+    width:44px; height:44px; font-size:20px; cursor:pointer; vertical-align:middle; margin-left:10px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .opts.one { grid-template-columns:1fr; }
+  .opt { background:#f5f7fb; border:3px solid #dfe6f0; border-radius:14px; padding:14px 18px;
+    font-size:21px; cursor:pointer; transition:.15s; user-select:none; line-height:1.4; }
+  .opt:hover { border-color:#14213D; }
+  .opt.right { background:#e2f5e9; border-color:#2e9e5b; color:#1c7a40; font-weight:bold; }
+  .opt.wrong { background:#fdeaea; border-color:#d9534f; color:#a94442; animation:shake .35s; }
+  .opt.lit { background:#FFF3C9; border-color:#E8BC4F; color:#6b5310; font-weight:bold; }
+  .opt.picked { background:#14213D; color:#E8BC4F; border-color:#14213D; font-weight:bold; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .explain { margin-top:14px; background:#FFF8E6; border-left:6px solid #E8BC4F; padding:12px 16px;
+    border-radius:8px; font-size:18px; color:#6b5310; }
+  .tri-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:12px; }
+  .tri { background:#f5f7fb; border:3px solid #dfe6f0; border-radius:14px; min-height:100px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; transition:.15s; user-select:none; padding:10px; text-align:center; }
+  .tri .em { font-size:36px; }
+  .tri .lb { font-size:16px; color:#5F7188; }
+  .tri.ok { background:#e2f5e9; border-color:#2e9e5b; }
+  .tri.ok .lb { color:#1c7a40; font-weight:bold; }
+  .tri.no { background:#fdeaea; border-color:#d9534f; }
+  .tri.no .lb { color:#a94442; font-weight:bold; }
+  .ord-row { display:flex; align-items:center; gap:12px; font-size:23px; padding:10px 0; }
+  .ord-badge { min-width:52px; height:52px; border-radius:12px; background:#14213D; color:#E8BC4F;
+    display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:bold; cursor:pointer; transition:.2s; flex-shrink:0; }
+  .ord-badge.open { background:#e2f5e9; color:#1c7a40; border:3px solid #2e9e5b; }
+  .flip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-top:14px; }
+  .flip { background:#14213D; color:#E8BC4F; border-radius:14px; min-height:88px; display:flex; align-items:center;
+    justify-content:center; font-size:32px; font-weight:bold; cursor:pointer; transition:.2s; user-select:none; text-align:center; padding:10px; }
+  .flip .front { font-size:21px; color:#fff; }
+  .flip.open { background:#e2f5e9; color:#1c7a40; border:3px solid #2e9e5b; }
+  .dialog { font-size:22px; line-height:2; }
+  .dialog .who { color:#5F7188; font-size:17px; margin-right:8px; }
+  .blank { display:inline-block; min-width:56px; text-align:center; background:#14213D; color:#E8BC4F;
+    border-radius:8px; padding:2px 12px; cursor:pointer; font-weight:bold; }
+  .blank.open { background:#e2f5e9; color:#1c7a40; border:2px solid #2e9e5b; }
+  .pool-line { background:#f5f7fb; border-radius:12px; padding:10px 14px; font-size:18px; color:#5F7188; margin-bottom:6px; line-height:1.7; }
+  .sub-btns { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .sub-btn { background:#f5f7fb; border:2px solid #dfe6f0; border-radius:10px; padding:6px 14px; font-size:17px; cursor:pointer; }
+  .sub-btn.right { background:#e2f5e9; border-color:#2e9e5b; color:#1c7a40; font-weight:bold; }
+  .sub-btn.wrong { background:#fdeaea; border-color:#d9534f; animation:shake .35s; }
+  select.ans-sel { font-size:20px; padding:6px 12px; border-radius:10px; border:2px solid #14213D; font-family:inherit; }
+  /* 导航 */
+  #nav { position:fixed; bottom:0; left:0; right:0; background:#14213D; display:flex; align-items:center;
+    justify-content:center; gap:16px; padding:12px; z-index:50; }
+  #nav button { background:#E8BC4F; color:#14213D; border:none; border-radius:10px; padding:11px 24px;
+    font-size:18px; font-weight:bold; cursor:pointer; }
+  #nav button:disabled { opacity:.35; cursor:default; }
+  #nav .prog { color:#fff; font-size:17px; min-width:130px; text-align:center; }
+  #nav .ghost { background:transparent; color:#E8BC4F; border:2px solid #E8BC4F; }
+  #nav .timer-btn { background:#2e9e5b; color:#fff; }
+  #nav .timer-btn.run { background:#d9534f; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.5; } }
+  /* 结果 */
+  .score-box { text-align:center; background:#fff; border-radius:20px; padding:40px 20px; box-shadow:0 4px 16px rgba(20,33,61,.1); max-width:600px; margin:30px auto; }
+  .score-box .big { font-size:64px; font-weight:bold; color:#14213D; }
+  .score-box .big span { color:#E8BC4F; }
+  .wrong-list { text-align:left; background:#fff; border-radius:16px; padding:20px 26px; max-width:600px; margin:0 auto 20px; box-shadow:0 4px 14px rgba(20,33,61,.08); }
+  .wrong-list h3 { font-size:20px; margin-bottom:10px; color:#a94442; }
+  .wrong-list .witem { padding:8px 0; border-bottom:1px dashed #eee; font-size:17px; line-height:1.6; }
+  .confetti { position:fixed; top:-20px; z-index:99; font-size:26px; animation:fall 1.8s linear forwards; pointer-events:none; }
+  @keyframes fall { to { transform:translateY(105vh) rotate(720deg); opacity:.6; } }
+  .toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#14213D; color:#fff;
+    padding:12px 26px; border-radius:12px; font-size:17px; z-index:100; }
+  .dark-btn { background:#14213D;color:#E8BC4F;border:none;border-radius:10px;padding:10px 22px;font-size:17px;cursor:pointer; }
+  .mini-btn { background:#FFF8E6;color:#6b5310;border:2px solid #E8BC4F;border-radius:10px;padding:10px 22px;font-size:17px;cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="nav" style="display:none">
+  <button class="ghost" onclick="goHome()">🏠 首页</button>
+  <button class="timer-btn" id="timerBtn" onclick="toggleTimer()">⏱ 抢答 30 秒</button>
+  <button id="prevBtn" onclick="step(-1)">← 上题</button>
+  <div class="prog" id="prog"></div>
+  <button id="nextBtn" onclick="step(1)">下题 →</button>
+</div>
+<script>
+/* ═══ 音频约定：assets/u1.mp3 ~ u5.mp3 = 听力第一~五大题录音，上传即生效 ═══ */
+function playAudio(n){
+  const a = new Audio("assets/u" + n + ".mp3");
+  a.play().catch(()=>toast("🎧 还没收到第 " + n + " 大题录音——把 u" + n + ".mp3 传到 assets 文件夹即可在线播放"));
+}
+function toast(t){
+  const d = document.createElement("div"); d.className = "toast"; d.textContent = t;
+  document.body.appendChild(d); setTimeout(()=>d.remove(), 2600);
+}
+
+/* ═══ 试卷数据 ═══ */
+const LISTEN = [
+  { name:"一、听音圈字母", stem:"Listen and circle.（听录音，圈出你听到的字母）", zn:"共 5 小题",
+    hint:"🎧 放录音 → 学生卷上圈 → 老师点图块记录：灰→绿(对)→红(错)→灰",
+    figures:["🔈","🔈","🔈","🔈","🔈"], labels:["第 1 题","第 2 题","第 3 题","第 4 题","第 5 题"],
+    note:"原卷此处为字母卡图案——大屏以喇叭块示意。" },
+  { name:"二、听音标号", stem:"Listen and number.（听录音，按顺序给图片标号）", zn:"共 6 小题",
+    hint:"放录音 → 学生标号 → 点图块记录对错",
+    figures:["🖼","🖼","🖼","🖼","🖼","🖼"], labels:["图 1","图 2","图 3","图 4","图 5","图 6"],
+    note:"原卷为 6 幅情景图（打招呼/介绍/问名等）——以试卷原图为准。" },
+  { name:"三、听音选图", stem:"Listen and choose.（听录音，选出你听到的图）", zn:"共 2 小题",
+    hint:"第 1 题人物图、第 2 题身体部位图——学生喊 A/B/C，老师点块记录",
+    figures:["🙋 👨‍🏫 🧑‍🎓","🖐️ 👁️ 👄"], labels:["第 1 题（三个人物图）","第 2 题（手 / 眼 / 嘴）"],
+    note:"第 2 题原卷为手、眼、嘴三幅小图——图序以试卷原图为准。" },
+  { name:"四、听音判断", stem:"Listen and judge.（听录音，判断图片与录音是否相符 ✓ ✗）", zn:"共 4 小题",
+    hint:"放录音 → 学生打 ✓ ✗ → 点图块记录",
+    figures:["📷","📷","📷","📷"], labels:["第 1 题","第 2 题","第 3 题","第 4 题"],
+    note:"原卷为 4 幅情景图——大屏以图框示意。" },
+];
+const LISTEN5 = { name:"五、听音选答语", stem:"Listen and choose.（听问句，选出应答语）", zn:"共 3 小题",
+  items:[
+    { q:"第 1 题（问句以录音为准）", opts:["A. My name's Li Ming.","B. Let's play.","C. This is Li Lei."], tip:"若问 What's your name? → 选 A：问名字答名字。" },
+    { q:"第 2 题（问句以录音为准）", opts:["A. This is my friend.","B. Good morning.","C. I'm fine, thank you."], tip:"若问 How are you? → 选 C：问候答身体棒。" },
+    { q:"第 3 题（问句以录音为准）", opts:["A. Goodbye.","B. Nice to meet you, too.","C. Good morning."], tip:"若对方说 Nice to meet you → 选 B：必须带 too。" },
+  ]};
+const ORDER = { name:"六、对话排序", stem:"Read and order.（将对话排成通顺的一段话）", zn:"张芳和 Sandy 第一次见面 · 每空 1 分",
+  sentences:["My name's Zhang Fang.","Nice to meet you, too.","Nice to meet you.","Hello! I'm Sandy. What's your name?"],
+  order:[4,1,3,2],
+  explain:"完整对话：Sandy 先问好并询问名字 → Zhang Fang 报名字 → 互致 Nice to meet you。" };
+const FLIP = { name:"七、身体部位", stem:"Look and write.（看玩具熊图，填身体部位标号）", zn:"🧸 A-G 七个标注 · 每空 1 分",
+  pairs:[["head","B"],["mouth","E"],["nose","D"],["ear","A"],["hand","F"],["eye","C"],["leg","G"]],
+  explain:"A=耳朵 ear、B=头 head、C=眼 eye、D=鼻 nose、E=嘴 mouth、F=手 hand、G=腿 leg。" };
+const CHOICE = { name:"八、应答语选择", stem:"Read and choose.（为 Tom 选出合适的应答语）", zn:"共用选项框 A-F，一项多余 · 每小题 1 分",
+  pool:["A. I'm fine. Thank you.","B. Nice to meet you, too.","C. My name's Tom.","D. Good morning, GuoYang.","E. Good afternoon, Miss Zhang.","F. This is my arm."],
+  items:[
+    { q:"1. Good morning. I'm GuoYang.", speak:"Good morning. I'm GuoYang.", ans:3, ex:"早上好打招呼，回应同名同句式。" },
+    { q:"2. Nice to meet you.", speak:"Nice to meet you.", ans:1, ex:"初次见面回应：Nice to meet you, too.（too 不能少）" },
+    { q:"3. How are you?", speak:"How are you?", ans:0, ex:"问候身体 → I'm fine. Thank you." },
+    { q:"4. What's your name?", speak:"What's your name?", ans:2, ex:"问名字 → My name's Tom." },
+    { q:"5. Good afternoon, Tom.（老师对 Tom 说）", speak:"Good afternoon, Tom.", ans:4, ex:"下午好 → 原句回应 Good afternoon, Miss Zhang." },
+    { q:"6. 哪个选项是多余的？", ans:5, ex:"F. This is my arm. 跟打招呼无关——多余的它！" },
+  ]};
+const DIALOG = { name:"九、补全对话", stem:"Read and choose.（补全 Li Ming 和 Guo Yang 的对话）", zn:"选项 A-E，一项多余 · 每空 1 分",
+  pool:["A. Hi, I'm Guo Yang.","B. I'm fine. Thank you.","C. Nice to meet you.","D. He's our teacher.","E. Goodbye, Guo Yang."],
+  flow:[["Li Ming","Hi, I'm Li Ming."],["Guo Yang","__1__"],["Li Ming","__2__"],["Guo Yang","Nice to meet you, too."],
+    ["Li Ming","This is Mr. Wood. __3__"],["Guo Yang","How are you, Mr. Wood?"],["Mr Wood","__4__"]],
+  answers:{ "1":0, "2":2, "3":3, "4":1 },
+  extra:"⭐ 哪个选项用不上？", extraAns:4,
+  explain:"1=A 互通姓名；2=C 主动致意；3=D 介绍老师；4=B 回应问候。多余 E 道别语。" };
+const RIDDLE = { name:"十、猜谜语", stem:"Read and guess.（读谜语，猜动物）", zn:"A-E 五只动物，一项多余 · 每小题 1 分",
+  animals:[["A 🐼","B 🐦","C 🐘","D 🐰","E 🦘"]],
+  items:[
+    { q:"I have a long nose and big ears.", speak:"I have a long nose and big ears.", ans:2, ex:"长鼻子+大耳朵 = 大象 elephant" },
+    { q:"I have wings, I can fly.", speak:"I have wings, I can fly.", ans:1, ex:"有翅膀会飞 = 小鸟 bird" },
+    { q:"I have got a short tail and two long ears.", speak:"I have got a short tail and two long ears.", ans:3, ex:"短尾巴+两只长耳朵 = 兔子 rabbit" },
+    { q:"I have got a big head and two small ears.", speak:"I have got a big head and two small ears.", ans:0, ex:"大脑袋+小耳朵 = 熊猫 panda" },
+    { q:"哪个动物是多余的？", ans:4, ex:"袋鼠 kangaroo 没被猜到——多余的它！" },
+  ]};
+
+/* ═══ 状态 ═══ */
+let mode = "", view = "home", sec = 0, item = 0;
+const visited = new Set();
+const app = document.getElementById("app");
+let timerId = null, timerLeft = 0;
+/* 作答记录 */
+let ansOrder = [], ansFlip = {}, ansChoice = [], ansDialog = {}, ansRiddle = [], ansListen5 = [];
+
+function speak(t){ try { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang="en-US"; u.rate=.85; speechSynthesis.speak(u); } catch(e){} }
+function cheer(n){
+  const emo = ["🎉","⭐","✨","🎊"];
+  for (let i=0;i<(n||14);i++){ const s=document.createElement("div"); s.className="confetti";
+    s.textContent=emo[i%emo.length]; s.style.left=Math.random()*96+"vw"; s.style.animationDelay=Math.random()*.4+"s";
+    document.body.appendChild(s); setTimeout(()=>s.remove(),2400); }
+}
+function beep(){ try { const c=new (window.AudioContext||window.webkitAudioContext)(); const o=c.createOscillator(),g=c.createGain();
+  o.connect(g); g.connect(c.destination); o.frequency.value=880; g.gain.value=.3; o.start(); setTimeout(()=>{o.stop();c.close();},500);}catch(e){} }
+function toggleTimer(){
+  const btn = document.getElementById("timerBtn");
+  if (timerId){ clearInterval(timerId); timerId=null; btn.textContent="⏱ 抢答 30 秒"; btn.classList.remove("run"); return; }
+  timerLeft = 30; btn.classList.add("run");
+  const tick = ()=>{ btn.textContent = "⏱ " + timerLeft + " 秒";
+    if (timerLeft <= 0){ clearInterval(timerId); timerId=null; btn.textContent="⏱ 时间到！"; setTimeout(()=>{btn.textContent="⏱ 抢答 30 秒"; btn.classList.remove("run");},1800); beep(); cheer(8); return; }
+    timerLeft--; };
+  tick(); timerId = setInterval(tick,1000);
+}
+function stopTimer(){ if (timerId){ clearInterval(timerId); timerId=null; } const b=document.getElementById("timerBtn"); if(b){ b.textContent="⏱ 抢答 30 秒"; b.classList.remove("run"); } }
+
+/* ═══ 首页 ═══ */
+function renderHome(){
+  stopTimer(); document.getElementById("nav").style.display = "none";
+  app.innerHTML = `<div class="home-head"><h1>📄 三年级英语 Unit 1-3 · 活试卷</h1>
+    <p>单元主题学习成果展示 · 整卷上屏 · 可作答可讲评</p></div>
+    <div class="mode-grid">
+      <div class="mode-btn" onclick="startMode('student')"><div class="em">📝</div>
+        <div class="nm">学生作答</div><div class="ds">逐题点选作答<br>笔试自动判分 · 错题回顾</div></div>
+      <div class="mode-btn" onclick="startMode('teacher')"><div class="em">🏫</div>
+        <div class="nm">老师讲评</div><div class="ds">大屏互动订正<br>揭晓彩带 · 抢答计时 · 朗读</div></div>
+    </div>
+    <div class="audio-note">🎧 听力音频槽：assets/u1.mp3 ~ u5.mp3 对应听力第一~五大题，上传后点各页「播放录音」按钮即可全班听。</div>
+    <div class="backlink"><span class="lk" onclick="location.href='../'">← 返回应用平台</span></div>`;
+}
+function startMode(m){ mode = m; sec = 0; item = 0; view = "sec";
+  ansOrder=[]; ansFlip={}; ansChoice=[]; ansDialog={}; ansRiddle=[]; ansListen5=[];
+  visited.clear(); render(); }
+function goHome(){ view = "home"; render(); }
+
+/* ═══ 分发 ═══ */
+function render(){
+  stopTimer();
+  if (view === "home") return renderHome();
+  if (view === "result") return renderResult();
+  if (mode === "student") return renderStudent();
+  return renderTeacher();
+}
+function totalSections(){ return LISTEN.length + 1 + 4; } /* 一~四 + 五 + 六~十 */
+function secAt(i){ return i < LISTEN.length ? LISTEN[i] : (i === LISTEN.length ? LISTEN5 : [ORDER,FLIP,CHOICE,DIALOG,RIDDLE][i - LISTEN.length - 1]); }
+function nextSec(d){
+  sec += d;
+  if (sec < 0) sec = 0;
+  if (sec >= totalSections()){
+    if (mode === "student"){ view = "result"; render(); } else { view = "home"; render(); }
+    return;
+  }
+  item = 0; render();
+}
+function navOn(label){ document.getElementById("nav").style.display="flex"; document.getElementById("prog").textContent=label; }
+function paperHead(S, extra){
+  return `<div class="paper"><div class="ptitle">${S.stem}</div><div class="pzn">${S.zn}${extra||""}</div></div>`;
+}
+
+/* ═══ 学生作答模式 ═══ */
+function renderStudent(){
+  const S = secAt(sec);
+  visited.add(sec);
+  document.getElementById("nav").style.display="flex";
+  document.getElementById("prog").textContent = `${sec+1}/${totalSections()}`;
+  const done = visited.size, total = totalSections();
+  const head = `<div class="pbar"><i style="width:${Math.round(done/total*100)}%"></i></div>`;
+  if (S.figures){ /* 听力一~四：听音不作答 */
+    app.innerHTML = head + `<div class="sec-head"><div class="badge">${S.name}</div><div class="hint">🎧 点播放录音，全班一起听；答案等老师讲评时核对</div></div>`
+      + paperHead(S) + `<div class="inter"><div class="ititle">🎧 听力第 ${LISTEN.indexOf(S)+1} 段</div>
+      <button class="audio-btn" onclick="playAudio(${LISTEN.indexOf(S)+1})">▶ 播放录音 u${LISTEN.indexOf(S)+1}.mp3</button>
+      <div class="tri-grid">${S.figures.map((f,i)=>`<div class="tri"><div class="em">${f}</div><div class="lb">${S.labels[i]}</div></div>`).join("")}</div>
+      <div class="note">※ ${S.note}</div></div>`;
+    return;
+  }
+  if (S === LISTEN5) return renderStudentListen5();
+  if (S === ORDER) return renderStudentOrder();
+  if (S === FLIP) return renderStudentFlip();
+  if (S === CHOICE) return renderStudentChoice();
+  if (S === DIALOG) return renderStudentDialog();
+  if (S === RIDDLE) return renderStudentRiddle();
+}
+function renderStudentListen5(){
+  const it = LISTEN5.items[item];
+  let h = `<div class="pbar"><i style="width:${Math.round((visited.size)/totalSections()*100)}%"></i></div>
+    <div class="sec-head"><div class="badge">五 · 选答语 ${item+1}/3</div><div class="hint">🎧 先听录音再选</div></div>`
+    + paperHead(LISTEN5, " · 第 " + (item+1) + " 小题")
+    + `<div class="inter"><button class="audio-btn" onclick="playAudio(5)">▶ 播放录音 u5.mp3</button>
+    <div class="qtext">${it.q}</div><div class="opts one">`;
+  it.opts.forEach((o,i)=>{
+    h += `<div class="opt ${ansListen5[item]===i?"picked":""}" onclick="ansListen5[${item}]=${i};render()">${o}</div>`;
+  });
+  app.innerHTML = h + `</div></div>`;
+}
+function renderStudentOrder(){
+  const picked = ansOrder.length;
+  let h = `<div class="pbar"><i style="width:${Math.round((visited.size)/totalSections()*100)}%"></i></div>
+    <div class="sec-head"><div class="badge">六 · 对话排序</div><div class="hint">按正确顺序点击句子（点第 1 句、第 2 句……）</div></div>`
+    + paperHead(ORDER)
+    + `<div class="inter"><div class="ititle">已排 ${picked}/4 句 · 点错了点「重新排」</div>`;
+  ORDER.sentences.forEach((t,i)=>{
+    const idx = ansOrder.indexOf(i);
+    h += `<div class="ord-row"><div class="ord-badge ${idx>-1?"open":""}">${idx>-1?idx+1:"?"}</div>
+      <div style="flex:1;${idx>-1?"color:#1c7a40;font-weight:bold":""}">${t} <button class="speak" onclick="speak('${t.replace(/'/g,"\\'")}')">🔊</button></div>
+      <div class="mini-btn" style="padding:8px 14px" onclick="pickOrder(${i})">选它</div></div>`;
+  });
+  app.innerHTML = h + `<div class="sub-btns" style="margin-top:12px">
+    <button class="mini-btn" onclick="ansOrder=[];render()">🔄 重新排</button></div></div>`;
+}
+function pickOrder(i){
+  if (ansOrder.includes(i)) return;
+  ansOrder.push(i);
+  if (ansOrder.length === 4) cheer(10);
+  render();
+}
+function renderStudentFlip(){
+  let h = `<div class="pbar"><i style="width:${Math.round((visited.size)/totalSections()*100)}%"></i></div>
+    <div class="sec-head"><div class="badge">七 · 身体部位</div><div class="hint">看图选字母标号（对照卷面玩具熊 A-G）</div></div>`
+    + paperHead(FLIP) + `<div class="inter"><div style="text-align:center;font-size:54px">🧸</div><div class="tri-grid" style="margin-top:10px">`;
+  FLIP.pairs.forEach((p,i)=>{
+    h += `<div style="text-align:center;background:#f5f7fb;border-radius:12px;padding:12px">
+      <div style="font-size:22px;font-weight:bold;margin-bottom:8px">${p[0]}</div>
+      <select class="ans-sel" onchange="ansFlip[${i}]=this.value;checkFlip(${i},this)">
+        <option value="">选</option>${"ABCDEG".split("").map(x=>`<option ${ansFlip[i]===x?"selected":""}>${x}</option>`).join("")}
+      </select></div>`;
+  });
+  app.innerHTML = h + `</div><div class="explain" style="margin-top:14px">${FLIP.explain}</div></div>`;
+}
+function checkFlip(i, sel){
+  if (sel.value === FLIP.pairs[i][1]){ sel.style.borderColor = "#2e9e5b"; sel.style.background = "#e2f5e9"; cheer(4); }
+  else { sel.style.borderColor = "#d9534f"; sel.style.background = "#fdeaea"; }
+}
+function renderStudentChoice(){
+  const it = CHOICE.items[item];
+  const my = ansChoice[item];
+  let h = `<div class="pbar"><i style="width:${Math.round((visited.size)/totalSections()*100)}%"></i></div>
+    <div class="sec-head"><div class="badge">八 · 应答语 ${item+1}/6</div><div class="hint">点一个选项</div></div>`
+    + paperHead(CHOICE) + `<div class="inter"><div class="pool-line">选项框：${CHOICE.pool.join("　")}</div>
+    <div class="qtext en">${it.q}<button class="speak" onclick="speak('${(it.speak||it.q).replace(/'/g,"\\'")}')">🔊</button></div><div class="opts">`;
+  CHOICE.pool.forEach((o,i)=>{
+    let cls = "opt";
+    if (my !== undefined){ if (i === it.ans) cls += " right"; else if (i === my) cls += " wrong"; }
+    h += `<div class="${cls}" onclick="ansChoice[${item}]=${i};render()">${o}</div>`;
+  });
+  app.innerHTML = h + `</div>${my!==undefined?`<div class="explain">${it.ex}</div>`:""}</div>`;
+}
+function renderStudentDialog(){
+  let h = `<div class="pbar"><i style="width:${Math.round((visited.size)/totalSections()*100)}%"></i></div>
+    <div class="sec-head"><div class="badge">九 · 补全对话</div><div class="hint">每个空下面点选 A-E</div></div>`
+    + paperHead(DIALOG) + `<div class="inter"><div class="pool-line">${DIALOG.pool.join("　")}</div><div class="dialog">`;
+  DIALOG.flow.forEach(([who,txt])=>{
+    let t = txt;
+    if (/__(\\d)__/.test(txt)){
+      t = txt.replace(/__(\\d)__/, (m,n)=>`<span class="blank" style="cursor:default">${ansDialog[n]!==undefined?DIALOG.pool[ansDialog[n]].split(".")[0]+".":"("+n+")"}</span>`);
+    }
+    h += `<div><span class="who">${who}:</span>${t}`;
+    const mm = txt.match(/__(\\d)__/);
+    if (mm){
+      const n = mm[1];
+      h += `<div class="sub-btns">${DIALOG.pool.map((o,i)=>{
+        let cls = "sub-btn";
+        if (ansDialog[n] !== undefined){ if (i === DIALOG.answers[n]) cls += " right"; else if (i === ansDialog[n]) cls += " wrong"; }
+        return `<div class="${cls}" onclick="ansDialog['${n}']=${i};render()">${o.split(".")[0]}</div>`;
+      }).join("")}</div>`;
+    }
+    h += `</div>`;
+  });
+  h += `</div><div style="margin-top:16px;font-size:21px">${DIALOG.extra}
+    <div class="sub-btns">${DIALOG.pool.map((o,i)=>{
+      let cls = "sub-btn";
+      if (ansDialog["X"] !== undefined){ if (i === DIALOG.extraAns) cls += " right"; else if (i === ansDialog["X"]) cls += " wrong"; }
+      return `<div class="${cls}" onclick="ansDialog['X']=${i};render()">${o.split(".")[0]}</div>`;
+    }).join("")}</div></div>
+    <div class="explain" style="margin-top:14px">${DIALOG.explain}</div></div>`;
+  app.innerHTML = h;
+}
+function renderStudentRiddle(){
+  const it = RIDDLE.items[item];
+  const my = ansRiddle[item];
+  let h = `<div class="pbar"><i style="width:${Math.round((visited.size)/totalSections()*100)}%"></i></div>
+    <div class="sec-head"><div class="badge">十 · 猜谜语 ${item+1}/5</div><div class="hint">读谜语点动物</div></div>`
+    + paperHead(RIDDLE, " · 第 " + (item+1) + " 谜") + `<div class="inter">
+    <div class="qtext en">"${it.q}"<button class="speak" onclick="speak('${(it.speak||it.q).replace(/'/g,"\\'")}')">🔊</button></div>
+    <div class="opts" style="grid-template-columns:repeat(5,1fr)">`;
+  RIDDLE.animals[0].forEach((a,i)=>{
+    let cls = "opt";
+    if (my !== undefined){ if (i === it.ans) cls += " right"; else if (i === my) cls += " wrong"; }
+    h += `<div class="${cls}" style="text-align:center;font-size:38px;min-height:92px;display:flex;align-items:center;justify-content:center" onclick="ansRiddle[${item}]=${i};render()">${a}</div>`;
+  });
+  app.innerHTML = h + `</div>${my!==undefined?`<div class="explain">${it.ex}</div>`:""}</div>`;
+}
+function renderResult(){
+  document.getElementById("nav").style.display = "none";
+  let score = 0, wrongs = [];
+  /* 六 */
+  ORDER.order.forEach((v,i)=>{ if (ansOrder[i] === v-1) score++; else wrongs.push("六·排序第"+(i+1)+"句：应为 ("+v+") "+ORDER.sentences[v-1]); });
+  /* 七 */
+  FLIP.pairs.forEach((p,i)=>{ if (ansFlip[i] === p[1]) score++; else wrongs.push("七·"+p[0]+" 应填 "+p[1]); });
+  /* 八 */
+  CHOICE.items.forEach((it,i)=>{ if (ansChoice[i] === it.ans) score++; else wrongs.push("八·第"+(i+1)+"题 "+it.q.slice(0,26)+"… 应选 "+CHOICE.pool[it.ans].split(".")[0]); });
+  /* 九 */
+  Object.keys(DIALOG.answers).forEach(n=>{ if (ansDialog[n] === DIALOG.answers[n]) score++; else wrongs.push("九·第("+n+")空 应选 "+DIALOG.pool[DIALOG.answers[n]].split(".")[0]); });
+  if (ansDialog["X"] === DIALOG.extraAns) score++; else wrongs.push("九·多余项 应选 "+DIALOG.pool[DIALOG.extraAns].split(".")[0]);
+  /* 十 */
+  RIDDLE.items.forEach((it,i)=>{ if (ansRiddle[i] === it.ans) score++; else wrongs.push("十·第"+(i+1)+"谜 应选 "+RIDDLE.animals[0][it.ans]); });
+  const total = 4+7+5+5+5;
+  if (score === total) cheer(30);
+  app.innerHTML = `<div class="score-box"><div class="big">${score}<span> / ${total}</span></div>
+    <p style="color:#5F7188;font-size:19px;margin:12px 0 20px">笔试部分得分（听力部分请和老师一起核对录音）</p>
+    <button class="dark-btn" style="padding:12px 34px;font-size:19px" onclick="startMode('student')">再做一遍</button>
+    <button class="mini-btn" style="margin-left:12px;padding:12px 34px;font-size:19px" onclick="goHome()">回首页</button></div>
+    ${wrongs.length?`<div class="wrong-list"><h3>❌ 错题回顾（${wrongs.length} 处）</h3>
+    ${wrongs.map(w=>`<div class="witem">${w}</div>`).join("")}</div>`:""}
+    <div class="backlink"><span class="lk" onclick="location.href='../'">← 返回应用平台</span></div>`;
+}
+
+/* ═══ 老师讲评模式 ═══ */
+function renderTeacher(){
+  const S = secAt(sec);
+  visited.add(sec);
+  document.getElementById("nav").style.display="flex";
+  document.getElementById("prog").textContent = `${sec+1}/${totalSections()}`;
+  if (S.figures) return renderTeacherListen(S);
+  if (S === LISTEN5) return renderTeacherListen5();
+  if (S === ORDER) return renderTeacherOrder();
+  if (S === FLIP) return renderTeacherFlip();
+  if (S === CHOICE) return renderTeacherChoice();
+  if (S === DIALOG) return renderTeacherDialog();
+  if (S === RIDDLE) return renderTeacherRiddle();
+}
+function renderTeacherListen(S){
+  app.innerHTML = `<div class="sec-head"><div class="badge">${S.name}</div><div class="hint">${S.hint}</div></div>`
+    + paperHead(S) + `<div class="inter"><div class="ititle">🎯 互动区 · 听力第 ${LISTEN.indexOf(S)+1} 段</div>
+    <button class="audio-btn" onclick="playAudio(${LISTEN.indexOf(S)+1})">▶ 播放录音 u${LISTEN.indexOf(S)+1}.mp3</button>
+    <div class="tri-grid">${S.figures.map((f,i)=>`<div class="tri" id="t${i}" onclick="cycleTri(${i})"><div class="em">${f}</div><div class="lb">${S.labels[i]}</div></div>`).join("")}</div>
+    <div class="note">※ ${S.note}　操作：点块 灰→绿(对)→红(错)→灰</div></div>`;
+}
+function cycleTri(i){
+  const d = document.getElementById("t"+i); const st = d.className;
+  const lb = d.querySelector(".lb").textContent.replace(/ [✓✗]$/,"");
+  if (st.indexOf("ok")>-1){ d.className="tri no"; d.querySelector(".lb").textContent = lb + " ✗"; }
+  else if (st.indexOf("no")>-1){ d.className="tri"; d.querySelector(".lb").textContent = lb; }
+  else { d.className="tri ok"; d.querySelector(".lb").textContent = lb + " ✓"; cheer(5); }
+}
+function renderTeacherListen5(){
+  const it = LISTEN5.items[item];
+  app.innerHTML = `<div class="sec-head"><div class="badge">五 · 选答语 ${item+1}/3</div><div class="hint">${LISTEN5.hint}</div></div>`
+    + paperHead(LISTEN5, " · 第 " + (item+1) + " 小题")
+    + `<div class="inter"><div class="ititle">🎯 互动区 · 宣布答案后点选项点亮</div>
+    <button class="audio-btn" onclick="playAudio(5)">▶ 播放录音 u5.mp3</button>
+    <div class="qtext">${it.q}</div><div class="opts one">`;
+  it.opts.forEach((o,i)=>{ h_ = `<div class="opt" id="c${i}" onclick="lit(${i})">${o}</div>`; app.innerHTML += ""; });
+  /* 逐个追加 */
+  const optsHtml = it.opts.map((o,i)=>`<div class="opt" id="c${i}" onclick="lit(${i})">${o}</div>`).join("");
+  app.innerHTML = app.innerHTML.replace("__OPTS__","") ;
+  app.innerHTML = `<div class="sec-head"><div class="badge">五 · 选答语 ${item+1}/3</div><div class="hint">${LISTEN5.hint}</div></div>`
+    + paperHead(LISTEN5, " · 第 " + (item+1) + " 小题")
+    + `<div class="inter"><div class="ititle">🎯 互动区 · 宣布答案后点选项点亮</div>
+    <button class="audio-btn" onclick="playAudio(5)">▶ 播放录音 u5.mp3</button>
+    <div class="qtext">${it.q}</div><div class="opts one">${optsHtml}</div>
+    <div style="margin-top:14px"><button class="mini-btn" onclick="document.getElementById('ex').classList.add('show')">💡 提示</button></div>
+    <div class="explain" id="ex">${it.tip}</div></div>`;
+}
+function lit(i){
+  document.querySelectorAll(".opt").forEach(x=>x.classList.remove("lit"));
+  document.getElementById("c"+i).classList.add("lit");
+  cheer(6);
+}
+function renderTeacherOrder(){
+  let h = `<div class="sec-head"><div class="badge">六 · 对话排序</div><div class="hint">${ORDER.hint||"学生说顺序 → 点序号牌翻牌"}</div></div>`
+    + paperHead(ORDER) + `<div class="inter"><div class="ititle">🎯 互动区 · 点问号牌翻牌揭晓正确顺序</div>`;
+  ORDER.sentences.forEach((t,i)=>{
+    h += `<div class="ord-row"><div class="ord-badge" id="o${i}" onclick="openOrd(${i})">?</div>
+      <div>${i+1}. ${t} <button class="speak" onclick="speak('${t.replace(/'/g,"\\'")}')">🔊</button></div></div>`;
+  });
+  h += `<div class="explain" id="ex">${ORDER.explain}</div>
+    <div style="margin-top:14px"><button class="dark-btn" onclick="openAllOrd()">一键全揭晓</button>
+    <button class="mini-btn" style="margin-left:12px" onclick="document.getElementById('ex').classList.add('show')">看讲解</button></div></div>`;
+  app.innerHTML = h;
+}
+function openOrd(i){ const b=document.getElementById("o"+i); if(b.classList.contains("open"))return;
+  b.classList.add("open"); b.textContent=ORDER.order[i]; cheer(5); }
+function openAllOrd(){ ORDER.order.forEach((_,i)=>openOrd(i)); document.getElementById("ex").classList.add("show"); }
+function renderTeacherFlip(){
+  let h = `<div class="sec-head"><div class="badge">七 · 身体部位</div><div class="hint">学生喊答案 → 点灰格翻牌</div></div>`
+    + paperHead(FLIP) + `<div class="inter"><div style="text-align:center;font-size:56px">🧸</div><div class="flip-grid">`;
+  FLIP.pairs.forEach((p,i)=>{ h += `<div class="flip" id="f${i}" onclick="openFlip(${i})"><div class="front">${p[0]}</div></div>`; });
+  h += `</div><div class="explain" id="ex">${FLIP.explain}</div>
+    <div style="margin-top:14px"><button class="dark-btn" onclick="openAllFlip()">一键全翻牌</button>
+    <button class="mini-btn" style="margin-left:12px" onclick="document.getElementById('ex').classList.add('show')">看讲解</button></div></div>`;
+  app.innerHTML = h;
+}
+function openFlip(i){ const f=document.getElementById("f"+i); if(f.classList.contains("open"))return;
+  f.classList.add("open"); f.textContent=FLIP.pairs[i][1]; cheer(5); }
+function openAllFlip(){ FLIP.pairs.forEach((_,i)=>openFlip(i)); document.getElementById("ex").classList.add("show"); }
+function renderTeacherChoice(){
+  const it = CHOICE.items[item];
+  let h = `<div class="sec-head"><div class="badge">八 · 应答语 ${item+1}/6</div><div class="hint">学生喊选项 → 点它：对了变绿🎉，错了换人</div></div>`
+    + paperHead(CHOICE) + `<div class="inter"><div class="pool-line">选项框：${CHOICE.pool.join("　")}</div>
+    <div class="qtext en">${it.q}<button class="speak" onclick="speak('${(it.speak||it.q).replace(/'/g,"\\'")}')">🔊</button></div><div class="opts">`;
+  CHOICE.pool.forEach((o,i)=>{ h += `<div class="opt" id="c${i}" onclick="pick(${i},${it.ans})">${o}</div>`; });
+  h += `</div><div class="explain" id="ex">${it.ex||""}</div></div>`;
+  app.innerHTML = h;
+}
+function pick(i, ans){
+  const el = document.getElementById("c"+i);
+  if (el.classList.contains("right")||el.classList.contains("wrong")) return;
+  if (i === ans){ el.classList.add("right"); cheer(16); speak(CHOICE.items[item].speak||"");
+    const ex=document.getElementById("ex"); if(ex) ex.classList.add("show"); }
+  else { el.classList.add("wrong"); setTimeout(()=>el.classList.remove("wrong"),900); }
+}
+function renderTeacherDialog(){
+  let h = `<div class="sec-head"><div class="badge">九 · 补全对话</div><div class="hint">点对话里的空翻牌 → 再点⭐找多余项</div></div>`
+    + paperHead(DIALOG) + `<div class="inter"><div class="pool-line">${DIALOG.pool.join("　")}</div><div class="dialog">`;
+  DIALOG.flow.forEach(([who,txt])=>{
+    const t = txt.replace(/__(\\d)__/, (m,n)=>`<span class="blank" id="b${n}" onclick="openBlank(${n},${DIALOG.answers[n]})">(${n})</span>`);
+    h += `<div><span class="who">${who}:</span>${t}</div>`;
+  });
+  h += `</div><div style="margin-top:16px;font-size:21px">${DIALOG.extra}
+    <span class="blank" id="bX" onclick="openExtra()" style="min-width:90px">点我揭晓</span></div>
+    <div class="explain" id="ex">${DIALOG.explain}</div>
+    <div style="margin-top:14px"><button class="mini-btn" onclick="document.getElementById('ex').classList.add('show')">看讲解</button></div></div>`;
+  app.innerHTML = h;
+}
+function openBlank(n, ans){ const b=document.getElementById("b"+n); if(b.classList.contains("open"))return;
+  b.classList.add("open"); b.textContent=DIALOG.pool[ans].split(".")[0]+"."; cheer(10); }
+function openExtra(){ const b=document.getElementById("bX"); b.classList.add("open");
+  b.textContent=DIALOG.pool[DIALOG.extraAns].split(".")[0]+"."; cheer(10); }
+function renderTeacherRiddle(){
+  const it = RIDDLE.items[item];
+  let h = `<div class="sec-head"><div class="badge">十 · 猜谜语 ${item+1}/5</div><div class="hint">点 🔊 念谜语 → 学生喊动物 → 点动物卡判定</div></div>`
+    + paperHead(RIDDLE, " · 第 " + (item+1) + " 谜") + `<div class="inter">
+    <div class="qtext en">"${it.q}"<button class="speak" onclick="speak('${(it.speak||it.q).replace(/'/g,"\\'")}')">🔊</button></div>
+    <div class="opts" style="grid-template-columns:repeat(5,1fr)">`;
+  RIDDLE.animals[0].forEach((a,i)=>{ h += `<div class="opt" style="text-align:center;font-size:38px;min-height:92px;display:flex;align-items:center;justify-content:center" id="c${i}" onclick="pick(${i},${it.ans})">${a}</div>`; });
+  h += `</div><div class="explain" id="ex">${it.ex||""}</div></div>`;
+  app.innerHTML = h;
+}
+function step(d){
+  const S = secAt(sec);
+  const single = (S === ORDER || S === FLIP || S === DIALOG);
+  if (single){ nextSec(1); return; }
+  const n = S.items ? S.items.length : 1;
+  item += d;
+  if (item < 0){ nextSec(-1); return; }
+  if (item >= n){ nextSec(1); return; }
+  render();
+}
+render();
+</script>
+</body>
+</html>
