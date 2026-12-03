@@ -193,7 +193,11 @@ function updBar(){
   const d = player ? player.duration : 0, c = player ? player.currentTime : 0;
   f.style.width = (d ? Math.round(c/d*100) : 0) + "%";
   t.textContent = fmt(c) + " / " + fmt(d);
-  if (b) b.textContent = (player && !player.paused && playTouched) ? "⏸ 暂停录音" : "▶ 播放完整听力录音（一~五大题连播）";
+  if (b){
+    if (player && !player.paused && playTouched) b.textContent = "⏸ 暂停录音";
+    else if (playTouched) b.textContent = "▶ 继续播放";
+    else b.textContent = "▶ 播放完整听力录音（一~五大题连播）";
+  }
 }
 function seekBar(e){
   if (!player || !isFinite(player.duration)) return;
