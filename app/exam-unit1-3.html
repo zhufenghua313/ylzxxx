@@ -119,7 +119,7 @@
 <script>
 /* ═══ 音频约定：assets/u1.mp3 ~ u5.mp3 = 听力第一~五大题录音，上传即生效 ═══ */
 function playAudio(n){
-  const a = new Audio("assets/listen.mp3");
+  const a = new Audio("/exam/assets/listen.mp3");
   a.play().catch(()=>toast("🎧 录音加载中，请稍候再点"));
 }
 function toast(t){
