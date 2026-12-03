@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>三年级英语上册 Unit1—Unit3 单元主题学习成果展示</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family:"Microsoft YaHei",sans-serif; background:#f0f4fa; color:#1B2A4A; }
+  #app { max-width:1150px; margin:0 auto; padding:22px 30px 96px; }
+  .home-head { text-align:center; margin:26px 0 8px; }
+  .home-head h1 { font-size:36px; color:#14213D; }
+  .home-head p { color:#5F7188; font-size:18px; margin-top:8px; }
+  .mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; max-width:760px; margin:30px auto; }
+  .mode-btn { background:#fff; border-radius:18px; padding:34px 24px; text-align:center; cursor:pointer;
+    border:3px solid #E8BC4F; box-shadow:0 4px 14px rgba(20,33,61,.08); transition:.15s; user-select:none; }
+  .mode-btn:hover { transform:translateY(-4px); box-shadow:0 8px 20px rgba(20,33,61,.15); }
+  .mode-btn .em { font-size:44px; }
+  .mode-btn .nm { font-size:24px; font-weight:bold; margin:10px 0 6px; color:#14213D; }
+  .mode-btn .ds { font-size:16px; color:#5F7188; line-height:1.5; }
+  .audio-note { background:#FFF8E6; border-left:6px solid #E8BC4F; padding:12px 18px; border-radius:10px;
+    font-size:15px; color:#6b5310; max-width:760px; margin:0 auto; line-height:1.7; }
+  .backlink { text-align:center; margin-top:22px; }
+  .backlink a, .backlink span.lk { color:#14213D; font-size:16px; cursor:pointer; text-decoration:underline; }
+  /* 进度 */
+  .pbar { background:#dfe6f0; border-radius:10px; height:14px; overflow:hidden; margin:8px 0 18px; }
+  .pbar i { display:block; height:100%; background:#E8BC4F; transition:.3s; }
+  /* 原题还原 */
+  .paper { background:#fff; border-radius:18px; padding:22px 28px; box-shadow:0 4px 16px rgba(20,33,61,.08); margin-bottom:14px; }
+  .paper .ptitle { font-size:24px; font-weight:bold; color:#14213D; margin-bottom:4px; }
+  .paper .pzn { color:#5F7188; font-size:17px; margin-bottom:12px; }
+  .paper .note { font-size:14px; color:#8a94a6; margin-top:10px; }
+  .audio-btn { display:inline-flex; align-items:center; gap:8px; background:#14213D; color:#E8BC4F;
+    border:none; border-radius:12px; padding:10px 22px; font-size:18px; font-weight:bold; cursor:pointer; margin:8px 0; }
+  .audio-btn:active { transform:scale(.96); }
+  /* 互动/作答区 */
+  .inter { background:#fff; border:3px dashed #E8BC4F; border-radius:18px; padding:18px 28px; }
+  .inter .ititle { font-size:16px; color:#8a6d1f; font-weight:bold; margin-bottom:12px; }
+  .qtext { font-size:28px; line-height:1.5; margin-bottom:8px; }
+  .qtext.en { font-weight:bold; }
+  .speak { display:inline-block; background:#14213D; color:#E8BC4F; border:none; border-radius:50%;
+    width:44px; height:44px; font-size:20px; cursor:pointer; vertical-align:middle; margin-left:10px; }
+  .opts { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+  .opts.one { grid-template-columns:1fr; }
+  .opt { background:#f5f7fb; border:3px solid #dfe6f0; border-radius:14px; padding:14px 18px;
+    font-size:21px; cursor:pointer; transition:.15s; user-select:none; line-height:1.4; }
+  .opt:hover { border-color:#14213D; }
+  .opt.right { background:#e2f5e9; border-color:#2e9e5b; color:#1c7a40; font-weight:bold; }
+  .opt.wrong { background:#fdeaea; border-color:#d9534f; color:#a94442; animation:shake .35s; }
+  .opt.lit { background:#FFF3C9; border-color:#E8BC4F; color:#6b5310; font-weight:bold; }
+  .opt.picked { background:#14213D; color:#E8BC4F; border-color:#14213D; font-weight:bold; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-8px)} 75%{transform:translateX(8px)} }
+  .explain { margin-top:14px; background:#FFF8E6; border-left:6px solid #E8BC4F; padding:12px 16px;
+    border-radius:8px; font-size:18px; color:#6b5310; }
+  .tri-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:12px; }
+  .tri { background:#f5f7fb; border:3px solid #dfe6f0; border-radius:14px; min-height:100px; cursor:pointer;
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; transition:.15s; user-select:none; padding:10px; text-align:center; }
+  .tri .em { font-size:36px; }
+  .tri .lb { font-size:16px; color:#5F7188; }
+  .tri.ok { background:#e2f5e9; border-color:#2e9e5b; }
+  .tri.ok .lb { color:#1c7a40; font-weight:bold; }
+  .tri.no { background:#fdeaea; border-color:#d9534f; }
+  .tri.no .lb { color:#a94442; font-weight:bold; }
+  .ord-row { display:flex; align-items:center; gap:12px; font-size:23px; padding:10px 0; }
+  .ord-badge { min-width:52px; height:52px; border-radius:12px; background:#14213D; color:#E8BC4F;
+    display:flex; align-items:center; justify-content:center; font-size:26px; font-weight:bold; cursor:pointer; transition:.2s; flex-shrink:0; }
+  .ord-badge.open { background:#e2f5e9; color:#1c7a40; border:3px solid #2e9e5b; }
+  .flip-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:12px; margin-top:14px; }
+  .flip { background:#14213D; color:#E8BC4F; border-radius:14px; min-height:88px; display:flex; align-items:center;
+    justify-content:center; font-size:32px; font-weight:bold; cursor:pointer; transition:.2s; user-select:none; text-align:center; padding:10px; }
+  .flip .front { font-size:21px; color:#fff; }
+  .flip.open { background:#e2f5e9; color:#1c7a40; border:3px solid #2e9e5b; }
+  .dialog { font-size:22px; line-height:2; }
+  .dialog .who { color:#5F7188; font-size:17px; margin-right:8px; }
+  .blank { display:inline-block; min-width:56px; text-align:center; background:#14213D; color:#E8BC4F;
+    border-radius:8px; padding:2px 12px; cursor:pointer; font-weight:bold; }
+  .blank.open { background:#e2f5e9; color:#1c7a40; border:2px solid #2e9e5b; }
+  .pool-line { background:#f5f7fb; border-radius:12px; padding:10px 14px; font-size:18px; color:#5F7188; margin-bottom:6px; line-height:1.7; }
+  .sub-btns { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
+  .sub-btn { background:#f5f7fb; border:2px solid #dfe6f0; border-radius:10px; padding:6px 14px; font-size:17px; cursor:pointer; }
+  .sub-btn.right { background:#e2f5e9; border-color:#2e9e5b; color:#1c7a40; font-weight:bold; }
+  .sub-btn.wrong { background:#fdeaea; border-color:#d9534f; animation:shake .35s; }
+  select.ans-sel { font-size:20px; padding:6px 12px; border-radius:10px; border:2px solid #14213D; font-family:inherit; }
+  /* 导航 */
+  #nav { position:fixed; bottom:0; left:0; right:0; background:#14213D; display:flex; align-items:center;
+    justify-content:center; gap:16px; padding:12px; z-index:50; }
+  #nav button { background:#E8BC4F; color:#14213D; border:none; border-radius:10px; padding:11px 24px;
+    font-size:18px; font-weight:bold; cursor:pointer; }
+  #nav button:disabled { opacity:.35; cursor:default; }
+  #nav .prog { color:#fff; font-size:17px; min-width:130px; text-align:center; }
+  #nav .ghost { background:transparent; color:#E8BC4F; border:2px solid #E8BC4F; }
+  #nav .timer-btn { background:#2e9e5b; color:#fff; }
+  #nav .timer-btn.run { background:#d9534f; animation:blink 1s infinite; }
+  @keyframes blink { 50% { opacity:.5; } }
+  /* 结果 */
+  .score-box { text-align:center; background:#fff; border-radius:20px; padding:40px 20px; box-shadow:0 4px 16px rgba(20,33,61,.1); max-width:600px; margin:30px auto; }
+  .score-box .big { font-size:64px; font-weight:bold; color:#14213D; }
+  .score-box .big span { color:#E8BC4F; }
+  .wrong-list { text-align:left; background:#fff; border-radius:16px; padding:20px 26px; max-width:600px; margin:0 auto 20px; box-shadow:0 4px 14px rgba(20,33,61,.08); }
+  .wrong-list h3 { font-size:20px; margin-bottom:10px; color:#a94442; }
+  .wrong-list .witem { padding:8px 0; border-bottom:1px dashed #eee; font-size:17px; line-height:1.6; }
+  .confetti { position:fixed; top:-20px; z-index:99; font-size:26px; animation:fall 1.8s linear forwards; pointer-events:none; }
+  @keyframes fall { to { transform:translateY(105vh) rotate(720deg); opacity:.6; } }
+  .toast { position:fixed; bottom:80px; left:50%; transform:translateX(-50%); background:#14213D; color:#fff;
+    padding:12px 26px; border-radius:12px; font-size:17px; z-index:100; }
+  .dark-btn { background:#14213D;color:#E8BC4F;border:none;border-radius:10px;padding:10px 22px;font-size:17px;cursor:pointer; }
+  .mini-btn { background:#FFF8E6;color:#6b5310;border:2px solid #E8BC4F;border-radius:10px;padding:10px 22px;font-size:17px;cursor:pointer; }
+
+/* ── 圈字母版式 ── */
+.part-title{font-size:26px;font-weight:800;text-align:center;letter-spacing:8px;margin:6px 0 2px;color:#1d2b3f;}
+.letter-grid{display:grid;grid-template-columns:1fr 1fr;gap:4px 48px;max-width:780px;margin:14px auto 8px;}
+.letter-row{display:flex;align-items:center;gap:6px;font-size:30px;padding:4px 0;}
+.letter-row .qn{font-size:24px;color:#5F7188;min-width:36px;font-weight:700;}
+.letter{display:inline-block;min-width:78px;text-align:center;padding:6px 10px;cursor:pointer;font-family:Georgia,"Times New Roman",serif;font-size:34px;color:#1d2b3f;border-radius:12px;position:relative;transition:background .15s;user-select:none;}
+.letter:hover{background:#f2ede1;}
+.letter.circled::after{content:"";position:absolute;inset:-3px -9px;border:3px solid #d64545;border-radius:50%;pointer-events:none;}
+
+/* ── 原卷版式互动 ── */
+img.fig-img{animation:bob 3.4s ease-in-out infinite;transition:transform .2s;}
+img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.br-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;max-width:760px;margin:10px auto;}
+.br-cell{text-align:center;font-size:22px;padding:4px 0;}
+.br-note{font-size:13px;color:#8a97a8;}
+.q-block{background:#fffdf7;border:1px solid #ece5d2;border-radius:14px;padding:12px 16px;margin:12px auto;max-width:760px;box-shadow:0 2px 10px rgba(30,40,60,.07);}
+.qline{font-size:22px;line-height:2.1;margin:8px 0;color:#22314a;}
+.blank{display:inline-block;min-width:52px;padding:0 10px;border-bottom:2.5px solid #1d2b3f;text-align:center;font-weight:800;color:#d64545;cursor:pointer;font-size:22px;border-radius:6px 6px 0 0;}
+.blank:hover{background:#fdf3d8;}
+.bracket{display:inline-block;min-width:56px;text-align:center;font-size:23px;font-weight:800;color:#d64545;cursor:pointer;border-radius:8px;padding:0 8px;}
+.bracket:hover{background:#fdf3d8;}
+.opt{display:inline-block;min-width:50px;text-align:center;padding:4px 14px;margin:4px 8px;border:2px solid #dfe6f0;border-radius:10px;cursor:pointer;font-size:22px;font-weight:800;color:#3a4a5f;background:#fff;transition:all .15s;}
+.opt:hover{border-color:#e4b54c;}
+.opt.picked{border-color:#d64545;color:#d64545;background:#fff5f5;box-shadow:0 0 0 3px rgba(214,69,69,.14);}
+.opt-row{text-align:center;margin:6px 0 2px;}
+.optbox{border:1.5px solid #b9c4d4;border-radius:12px;padding:12px 18px;margin:12px auto;max-width:640px;font-size:20px;line-height:2;color:#3a4a5f;background:#fffdf7;}
+.note{font-size:15px;color:#8a97a8;text-align:center;margin:10px 0;}
+.ref-ans{color:#1a9e5c;font-weight:800;font-size:18px;}
+
+/* ── 听力播放器 ── */
+.player{max-width:640px;margin:14px auto;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:14px;padding:14px 20px;text-align:center;box-shadow:0 2px 12px rgba(30,40,60,.08);}
+.seek{height:12px;background:#e8e4d8;border-radius:6px;margin:12px 10px 6px;cursor:pointer;position:relative;overflow:hidden;}
+.seek:hover{height:14px;}
+.seek-fill{height:100%;width:0%;background:linear-gradient(90deg,#e4b54c,#d99f2b);border-radius:6px;transition:width .2s linear;}
+.ptime{font-size:14px;color:#8a97a8;font-variant-numeric:tabular-nums;}
+
+/* ── 图与括号同格对齐 ── */
+.fig-br-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:860px;margin:14px auto;}
+.fig-br-cell{background:#fffdf7;border:1px solid #ece5d2;border-radius:12px;padding:8px 6px;text-align:center;box-shadow:0 2px 8px rgba(30,40,60,.07);}
+.fig-br-cell img{width:100%;height:150px;object-fit:contain;border-radius:8px;display:block;}
+.fig-br-cell .bracket{display:inline-block;margin-top:8px;font-size:26px;}
+
+/* ── 首页 ── */
+.home{max-width:900px;margin:0 auto;padding:10px 16px 40px;}
+.home-head{text-align:center;margin:26px 0 10px;}
+.home-head h1{font-size:22px;line-height:1.7;color:#1d2b3f;margin:0 0 6px;}
+.home-head p{font-size:15px;color:#8a97a8;margin:0;}
+.mode-cards{display:flex;gap:22px;justify-content:center;align-items:stretch;margin:26px 0 10px;flex-wrap:wrap;}
+.mode-card{flex:1;min-width:250px;max-width:340px;padding:20px 24px;font-size:20px;font-weight:800;color:#1d2b3f;background:#fffdf7;border:2px solid #e0d8c4;border-radius:16px;cursor:pointer;box-shadow:0 3px 14px rgba(30,40,60,.10);transition:all .15s;line-height:1.8;}
+.mode-card small{display:block;font-size:14px;font-weight:600;color:#8a97a8;margin-top:4px;}
+.mode-card:hover{transform:translateY(-3px);border-color:#e4b54c;box-shadow:0 6px 18px rgba(30,40,60,.14);}
+
+
+/* ── 图块基础约束 ── */
+.fig-img{display:block;margin:14px auto;max-width:100%;width:auto;height:auto;border-radius:10px;box-shadow:0 3px 12px rgba(30,40,60,.12);background:#fffdf7;padding:6px;border:1px solid #e7e2d3;}
+.q-block .fig-img{max-width:100%;}
+
+/* ── A（√）选项行 ── */
+.abc-row{display:flex;justify-content:space-around;max-width:760px;margin:8px auto 2px;}
+.abc{font-size:26px;font-weight:800;color:#1d2b3f;cursor:pointer;padding:4px 12px;border-radius:10px;letter-spacing:2px;}
+.abc:hover{background:#fdf3d8;}
+.abc .mark{color:#d64545;font-style:normal;font-weight:900;font-size:28px;}
+
+/* ── 四题 3+2 图括号布局 ── */
+.t4-row{display:grid;gap:16px;max-width:880px;margin:0 auto 14px;}
+.t4-row3{grid-template-columns:repeat(3,1fr);}
+.t4-row2{grid-template-columns:repeat(2,1fr);max-width:600px;}
+.bracket.wide{min-width:120px;font-size:27px;padding:2px 10px;}
+
+/* ── 三题图选项同格 ── */
+.fig-br-row3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:820px;margin:8px auto;}
+.fig-br-row3 .fig-br-cell img{height:130px;object-fit:contain;}
+.fig-br-row3 .abc{font-size:23px;padding:2px 6px;}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="nav" style="display:none">
+  <button class="ghost" onclick="goHome()">🏠 首页</button>
+  <button class="timer-btn" id="timerBtn" onclick="toggleTimer()">⏱ 抢答 30 秒</button>
+  <button id="prevBtn" onclick="step(-1)">← 上题</button>
+  <div class="prog" id="prog"></div>
+  <button id="nextBtn" onclick="step(1)">下题 →</button>
+</div>
+<script>
+/* ═══ 音频：assets/listen.mp3 = 完整听力录音（一~五大题连播） ═══ */
+let player = null, playTouched = false;
+function togglePlay(){
+  if (!player){
+    player = new Audio("assets/listen.mp3");
+    player.addEventListener("timeupdate", updBar);
+    player.addEventListener("ended", ()=>{ playTouched = false; updBar(); });
+    player.addEventListener("loadedmetadata", updBar);
+  }
+  if (player.paused){
+    player.play().then(()=>{ playTouched = true; updBar(); }).catch(()=>toast("🎧 录音加载中，请稍候再点"));
+  } else {
+    player.pause(); updBar();
+  }
+  setTimeout(updBar, 120);
+}
+function fmt(s){ if(!isFinite(s)) return "--:--"; s=Math.floor(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+function updBar(){
+  const f = document.getElementById("seekFill"), t = document.getElementById("ptime"), b = document.getElementById("playBtn");
+  if (!f || !t) return;
+  const d = player ? player.duration : 0, c = player ? player.currentTime : 0;
+  f.style.width = (d ? Math.round(c/d*100) : 0) + "%";
+  t.textContent = fmt(c) + " / " + fmt(d);
+  if (b){
+    if (player && !player.paused && playTouched) b.textContent = "⏸ 暂停录音";
+    else if (playTouched) b.textContent = "▶ 继续播放";
+    else b.textContent = "▶ 播放完整听力录音（一~五大题连播）";
+  }
+}
+function seekBar(e){
+  if (!player || !isFinite(player.duration)) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  player.currentTime = Math.max(0, Math.min(0.999, (e.clientX - r.left)/r.width)) * player.duration;
+  updBar();
+}
+function toast(t){
+  const d = document.createElement("div"); d.className = "toast"; d.textContent = t;
+  document.body.appendChild(d); setTimeout(()=>d.remove(), 2600);
+}
+
+/* ═══ 原卷图块 ═══ */
+const AS = "assets/paper/";
+
+/* ═══ 状态 ═══ */
+let mode = "student", view = "home", sec = 0;
+const visited = new Set();
+/* 作答状态：0=空；字母题存 index */
+const answers = {
+  t1: Array(6).fill(null),   /* 每小题圈中的字母位置 */
+  t2: Array(5).fill(0),      /* 0空 1~5 序号 */
+  t3: Array(5).fill(null),   /* A/B/C → 0/1/2 */
+  t4: Array(5).fill(0),      /* 0空 1√ 2× */
+  t5: Array(3).fill(null),   /* A/B/C */
+  t6: Array(4).fill(0),      /* 括号序号 0空 1~4 */
+  t7: Array(7).fill(null),   /* A~G → 0~6 */
+  t8: Array(5).fill(null),   /* A~F → 0~5 */
+  t9: Array(4).fill(null),   /* A~E → 0~4 */
+  t10: Array(4).fill(null)   /* A~E → 0~4 */
+};
+const REF = { t6:[2,4,3,1], t7:[1,4,3,0,5,2,6], t8:[3,1,0,2,4], t9:[0,2,3,1], t10:[2,1,3,0] };
+const LET = "ABCDEFG";
+
+/* ═══ 通用：循环选择 ═══ */
+function cyc(key, q, max){
+  answers[key][q] = ((answers[key][q]||0) + 1) % (max + 1);
+  render();
+}
+function pick(key, q, i){
+  answers[key][q] = (answers[key][q] === i) ? null : i;
+  render();
+}
+function disp(key, q, kind){
+  const v = answers[key][q];
+  if (kind === "num") return v ? String(v) : "";
+  if (kind === "vf")  return v === 1 ? "√" : v === 2 ? "×" : "";
+  return v === null ? "" : LET[v];
+}
+
+/* ═══ 页面框架 ═══ */
+const app = document.getElementById("app");
+function totalSections(){ return 6; } /* 听力整页 + 六~十 */
+function goHome(){ view = "home"; sec = 0; render(); }
+function nextSec(d){
+  sec += d;
+  if (sec < 0) sec = 0;
+  if (sec >= totalSections()){ view = "result"; render(); return; }
+  render();
+}
+function step(d){ nextSec(d); }
+function frame(inner){
+  document.getElementById("nav").style.display = "flex";
+  document.getElementById("prog").textContent = `${sec+1}/${totalSections()}`;
+  const done = visited.size, total = totalSections();
+  const head = `<div class="pbar"><i style="width:${Math.round(done/total*100)}%"></i></div>`;
+  app.innerHTML = head + inner;
+}
+function paperHead(stem, zn){
+  return `<div class="paper"><div class="ptitle">${stem}</div>${zn?`<div class="pzn">${zn}</div>`:""}</div>`;
+}
+function refBadge(key, q){
+  if (mode !== "teacher" || REF[key] === undefined) return "";
+  return ` <span class="ref-ans">〔参考答案：${REF[key][q]===0?"A":typeof REF[key][q]==="number"&&REF[key][q]<7&&key!=="t6"?LET[REF[key][q]]:REF[key][q]}〕</span>`;
+}
+function refT6(q){
+  if (mode !== "teacher") return "";
+  return ` <span class="ref-ans">〔参考答案：${REF.t6[q]}〕</span>`;
+}
+
+/* ═══ 听力整页（一~五大题） ═══ */
+function renderListenAll(){
+  visited.add(0);
+  let h = `<div class="part-title">听力部分</div>
+  <div class="sec-head"><div class="badge">听力一~五大题 · 同屏</div><div class="hint">🎧 播放完整录音 → 按原卷作答：点字母出圈、点括号/横线循环选择</div></div>
+  <div class="player">
+    <button class="audio-btn" id="playBtn" onclick="togglePlay()">▶ 播放完整听力录音（一~五大题连播）</button>
+    <div class="seek" onclick="seekBar(event)"><div class="seek-fill" id="seekFill"></div></div>
+    <div class="ptime" id="ptime">0:00 / --:--</div>
+  </div>`;
+
+  /* 一、圈字母 */
+  h += `<div class="paper"><div class="ptitle">一、听录音，圈出你所听到的字母，每小题听两遍。</div></div>
+  <div class="letter-grid">` +
+  [["Ee","Ff","Dd"],["Bb","Dd","Ee"],["Aa","Cc","Bb"],["Bb","Gg","Ff"],["Gg","Aa","Cc"],["Dd","Ee","Aa"]]
+    .map((g,q)=>`<div class="letter-row"><b class="qn">${q+1}.</b>${g.map((L,li)=>`<span class="letter${answers.t1[q]===li?" circled":""}" onclick="pick('t1',${q},${li})">${L}</span>`).join("")}</div>`).join("") +
+  `</div>`;
+
+  /* 二、听音标号 */
+  h += `<div class="paper"><div class="ptitle">二、听音标号，根据录音的先后顺序，给下列各图排序。共听两遍。</div></div>
+  <div class="fig-br-row">` +
+  Array.from({length:5},(_,i)=>`<div class="fig-br-cell"><img src="${AS}t2-${i+1}.jpg" alt="第二题图${i+1}"><span class="bracket" onclick="cyc('t2',${i},5)">( ${disp("t2",i,"num")} )</span></div>`).join("") +
+  `</div>`;
+
+  /* 三、听音选图 */
+  h += `<div class="paper"><div class="ptitle">三、听录音，选出与所听内容相符的选项。每小题听两遍。</div></div>` +
+  [1,2,3,4,5].map(n=>`<div class="q-block">
+    <div class="qline"><b>${n}.</b></div>
+    <div class="fig-br-row3">` +
+    ["A","B","C"].map((L,i)=>`<div class="fig-br-cell"><img src="${AS}t3-${n}-${i+1}.jpg" alt="第三题${n}${L}"><span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span></div>`).join("") +
+    `</div></div>`).join("");
+
+  /* 四、听音判断 */
+  h += `<div class="paper"><div class="ptitle">四、听音判断。听录音，判断录音内容与图片是否相符。相符的打"√"，不相符的打"×"。每小题听两遍。</div></div>
+  <div class="t4-row t4-row3">` +
+  Array.from({length:3},(_,i)=>`<div class="fig-br-cell"><img src="${AS}t4-${i+1}.jpg" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`).join("") +
+  `</div>
+  <div class="t4-row t4-row2">` +
+  Array.from({length:2},(_,j)=>{const i=j+3; return `<div class="fig-br-cell"><img src="${AS}t4-${i+1}.jpg" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`;}).join("") +
+  `</div>`;
+
+  /* 五、选答语 */
+  h += `<div class="paper"><div class="ptitle">五、听录音，选出你所听到句子的答语。每小题听两遍。</div></div>
+  <div class="q-block">
+  <div class="qline"><span class="bracket" onclick="cyc('t5',0,2)">( ${disp("t5",0)} )</span> 1. &nbsp;A. My name's Li Ming. &nbsp;&nbsp; B. Let's play. &nbsp;&nbsp; C. This is Li Lei.</div>
+  <div class="qline"><span class="bracket" onclick="cyc('t5',1,2)">( ${disp("t5",1)} )</span> 2. &nbsp;A. This is my friend. &nbsp;&nbsp; B. Good morning. &nbsp;&nbsp; C. I'm fine, Thank you.</div>
+  <div class="qline"><span class="bracket" onclick="cyc('t5',2,2)">( ${disp("t5",2)} )</span> 3. &nbsp;A. Goodbye. &nbsp;&nbsp; B. Nice to meet you, too. &nbsp;&nbsp; C. Good morning.</div>
+  </div>`;
+  frame(h);
+}
+
+/* ═══ 笔试部分 ═══ */
+function renderWritten(){
+  visited.add(sec);
+  let h = "";
+  if (sec === 1){ /* 六、排序 */
+    h = `<div class="part-title">笔试部分</div>
+    <div class="paper"><div class="ptitle">六、张芳和 Sandy 在校园里遇到了，他们热情地打起了招呼。你能把他们的对话按正确的顺序排一排吗？</div></div>
+    <img class="fig-img" src="${AS}t6.jpg" alt="张芳和Sandy打招呼" style="max-width:340px">
+    <div class="q-block">` +
+    ["My name's Zhang Fang.","Nice to meet you, too.","Nice to meet you.","Hello! I'm Sandy. What's your name?"]
+      .map((s,q)=>`<div class="qline"><span class="bracket" onclick="cyc('t6',${q},4)">( ${disp("t6",q,"num")} )</span> ${q+1}. ${s}${refT6(q)}</div>`).join("") +
+    `</div><div class="note">※ 点括号循环填 1~4（每句按对话先后顺序标号）</div>`;
+  }
+  if (sec === 2){ /* 七、身体部位 */
+    h = `<div class="paper"><div class="ptitle">七、强强正在跟大家介绍他的新玩具呢！你能选出正确的身体部位填空吗？</div></div>
+    <img class="fig-img" src="${AS}t7.jpg" alt="玩具熊身体部位" style="max-width:520px">
+    <div class="q-block qline">Look at my toy（玩具）. This is the head <span class="blank" onclick="cyc('t7',0,6)">${disp("t7",0)||"___"}</span> · This is the mouth <span class="blank" onclick="cyc('t7',1,6)">${disp("t7",1)||"___"}</span> · This is the nose <span class="blank" onclick="cyc('t7',2,6)">${disp("t7",2)||"___"}</span> · It's the ear <span class="blank" onclick="cyc('t7',3,6)">${disp("t7",3)||"___"}</span> · It's the hand <span class="blank" onclick="cyc('t7',4,6)">${disp("t7",4)||"___"}</span> · It's the eye <span class="blank" onclick="cyc('t7',5,6)">${disp("t7",5)||"___"}</span> · It's the leg <span class="blank" onclick="cyc('t7',6,6)">${disp("t7",6)||"___"}</span>.</div>
+    <div class="note">※ 点横线循环填 A~G（对应图中标线部位）${mode==="teacher"?` <span class="ref-ans">参考答案：head=B mouth=E nose=D ear=A hand=F eye=C leg=G</span>`:""}</div>`;
+  }
+  if (sec === 3){ /* 八、Tom 选答语 */
+    h = `<div class="paper"><div class="ptitle">八、Tom 转入了新学校，老师和同学们都来跟他打招呼，他该如何回答呢？选出合适的选项填在横线上吧！（选项中有一项为多余选项）</div></div>
+    <div class="optbox"><b>选项：</b><br>A. I'm fine. Thank you.<br>B. Nice to meet you, too.<br>C. My name's Tom.<br>D. Good morning, GuoYang.<br>E. Good afternoon, Miss Zhang.<br>F. This is my arm.</div>` +
+    ["Good morning. I'm GuoYang.","Nice to meet you.","How are you?","What's your name?","Good afternoon, Tom."]
+      .map((s,q)=>`<div class="q-block"><img class="fig-img" src="${AS}t8-${q+1}.jpg" alt="第八题${q+1}" style="max-width:560px;margin:8px auto">
+      <div class="qline" style="text-align:center">Tom: <span class="blank" onclick="cyc('t8',${q},5)">${disp("t8",q)||"___"}</span>${refBadge("t8",q)}</div></div>`).join("");
+  }
+  if (sec === 4){ /* 九、补全对话 */
+    h = `<div class="paper"><div class="ptitle">九、Li Ming 和 Guo Yang 第一次见面他们说了什么呢？你来补充完整吧，请将答案序号填在横线上。（选项中有一项为多余选项）</div></div>
+    <div class="optbox"><b>选项：</b><br>A. Hi, I'm Guo Yang.<br>B. I'm fine. Thank you.<br>C. Nice to meet you.<br>D. He's our teacher.<br>E. Goodbye, Guo Yang.</div>
+    <div class="q-block">
+    <div class="qline">Li Ming: Hi, I'm Li Ming.</div>
+    <div class="qline">Guo Yang: 1 <span class="blank" onclick="cyc('t9',0,4)">${disp("t9",0)||"___"}</span> .</div>
+    <div class="qline">Li Ming: 2 <span class="blank" onclick="cyc('t9',1,4)">${disp("t9",1)||"___"}</span> .</div>
+    <div class="qline">Guo Yang: Nice to meet you, too.</div>
+    <div class="qline">Li Ming: This is Mr. Wood. 3 <span class="blank" onclick="cyc('t9',2,4)">${disp("t9",2)||"___"}</span> .</div>
+    <div class="qline">Guo Yang: How are you, Mr. Wood?</div>
+    <div class="qline">Mr Wood: 4 <span class="blank" onclick="cyc('t9',3,4)">${disp("t9",3)||"___"}</span> .</div>
+    </div>`;
+  }
+  if (sec === 5){ /* 十、猜谜语 */
+    h = `<div class="paper"><div class="ptitle">十、猜谜语。读一读，猜一猜是哪种小动物呢？请你把答案序号写在题前括号里吧！（选项中有一项为多余选项）</div></div>
+    <div class="q-block">
+    <div class="qline"><span class="bracket" onclick="cyc('t10',0,4)">( ${disp("t10",0)} )</span> 1. I have a long（长的）nose and big ears.${refBadge("t10",0)}</div>
+    <div class="qline"><span class="bracket" onclick="cyc('t10',1,4)">( ${disp("t10",1)} )</span> 2. I have wings, I can fly（飞）.${refBadge("t10",1)}</div>
+    <div class="qline"><span class="bracket" onclick="cyc('t10',2,4)">( ${disp("t10",2)} )</span> 3. I have got a short tail and two long ears.${refBadge("t10",2)}</div>
+    <div class="qline"><span class="bracket" onclick="cyc('t10',3,4)">( ${disp("t10",3)} )</span> 4. I have got a big head and two small ears.${refBadge("t10",3)}</div>
+    </div>
+    <img class="fig-img" src="${AS}t10.jpg" alt="五种动物" style="max-width:620px">`;
+  }
+  frame(h);
+}
+
+/* ═══ 首页 / 结果页 ═══ */
+function renderHome(){
+  document.getElementById("nav").style.display = "none";
+  app.innerHTML = `<div class="home">
+    <div class="home-head">
+      <h1>2026—2027 学年度第一学期小学英语三年级上册<br>Unit1——Unit3 单元主题学习成果展示</h1>
+      <p>整卷上屏 · 可作答可讲评</p>
+    </div>
+    <div class="mode-cards">
+      <button class="mode-card" onclick="setMode('student')">✏️ 学生作答模式<br><small>全班一起 · 大屏作答</small></button>
+      <button class="mode-card" onclick="setMode('teacher')">🧑‍🏫 老师讲评模式<br><small>含参考答案 · 可圈可改</small></button>
+    </div>
+    <div class="hint" style="text-align:center;margin-top:18px">🎧 听力录音已就位：一~五大题连播，听力整页同屏作答</div>
+  </div>`;
+}
+function setMode(m){ mode = m; view = "paper"; sec = 0; visited.clear(); render(); }
+function renderResult(){
+  document.getElementById("nav").style.display = "none";
+  const s = (k)=>answers[k].map(v=>v===null||v===0?"—":typeof v==="number"&&k!=="t2"&&k!=="t4"&&k!=="t6"?LET[v-0]:v===1&&k==="t4"?"√":v===2&&k==="t4"?"×":String(v)).join(" ");
+  app.innerHTML = `<div class="home"><div class="home-head"><h1 style="font-size:28px">📝 作答完成</h1><p>本页作答记录（供核对）</p></div>
+  <div class="optbox" style="font-size:20px;line-height:2.2">
+  一、圈字母：${answers.t1.map(v=>v===null?"—":["Ee","Ff","Dd"]?.[v]||"—").join(" ")}<br>
+  二、标号：${s("t2")}<br>三、选图：${s("t3")}<br>四、判断：${s("t4")}<br>五、答语：${s("t5")}<br>
+  六、排序：${s("t6")}<br>七、部位：${s("t7")}<br>八、答语：${s("t8")}<br>九、补全：${s("t9")}<br>十、猜谜：${s("t10")}
+  </div>
+  <div style="text-align:center;margin-top:20px"><button class="audio-btn" onclick="goHome()">🏠 回首页</button></div></div>`;
+}
+
+/* ═══ 渲染入口 ═══ */
+function render(){
+  if (view === "home") return renderHome();
+  if (view === "result") return renderResult();
+  if (sec === 0) return renderListenAll();
+  renderWritten();
+}
+render();
+</script>
+<div style="margin-top:44px;padding:20px 16px;text-align:center;font-size:14px;color:#5F7188;line-height:2;background:#f0f4fa;border-top:1px solid #e3e9f2">
+作者：羊里中心小学 · 张玲<br>
+页面依托 <a href="https://github.com/zhufenghua313/ylzxxx" target="_blank" rel="noopener" style="color:#14213D;text-decoration:underline">GitHub 平台</a>托管存放 · 基于 WorkBuddy 平台构建
+</div></body>
+</html>
