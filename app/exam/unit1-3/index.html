@@ -196,11 +196,11 @@ img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
   <button id="nextBtn" onclick="step(1)">下一页 →</button>
 </div>
 <script>
-/* ═══ 音频：/exam/assets/listen.mp3 = 完整听力录音（一~五大题连播） ═══ */
+/* ═══ 音频：assets/listen.mp3 = 完整听力录音（一~五大题连播） ═══ */
 let player = null, playTouched = false;
 function togglePlay(){
   if (!player){
-    player = new Audio("/exam/assets/listen.mp3");
+    player = new Audio("assets/listen.mp3");
     player.addEventListener("timeupdate", updBar);
     player.addEventListener("ended", ()=>{ playTouched = false; updBar(); });
     player.addEventListener("loadedmetadata", updBar);
@@ -237,7 +237,7 @@ function toast(t){
 }
 
 /* ═══ 原卷图块 ═══ */
-const AS = "/exam/assets/paper/";
+const AS = "assets/paper/";
 
 /* ═══ 状态 ═══ */
 let mode = "student", view = "home", sec = 0;
