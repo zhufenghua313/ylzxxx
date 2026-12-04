@@ -40,5 +40,14 @@ body{background:#f0ede4;min-height:100vh;padding:30px 16px;}
   </a>
 </div>
 <div class="tip">💡 离线使用：整包下载解压后双击 index.html 即可，无需联网。<br>新试卷由 WorkBuddy 上传到对应文件夹后自动出现在此列表。</div>
+<script>
+/* 线上：相对链接升为绝对（/exam 无尾斜杠时相对解析会丢层级）；离线 file:// 保持相对 */
+if (location.protocol !== 'file:') {
+  document.querySelectorAll('.row').forEach(a => {
+    const h = a.getAttribute('href');
+    if (h && !h.startsWith('/') && !h.startsWith('http')) a.href = '/exam/' + h.replace(/^\.\//, '');
+  });
+}
+</script>
 </body>
 </html>
