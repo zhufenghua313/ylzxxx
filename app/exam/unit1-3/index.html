@@ -238,6 +238,9 @@ const AS = "assets/paper/";
 
 /* ═══ 状态 ═══ */
 let mode = "student", view = "home", sec = 0;
+/* 记住位置：刷新后回到离开时的页面 */
+try { const __sv = JSON.parse(localStorage.getItem("exam13_pos")); if (__sv) { mode = __sv.mode || mode; view = __sv.view || view; sec = __sv.sec || 0; } } catch(e) {}
+function savePos(){ try { localStorage.setItem("exam13_pos", JSON.stringify({ mode, view, sec })); } catch(e) {} }
 const visited = new Set();
 /* 作答状态：0=空；字母题存 index */
 const answers = {
@@ -438,6 +441,7 @@ function renderResult(){
 
 /* ═══ 渲染入口 ═══ */
 function render(){
+  savePos();
   if (view === "home") return renderHome();
   if (view === "result") return renderResult();
   if (sec === 0) return renderListenAll();
