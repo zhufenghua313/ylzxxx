@@ -72,9 +72,6 @@
   .flip.open { background:#e2f5e9; color:#1c7a40; border:3px solid #2e9e5b; }
   .dialog { font-size:22px; line-height:2; }
   .dialog .who { color:#5F7188; font-size:17px; margin-right:8px; }
-  .blank { display:inline-block; min-width:56px; text-align:center; background:#14213D; color:#E8BC4F;
-    border-radius:8px; padding:2px 12px; cursor:pointer; font-weight:bold; }
-  .blank.open { background:#e2f5e9; color:#1c7a40; border:2px solid #2e9e5b; }
   .pool-line { background:#f5f7fb; border-radius:12px; padding:10px 14px; font-size:18px; color:#5F7188; margin-bottom:6px; line-height:1.7; }
   .sub-btns { display:flex; gap:8px; margin-top:8px; flex-wrap:wrap; }
   .sub-btn { background:#f5f7fb; border:2px solid #dfe6f0; border-radius:10px; padding:6px 14px; font-size:17px; cursor:pointer; }
@@ -124,7 +121,7 @@ img.fig-img:hover{animation-play-state:paused;transform:scale(1.02);}
 .br-note{font-size:13px;color:#8a97a8;}
 .q-block{background:#fffdf7;border:1px solid #ece5d2;border-radius:14px;padding:12px 16px;margin:12px auto;max-width:760px;box-shadow:0 2px 10px rgba(30,40,60,.07);}
 .qline{font-size:22px;line-height:2.1;margin:8px 0;color:#22314a;}
-.blank{display:inline-block;min-width:52px;padding:0 10px;border-bottom:2.5px solid #1d2b3f;text-align:center;font-weight:800;color:#d64545;cursor:pointer;font-size:22px;border-radius:6px 6px 0 0;}
+.blank{display:inline-block;min-width:56px;padding:0 10px;border-bottom:3.5px solid #d64545;text-align:center;font-weight:800;color:#1c7a40;cursor:pointer;font-size:22px;background:#fffdf7;border-radius:6px 6px 0 0;}
 .blank:hover{background:#fdf3d8;}
 .bracket{display:inline-block;min-width:56px;text-align:center;font-size:23px;font-weight:800;color:#d64545;cursor:pointer;border-radius:8px;padding:0 8px;}
 .bracket:hover{background:#fdf3d8;}
@@ -290,7 +287,7 @@ function frame(inner){
   document.getElementById("prog").textContent = `${sec+1}/${totalSections()}`;
   const done = visited.size, total = totalSections();
   const head = `<div class="pbar"><i style="width:${Math.round(done/total*100)}%"></i></div>`;
-  app.innerHTML = head + inner;
+  app.innerHTML = PH + head + inner;
 }
 function paperHead(stem, zn){
   return `<div class="paper"><div class="ptitle">${stem}</div>${zn?`<div class="pzn">${zn}</div>`:""}</div>`;
@@ -309,7 +306,7 @@ const PH = '<div class="page-head">2026—2027 学年度第一学期小学英语
 /* ═══ 听力整页（一~五大题） ═══ */
 function renderListenAll(){
   visited.add(0);
-  let h = `${PH}
+  let h = `
   <div class="part-title">听力部分</div>
   <div class="sec-head"><div class="badge">听力一~五大题 · 同屏</div><div class="hint">🎧 播放完整录音 → 按原卷作答：点字母出圈、点括号/横线循环选择</div></div>
   <div class="player">
@@ -408,7 +405,7 @@ function renderWritten(){
     </div>
     <img class="fig-img" src="${AS}t10.jpg" alt="五种动物" style="max-width:620px">`;
   }
-  frame(PH + h);
+  frame(h);
 }
 
 /* ═══ 首页 / 结果页 ═══ */
