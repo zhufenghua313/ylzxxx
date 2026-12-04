@@ -328,7 +328,7 @@ function renderListenAll(){
   /* 二、听音标号 */
   h += `<div class="paper"><div class="ptitle">二、听音标号，根据录音的先后顺序，给下列各图排序。共听两遍。</div></div>
   <div class="fig-br-row">` +
-  Array.from({length:5},(_,i)=>`<div class="fig-br-cell"><img src="${AS}t2-${i+1}.jpg?v=20261204e" alt="第二题图${i+1}"><span class="bracket" onclick="cyc('t2',${i},5)">( ${disp("t2",i,"num")} )</span></div>`).join("") +
+  Array.from({length:5},(_,i)=>`<div class="fig-br-cell"><img src="${AS}t2-${i+1}.jpg?v=20261204f" alt="第二题图${i+1}"><span class="bracket" onclick="cyc('t2',${i},5)">( ${disp("t2",i,"num")} )</span></div>`).join("") +
   `</div>`;
 
   /* 三、听音选图 */
@@ -336,16 +336,16 @@ function renderListenAll(){
   [1,2,3,4,5].map(n=>`<div class="q-block">
     <div class="qline"><b>${n}.</b></div>
     <div class="fig-br-row3">` +
-    ["A","B","C"].map((L,i)=>`<div class="fig-br-cell"><img src="${AS}t3-${n}-${i+1}.jpg?v=20261204e" alt="第三题${n}${L}"><span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span></div>`).join("") +
+    ["A","B","C"].map((L,i)=>`<div class="fig-br-cell"><img src="${AS}t3-${n}-${i+1}.jpg?v=20261204f" alt="第三题${n}${L}"><span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span></div>`).join("") +
     `</div></div>`).join("");
 
   /* 四、听音判断 */
   h += `<div class="paper"><div class="ptitle">四、听音判断。听录音，判断录音内容与图片是否相符。相符的打"√"，不相符的打"×"。每小题听两遍。</div></div>
   <div class="t4-row t4-row3">` +
-  Array.from({length:3},(_,i)=>`<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204e" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`).join("") +
+  Array.from({length:3},(_,i)=>`<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204f" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`).join("") +
   `</div>
   <div class="t4-row t4-row2">` +
-  Array.from({length:2},(_,j)=>{const i=j+3; return `<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204e" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`;}).join("") +
+  Array.from({length:2},(_,j)=>{const i=j+3; return `<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204f" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`;}).join("") +
   `</div>`;
 
   /* 五、选答语 */
@@ -366,7 +366,7 @@ function renderWritten(){
     h = `
   <div class="part-title">笔试部分</div>
     <div class="paper"><div class="ptitle">六、张芳和 Sandy 在校园里遇到了，他们热情地打起了招呼。你能把他们的对话按正确的顺序排一排吗？</div></div>
-    <img class="fig-img" src="${AS}t6.jpg?v=20261204e" alt="张芳和Sandy打招呼" style="max-width:340px">
+    <img class="fig-img" src="${AS}t6.jpg?v=20261204f" alt="张芳和Sandy打招呼" style="max-width:340px">
     <div class="q-block">` +
     ["My name's Zhang Fang.","Nice to meet you, too.","Nice to meet you.","Hello! I'm Sandy. What's your name?"]
       .map((s,q)=>`<div class="qline"><span class="bracket" onclick="cyc('t6',${q},4)">( ${disp("t6",q,"num")} )</span> ${q+1}. ${s}${refT6(q)}</div>`).join("") +
@@ -374,7 +374,7 @@ function renderWritten(){
   }
   if (sec === 2){ /* 七、身体部位 */
     h = `<div class="paper"><div class="ptitle">七、强强正在跟大家介绍他的新玩具呢！你能选出正确的身体部位填空吗？</div></div>
-    <img class="fig-img" src="${AS}t7.jpg?v=20261204e" alt="玩具熊身体部位" style="max-width:520px">
+    <img class="fig-img" src="${AS}t7.jpg?v=20261204f" alt="玩具熊身体部位" style="max-width:520px">
     <div class="q-block qline">Look at my toy（玩具）. This is the head <span class="blank" onclick="cyc('t7',0,6)">${disp("t7",0)||"___"}</span> · This is the mouth <span class="blank" onclick="cyc('t7',1,6)">${disp("t7",1)||"___"}</span> · This is the nose <span class="blank" onclick="cyc('t7',2,6)">${disp("t7",2)||"___"}</span> · It's the ear <span class="blank" onclick="cyc('t7',3,6)">${disp("t7",3)||"___"}</span> · It's the hand <span class="blank" onclick="cyc('t7',4,6)">${disp("t7",4)||"___"}</span> · It's the eye <span class="blank" onclick="cyc('t7',5,6)">${disp("t7",5)||"___"}</span> · It's the leg <span class="blank" onclick="cyc('t7',6,6)">${disp("t7",6)||"___"}</span>.</div>
     <div class="note">※ 点横线循环填 A~G（对应图中标线部位）${mode==="teacher"?` <span class="ref-ans">参考答案：head=B mouth=E nose=D ear=A hand=F eye=C leg=G</span>`:""}</div>`;
   }
@@ -382,7 +382,7 @@ function renderWritten(){
     h = `<div class="paper"><div class="ptitle">八、Tom 转入了新学校，老师和同学们都来跟他打招呼，他该如何回答呢？选出合适的选项填在横线上吧！（选项中有一项为多余选项）</div></div>
     <div class="optbox"><b>选项：</b><br>A. I'm fine. Thank you.<br>B. Nice to meet you, too.<br>C. My name's Tom.<br>D. Good morning, GuoYang.<br>E. Good afternoon, Miss Zhang.<br>F. This is my arm.</div>` +
     ["Good morning. I'm GuoYang.","Nice to meet you.","How are you?","What's your name?","Good afternoon, Tom."]
-      .map((s,q)=>`<div class="q-block"><img class="fig-img" src="${AS}t8-${q+1}.jpg?v=20261204e" alt="第八题${q+1}" style="max-width:560px;margin:8px auto">
+      .map((s,q)=>`<div class="q-block"><img class="fig-img" src="${AS}t8-${q+1}.jpg?v=20261204f" alt="第八题${q+1}" style="max-width:560px;margin:8px auto">
       <div class="qline" style="text-align:center">Tom: <span class="blank" onclick="cyc('t8',${q},5)">${disp("t8",q)||"___"}</span>${refBadge("t8",q)}</div></div>`).join("");
   }
   if (sec === 4){ /* 九、补全对话 */
@@ -406,7 +406,7 @@ function renderWritten(){
     <div class="qline"><span class="bracket" onclick="cyc('t10',2,4)">( ${disp("t10",2)} )</span> 3. I have got a short tail and two long ears.${refBadge("t10",2)}</div>
     <div class="qline"><span class="bracket" onclick="cyc('t10',3,4)">( ${disp("t10",3)} )</span> 4. I have got a big head and two small ears.${refBadge("t10",3)}</div>
     </div>
-    <img class="fig-img" src="${AS}t10.jpg?v=20261204e" alt="五种动物" style="max-width:620px">`;
+    <img class="fig-img" src="${AS}t10.jpg?v=20261204f" alt="五种动物" style="max-width:620px">`;
   }
   frame(h);
 }
