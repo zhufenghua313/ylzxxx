@@ -260,6 +260,16 @@ const answers = {
   t10: Array(4).fill(null)   /* A~E → 0~4 */
 };
 const REF = { t6:[2,4,3,1], t7:[1,4,3,0,5,2,6], t8:[3,1,0,2,4], t9:[0,2,3,1], t10:[2,1,3,0] };
+const SCORE_REF = { t1:[0,1,2,2,2,2], t2:[3,4,1,2,5], t3:[0,1,2,1,2], t4:[1,2,2,2,2], t5:[0,2,1], t6:[2,4,3,1], t7:[1,4,3,0,5,2,6], t8:[3,1,0,2,4], t9:[0,2,3,1], t10:[2,1,3,0] };
+const PER = { t1:2, t2:2, t3:2, t4:2, t5:2, t6:2, t7:2, t8:2, t9:3, t10:2 };
+const TOTAL = { t1:12, t2:10, t3:10, t4:10, t5:6, t6:8, t7:14, t8:10, t9:12, t10:8 };
+function scoreKey(k){
+  let n = 0;
+  const zeroEmpty = (k === "t2" || k === "t4" || k === "t6");
+  answers[k].forEach((v,i)=>{ const filled = zeroEmpty ? v !== 0 : v !== null; if (filled && v === SCORE_REF[k][i]) n++; });
+  return n * PER[k];
+}
+function scoreAll(){ return Object.keys(SCORE_REF).reduce((s,k)=>s+scoreKey(k), 0); }
 const LET = "ABCDEFG";
 
 /* ═══ 通用：循环选择 ═══ */
@@ -324,7 +334,7 @@ function resultBlock(){
   const s = (k)=>answers[k].map(v=>v===null||v===0?"—":typeof v==="number"&&k!=="t2"&&k!=="t4"&&k!=="t6"?LET[v-0]:v===1&&k==="t4"?"√":v===2&&k==="t4"?"×":String(v)).join(" ");
   const A = {t1:"E D B F C A", t2:"3 4 1 2 5", t3:"A B C B C", t4:"√ × × × ×", t5:"A C B", t6:"2 4 3 1", t7:"B E D A F C G", t8:"D B A C E", t9:"A C D B", t10:"C B D A"};
   const SC = {t1:"共12分", t2:"共10分", t3:"共10分", t4:"共10分", t5:"共6分", t6:"共8分", t7:"共14分", t8:"共10分", t9:"共12分", t10:"共8分"};
-  const g = (k)=>showAns?`<span style="margin-left:auto;color:#1a9e4b;font-weight:700;padding-left:16px">〔标准答案：${A[k]} · ${SC[k]}〕</span>`:"";
+  const g = (k)=>showAns?`<span style="margin-left:auto;padding-left:16px"><span style="color:#1a9e4b;font-weight:700">〔标准答案：${A[k]} · ${SC[k]}〕</span> <span style="color:#14213D;font-weight:800">得分：${scoreKey(k)}/${TOTAL[k]}</span></span>`:"";
   const row = (label, body, k)=>`<div style="display:flex;flex-wrap:wrap;align-items:baseline">${label}${body}${g(k)}</div>`;
   return `<div class="paper" style="margin-top:28px"><div class="ptitle" style="display:flex;align-items:center;justify-content:space-between">📝 作答记录（实时更新）<button class="audio-btn" style="margin:0;padding:8px 22px;font-size:18px" onclick="toggleAns()">${showAns?"🙈 隐藏答案":"参看答案"}</button></div></div>
   <div class="optbox" style="font-size:20px;line-height:2.2">
@@ -338,6 +348,7 @@ function resultBlock(){
   ${row("八、答语：", s("t8"), "t8")}
   ${row("九、补全：", s("t9"), "t9")}
   ${row("十、猜谜：", s("t10"), "t10")}
+  ${showAns?`<div style="text-align:center;margin-top:14px;padding-top:10px;border-top:2px dashed #c9d4e4;font-size:26px;font-weight:800">🏆 总得分：<span style="color:#1a9e4b">${scoreAll()}</span> / 100</div>`:""}
   </div>`;
 }
 
@@ -362,7 +373,7 @@ function renderListenAll(){
   /* 二、听音标号 */
   h += `<div class="paper"><div class="ptitle">二、听音标号，根据录音的先后顺序，给下列各图排序。共听两遍。</div></div>
   <div class="fig-br-row">` +
-  Array.from({length:5},(_,i)=>`<div class="fig-br-cell"><img src="${AS}t2-${i+1}.jpg?v=20261204w" alt="第二题图${i+1}"><span class="bracket" onclick="cyc('t2',${i},5)">( ${disp("t2",i,"num")} )</span></div>`).join("") +
+  Array.from({length:5},(_,i)=>`<div class="fig-br-cell"><img src="${AS}t2-${i+1}.jpg?v=20261204y" alt="第二题图${i+1}"><span class="bracket" onclick="cyc('t2',${i},5)">( ${disp("t2",i,"num")} )</span></div>`).join("") +
   `</div>`;
 
   /* 三、听音选图 */
@@ -370,16 +381,16 @@ function renderListenAll(){
   [1,2,3,4,5].map(n=>`<div class="q-block">
     <div class="qline"><b>${n}.</b></div>
     <div class="fig-br-row3">` +
-    ["A","B","C"].map((L,i)=>`<div class="fig-br-cell"><img src="${AS}t3-${n}-${i+1}.jpg?v=20261204w" alt="第三题${n}${L}"><span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span></div>`).join("") +
+    ["A","B","C"].map((L,i)=>`<div class="fig-br-cell"><img src="${AS}t3-${n}-${i+1}.jpg?v=20261204y" alt="第三题${n}${L}"><span class="abc" onclick="pick('t3',${n-1},${i})">${L}（<i class="mark">${answers.t3[n-1]===i?"√":""}</i>）</span></div>`).join("") +
     `</div></div>`).join("");
 
   /* 四、听音判断 */
   h += `<div class="paper"><div class="ptitle">四、听音判断。听录音，判断录音内容与图片是否相符。相符的打"√"，不相符的打"×"。每小题听两遍。</div></div>
   <div class="t4-row t4-row3">` +
-  Array.from({length:3},(_,i)=>`<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204w" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`).join("") +
+  Array.from({length:3},(_,i)=>`<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204y" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`).join("") +
   `</div>
   <div class="t4-row t4-row2">` +
-  Array.from({length:2},(_,j)=>{const i=j+3; return `<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204w" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`;}).join("") +
+  Array.from({length:2},(_,j)=>{const i=j+3; return `<div class="fig-br-cell"><div class="qno-inline">${i+1}.</div><img src="${AS}t4-${i+1}.jpg?v=20261204y" alt="第四题图${i+1}"><span class="bracket wide" onclick="cyc('t4',${i},2)">( ${disp("t4",i,"vf")} )</span></div>`;}).join("") +
   `</div>`;
 
   /* 五、选答语 */
@@ -397,19 +408,19 @@ function renderWritten(){
   let h = `
   <div class="part-title">笔试部分</div>
     <div class="paper"><div class="ptitle">六、张芳和 Sandy 在校园里遇到了，他们热情地打起了招呼。你能把他们的对话按正确的顺序排一排吗？</div></div>
-    <img class="fig-img" src="${AS}t6.jpg?v=20261204w" alt="张芳和Sandy打招呼" style="max-width:340px">
+    <img class="fig-img" src="${AS}t6.jpg?v=20261204y" alt="张芳和Sandy打招呼" style="max-width:340px">
     <div class="q-block">` +
     ["My name's Zhang Fang.","Nice to meet you, too.","Nice to meet you.","Hello! I'm Sandy. What's your name?"]
       .map((s,q)=>`<div class="qline"><span class="bracket" onclick="cyc('t6',${q},4)">( ${disp("t6",q,"num")} )</span> ${q+1}. ${s}${refT6(q)}</div>`).join("") +
     `</div><div class="note">※ 点括号循环填 1~4（每句按对话先后顺序标号）</div>`;
   h += `<div class="paper"><div class="ptitle">七、强强正在跟大家介绍他的新玩具呢！你能选出正确的身体部位填空吗？</div></div>
-    <img class="fig-img" src="${AS}t7.jpg?v=20261204w" alt="玩具熊身体部位" style="max-width:520px">
+    <img class="fig-img" src="${AS}t7.jpg?v=20261204y" alt="玩具熊身体部位" style="max-width:520px">
     <div class="q-block qline" style="text-align:center">Look at my toy（玩具）. This is the head <span class="blank" onclick="cyc('t7',0,6)">${disp("t7",0)||"___"}</span> · This is the mouth <span class="blank" onclick="cyc('t7',1,6)">${disp("t7",1)||"___"}</span> · This is the nose <span class="blank" onclick="cyc('t7',2,6)">${disp("t7",2)||"___"}</span> · It's the ear <span class="blank" onclick="cyc('t7',3,6)">${disp("t7",3)||"___"}</span> · It's the hand <span class="blank" onclick="cyc('t7',4,6)">${disp("t7",4)||"___"}</span> · It's the eye <span class="blank" onclick="cyc('t7',5,6)">${disp("t7",5)||"___"}</span> · It's the leg <span class="blank" onclick="cyc('t7',6,6)">${disp("t7",6)||"___"}</span>.</div>
     <div class="note">※ 点横线循环填 A~G（对应图中标线部位）${mode==="teacher"?` <span class="ref-ans">参考答案：head=B mouth=E nose=D ear=A hand=F eye=C leg=G</span>`:""}</div>`;
   h += `<div class="paper"><div class="ptitle">八、Tom 转入了新学校，老师和同学们都来跟他打招呼，他该如何回答呢？选出合适的选项填在横线上吧！（选项中有一项为多余选项）</div></div>
     <div class="optbox"><b>选项：</b><br>A. I'm fine. Thank you.<br>B. Nice to meet you, too.<br>C. My name's Tom.<br>D. Good morning, GuoYang.<br>E. Good afternoon, Miss Zhang.<br>F. This is my arm.</div>` +
     ["Good morning. I'm GuoYang.","Nice to meet you.","How are you?","What's your name?","Good afternoon, Tom."]
-      .map((s,q)=>`<div class="q-block t8-row"><div class="t8-no">${q+1}.</div><img class="t8-lfig" src="${AS}t8-${q+1}a.jpg?v=20261204w" alt="第八题${q+1}小题图"><div class="t8-text">${s}</div><img class="t8-rfig" src="${AS}t8-b.jpg?v=20261204w" alt="Tom"><span class="blank t8-blank" onclick="cyc('t8',${q},5)">${disp("t8",q)||"___"}</span>${refBadge("t8",q)}</div>`).join("");
+      .map((s,q)=>`<div class="q-block t8-row"><div class="t8-no">${q+1}.</div><img class="t8-lfig" src="${AS}t8-${q+1}a.jpg?v=20261204y" alt="第八题${q+1}小题图"><div class="t8-text">${s}</div><img class="t8-rfig" src="${AS}t8-b.jpg?v=20261204y" alt="Tom"><span class="blank t8-blank" onclick="cyc('t8',${q},5)">${disp("t8",q)||"___"}</span>${refBadge("t8",q)}</div>`).join("");
   h += `<div class="paper"><div class="ptitle">九、Li Ming 和 Guo Yang 第一次见面他们说了什么呢？你来补充完整吧，请将答案序号填在横线上。（选项中有一项为多余选项）</div></div>
     <div class="optbox"><b>选项：</b><br>A. Hi, I'm Guo Yang.<br>B. I'm fine. Thank you.<br>C. Nice to meet you.<br>D. He's our teacher.<br>E. Goodbye, Guo Yang.</div>
     <div class="q-block">
@@ -428,7 +439,7 @@ function renderWritten(){
     <div class="qline"><span class="bracket" onclick="cyc('t10',2,4)">( ${disp("t10",2)} )</span> 3. I have got a short tail and two long ears.${refBadge("t10",2)}</div>
     <div class="qline"><span class="bracket" onclick="cyc('t10',3,4)">( ${disp("t10",3)} )</span> 4. I have got a big head and two small ears.${refBadge("t10",3)}</div>
     </div>
-    <img class="fig-img" src="${AS}t10.jpg?v=20261204w" alt="五种动物" style="max-width:620px">`;
+    <img class="fig-img" src="${AS}t10.jpg?v=20261204y" alt="五种动物" style="max-width:620px">`;
   return h;
 }
 
