@@ -6,8 +6,14 @@
 <title>智能互动试卷平台</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
-body{background:#f0ede4;min-height:100vh;padding:30px 16px;}
-.head{text-align:center;margin-bottom:24px;}
+body{background:#f0ede4;min-height:100vh;padding:0 16px 30px;}
+.nav{background:rgba(255,255,255,.92);border-bottom:1.5px solid #e0d8c4;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);margin:0 -16px;}
+.nav-in{max-width:890px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
+.brand{display:flex;align-items:center;gap:10px;color:#14213D;font-weight:700;font-size:15px;letter-spacing:2px;text-decoration:none;}
+.brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);}
+.back{font-size:13px;color:#8a97a8;border:1px solid #e0d8c4;border-radius:999px;padding:6px 16px;text-decoration:none;background:#fffdf7;}
+.back:hover{color:#14213D;background:#fdf6e3;}
+.head{text-align:center;margin:30px 0 24px;}
 .head h1{font-size:25px;color:#1d2b3f;letter-spacing:2px;}
 .head p{font-size:14px;color:#8a97a8;margin-top:8px;}
 .list{max-width:860px;margin:0 auto;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(30,40,60,.10);}
@@ -31,6 +37,7 @@ body{background:#f0ede4;min-height:100vh;padding:30px 16px;}
 </style>
 </head>
 <body>
+<nav><div class="nav-in"><a class="brand" href="/"><span class="lamp"></span>人工智能应用平台</a><a class="back" href="/">← 返回平台首页</a></div></nav>
 <div class="head">
   <h1>📝 智能互动试卷平台</h1>
   <p>点击标题进入 · 也可整包下载离线使用</p>
