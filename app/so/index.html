@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课件资源搜索 · 羊里中心小学人工智能应用平台</title>
+<style>
+  :root{
+    --deep:#14213D; --deep3:#2A4370; --gold:#D9A521; --goldXL:#F2D57E;
+    --bg:#F7F9FC; --card:#FFFFFF; --line:#DFE4EC; --ink:#1A2233; --sub:#5B6577; --tint:#EAF0F8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+  a{text-decoration:none;color:inherit;}
+  nav{background:rgba(247,249,252,.92);position:sticky;top:0;z-index:5;}
+  .nav-in{max-width:900px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--deep);}
+  .brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);}
+  .brand b{font-size:16px;letter-spacing:2px;font-weight:700;}
+  .back{font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 16px;background:#fff;}
+  .back:hover{color:var(--deep);background:var(--tint);}
+  .hero{background:linear-gradient(170deg,#FBFCFE 0%,var(--tint) 70%,#E3EBF6 100%);border-bottom:1px solid var(--line);}
+  .hero-in{max-width:900px;margin:0 auto;padding:44px 20px 40px;}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:4px;color:var(--gold);border:1px solid rgba(217,165,33,.4);padding:5px 16px;border-radius:999px;margin-bottom:18px;background:rgba(217,165,33,.05);}
+  .hero h1{font-size:clamp(26px,4.5vw,36px);font-weight:800;letter-spacing:2px;color:var(--deep);}
+  .hero p.sub{margin-top:12px;font-size:14.5px;color:var(--sub);line-height:2;}
+  main{max-width:900px;margin:0 auto;padding:36px 20px 30px;}
+  .searchbox{display:flex;gap:10px;margin:26px 0 8px;}
+  .searchbox input{flex:1;border:2px solid var(--line);border-radius:12px;padding:14px 18px;font-size:16px;outline:none;background:#fff;color:var(--ink);}
+  .searchbox input:focus{border-color:var(--gold);}
+  .searchbox button{border:none;border-radius:12px;padding:14px 34px;font-size:16px;font-weight:700;letter-spacing:2px;cursor:pointer;background:linear-gradient(135deg,var(--deep),var(--deep3));color:#fff;}
+  .searchbox button:hover{background:var(--deep);}
+  .hot{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center;}
+  .hot span{font-size:13px;color:var(--sub);}
+  .hot a{font-size:13px;color:var(--deep3);background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 14px;}
+  .hot a:hover{border-color:var(--gold);color:#9A6B00;background:#FBF3DD;}
+  .sec-title{display:flex;align-items:center;gap:14px;margin:30px 0 18px;}
+  .sec-title::before{content:"";width:5px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep3));}
+  .sec-title h2{font-size:19px;letter-spacing:1px;color:var(--deep);}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,var(--gold),var(--goldXL),transparent 75%);opacity:.5;}
+  .step b{display:flex;align-items:center;gap:8px;font-size:15.5px;color:var(--deep);}
+  .step .no{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#C49016);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .step p{font-size:13px;color:var(--sub);line-height:1.85;margin-top:8px;}
+  .story{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:2.1;color:#33415e;}
+  .story b{color:var(--deep3);}
+  .tips{font-size:13px;color:#8a97ab;margin-top:16px;line-height:1.9;}
+  footer{background:var(--tint);border-top:1px solid var(--line);color:var(--sub);margin-top:30px;text-align:center;padding:24px 20px;font-size:12.5px;letter-spacing:.5px;line-height:2;}
+  footer b{color:var(--deep);}
+</style>
+</head>
+<body>
+<nav><div class="nav-in"><a class="brand" href="/"><span class="lamp"></span><b>人工智能应用平台</b></a><a class="back" href="/">← 返回平台首页</a></div></nav>
+<section class="hero"><div class="hero-in">
+  <div class="kicker">备课好帮手 · 人工智能赋能教学</div>
+  <h1>课件资源搜索</h1>
+  <p class="sub">输入课题名，一站直达教习网、学科网、百度文库、第一PPT等站点的优质课件——本工具依托人工智能搜索引擎构建，是课题《人工智能赋能乡村小学教师办公提效的实践研究》的教学应用成果。</p>
+  <div class="searchbox">
+    <input id="q" type="text" placeholder="输入课题名，如：角的度量 课件" autofocus>
+    <button onclick="go()">搜课件</button>
+  </div>
+  <div class="hot"><span>试试：</span><a href="#" onclick="return jump('角的度量 课件')">角的度量</a><a href="#" onclick="return jump('观潮 课件')">观潮</a><a href="#" onclick="return jump('小马过河 课件')">小马过河</a><a href="#" onclick="return jump('圆明园的毁灭 课件')">圆明园的毁灭</a><a href="#" onclick="return jump('Unit1 课件')">英语 Unit1</a></div>
+</div></section>
+<main>
+  <div class="sec-title"><h2>怎么用</h2></div>
+  <div class="flow">
+    <div class="step"><b><span class="no">1</span>输入课题名</b><p>例如"角的度量 课件""观潮 PPT"，关键词越具体结果越准。</p></div>
+    <div class="step"><b><span class="no">2</span>人工智能搜索</b><p>搜索引擎自动聚合多个课件站点的优质资源，干净无广告。</p></div>
+    <div class="step"><b><span class="no">3</span>点开下载</b><p>结果直达教习网、学科网、百度文库等站点的课件页面，挑选下载。</p></div>
+  </div>
+  <div class="sec-title"><h2>这个工具是怎样来的</h2></div>
+  <div class="story">备课找课件是老师们的日常刚需。我们把<b>人工智能搜索引擎</b>引入教学场景：搜索入口针对<b>小学课题关键词</b>做了优化，聚合教习网、学科网、百度文库等站点的课件资源；同时支持<b>网盘资源</b>与<b>图片素材</b>搜索，一个入口多种用途。工具由平台统一建设，老师们合作测试了多轮真实课题，持续完善中。</div>
+  <p class="tips">💡 搜索由欢乐搜索引擎驱动（so.efcc.cc）——支持课件教案、网盘资源、图片素材三种搜索；遇到好资源也可以直接分享给同事们。</p>
+</main>
+<footer>本工具由羊里中心小学 <b>朱凤华</b> 与教师团队合作建设 · 人工智能搜索引擎驱动<br>人工智能应用平台 · 羊里中心小学 · AI 时代，乡村学校的课堂也能有星辰大海 ✦</footer>
+<script>
+function jump(kw){ window.open("https://so.efcc.cc/search?q="+encodeURIComponent(kw)+"&cat=ppt","_blank"); return false; }
+function go(){ var v=document.getElementById("q").value.trim(); if(!v){ document.getElementById("q").focus(); return; } window.open("https://so.efcc.cc/search?q="+encodeURIComponent(v)+"&cat=ppt","_blank"); }
+document.getElementById("q").addEventListener("keydown",function(e){ if(e.key==="Enter") go(); });
+</script>
+</body>
+</html>
