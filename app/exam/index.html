@@ -3,52 +3,72 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>智能互动试卷平台</title>
+<title>智能互动试卷平台 · 羊里中心小学人工智能应用平台</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
-body{background:#f0ede4;min-height:100vh;padding:0 16px 30px;}
-.nav{background:rgba(255,255,255,.92);border-bottom:1.5px solid #e0d8c4;position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);margin:0 -16px;}
-.nav-in{max-width:890px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;}
-.brand{display:flex;align-items:center;gap:10px;color:#14213D;font-weight:700;font-size:15px;letter-spacing:2px;text-decoration:none;}
-.brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);}
-.back{font-size:13px;color:#8a97a8;border:1px solid #e0d8c4;border-radius:999px;padding:6px 16px;text-decoration:none;background:#fffdf7;}
-.back:hover{color:#14213D;background:#fdf6e3;}
-.head{text-align:center;margin:30px 0 24px;}
-.head h1{font-size:25px;color:#1d2b3f;letter-spacing:2px;}
-.head p{font-size:14px;color:#8a97a8;margin-top:8px;}
-.list{max-width:860px;margin:0 auto;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:16px;overflow:hidden;box-shadow:0 3px 14px rgba(30,40,60,.10);}
-.row{display:flex;align-items:center;gap:14px;padding:16px 22px;text-decoration:none;color:#1d2b3f;border-bottom:1px dashed #e0d8c4;transition:background .15s;}
-.row:last-child{border-bottom:none;}
-.row:hover{background:#fdf6e3;}
-.idx{width:34px;height:34px;border-radius:10px;background:#14213D;color:#e4b54c;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none;}
-.info{flex:1;min-width:0;}
-.info .t{font-size:17px;font-weight:700;line-height:1.4;}
-.info .d{font-size:13px;color:#8a97a8;margin-top:4px;line-height:1.6;}
-.tag{font-size:12px;color:#b8860b;background:#fdf3d8;border:1px solid #ead198;border-radius:20px;padding:3px 12px;white-space:nowrap;flex:none;}
-.go{color:#b8860b;font-size:14px;flex:none;}
-.story{max-width:860px;margin:26px auto 0;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:16px;padding:22px 26px;font-size:14.5px;line-height:2.05;color:#33415e;box-shadow:0 3px 14px rgba(30,40,60,.08);}
-.story b{color:#14213D;}
-.flow{max-width:860px;margin:14px auto 0;display:flex;gap:12px;flex-wrap:wrap;}
-.step{flex:1;min-width:220px;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:14px;padding:16px 18px;}
-.step b{display:flex;align-items:center;gap:8px;font-size:15px;color:#1d2b3f;}
-.step .no{width:22px;height:22px;border-radius:50%;background:#14213D;color:#e4b54c;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;}
-.step p{font-size:12.5px;color:#8a97a8;line-height:1.8;margin-top:7px;}
-.tip{max-width:860px;margin:22px auto 0;font-size:13px;color:#8a97a8;text-align:center;line-height:1.8;}
+  :root{
+    --deep:#14213D; --deep3:#2A4370; --gold:#D9A521; --goldXL:#F2D57E;
+    --bg:#F7F9FC; --card:#FFFFFF; --line:#DFE4EC; --ink:#1A2233; --sub:#5B6577; --tint:#EAF0F8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}
+  a{text-decoration:none;color:inherit;}
+  nav{background:rgba(247,249,252,.92);position:sticky;top:0;z-index:5;}
+  .nav-in{max-width:900px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--deep);}
+  .brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);}
+  .brand b{font-size:16px;letter-spacing:2px;font-weight:700;}
+  .back{font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 16px;background:#fff;}
+  .back:hover{color:var(--deep);background:var(--tint);}
+  .hero{background:linear-gradient(170deg,#FBFCFE 0%,var(--tint) 70%,#E3EBF6 100%);border-bottom:1px solid var(--line);}
+  .hero-in{max-width:900px;margin:0 auto;padding:44px 20px 40px;}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:4px;color:var(--gold);border:1px solid rgba(217,165,33,.4);padding:5px 16px;border-radius:999px;margin-bottom:18px;background:rgba(217,165,33,.05);}
+  .hero h1{font-size:clamp(26px,4.5vw,36px);font-weight:800;letter-spacing:2px;color:var(--deep);}
+  .hero p.sub{margin-top:12px;font-size:14.5px;color:var(--sub);line-height:2;}
+  main{max-width:900px;margin:0 auto;padding:36px 20px 30px;}
+  .sec-title{display:flex;align-items:center;gap:14px;margin:30px 0 18px;}
+  .sec-title::before{content:"";width:5px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep3));}
+  .sec-title h2{font-size:19px;letter-spacing:1px;color:var(--deep);}
+  .story{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:2.1;color:#33415e;}
+  .story b{color:var(--deep3);}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,var(--gold),var(--goldXL),transparent 75%);opacity:.5;}
+  .step b{display:flex;align-items:center;gap:8px;font-size:15.5px;color:var(--deep);}
+  .step .no{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#C49016);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .step p{font-size:13px;color:var(--sub);line-height:1.85;margin-top:8px;}
+  .tblwrap{border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  .row{display:flex;align-items:center;gap:14px;padding:16px 22px;background:var(--card);border-bottom:1px solid #eef2f7;transition:background .15s;}
+  .row:last-child{border-bottom:none;}
+  .row:hover{background:#fdf6e3;}
+  .idx{width:34px;height:34px;border-radius:10px;background:var(--deep);color:var(--goldXL);font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none;}
+  .info{flex:1;min-width:0;}
+  .info .t{font-size:16.5px;font-weight:700;line-height:1.4;color:var(--deep);}
+  .info .d{font-size:13px;color:var(--sub);margin-top:4px;line-height:1.6;}
+  .tag{font-size:12px;color:#9A6B00;background:#FBF3DD;border:1px solid #EAD198;border-radius:20px;padding:3px 12px;white-space:nowrap;flex:none;}
+  .go{color:var(--deep3);font-size:14px;font-weight:600;flex:none;}
+  .row:hover .go{color:var(--gold);}
+  .tip{font-size:13px;color:#8a97ab;margin-top:16px;line-height:1.9;}
+  footer{background:var(--tint);border-top:1px solid var(--line);color:var(--sub);margin-top:30px;text-align:center;padding:24px 20px;font-size:12.5px;letter-spacing:.5px;line-height:2;}
+  footer b{color:var(--deep);}
 </style>
 </head>
 <body>
-<nav><div class="nav-in"><a class="brand" href="/"><span class="lamp"></span>人工智能应用平台</a><a class="back" href="/">← 返回平台首页</a></div></nav>
-<div class="head">
-  <h1>📝 智能互动试卷平台</h1>
-  <p>点击标题进入 · 也可整包下载离线使用</p>
-</div>
-<div class="story"><b>这些试卷是怎样做出来的：</b>老师们先一起研读教材，定好单元主题和题型，再借助<b>智谱清言、DeepSeek、豆包</b>等人工智能工具按设计生成题稿，然后老师们逐题审核、修改、试做——<b>题目的科学性、难度和答案始终由老师把关</b>，AI 负责帮忙提效。每一份都是可以直接进课堂的活试卷。</div>
-<div class="flow">
-  <div class="step"><b><span class="no">1</span>教师共研出题</b><p>集体研读教材，定单元主题、题型和难度梯度。</p></div>
-  <div class="step"><b><span class="no">2</span>AI 工具出题稿</b><p>智谱清言、DeepSeek、豆包等按设计生成初稿。</p></div>
-  <div class="step"><b><span class="no">3</span>教师合作定稿</b><p>逐题审核修改、试做打磨，贴合课堂才上线。</p></div>
-</div>
-<div class="list">
+<nav><div class="nav-in"><a class="brand" href="/"><span class="lamp"></span><b>人工智能应用平台</b></a><a class="back" href="/">← 返回平台首页</a></div></nav>
+<section class="hero"><div class="hero-in">
+  <div class="kicker">课堂实际在用 · 人工智能赋能教学</div>
+  <h1>智能互动试卷平台</h1>
+  <p class="sub">老师们合作出题、AI 辅助生成、课堂大屏互动——本页面是课题《人工智能赋能乡村小学教师办公提效的实践研究》的教学应用展示，成果持续更新。</p>
+</div></section>
+<main>
+  <div class="sec-title"><h2>我们是怎样用 AI 做试卷的</h2></div>
+  <div class="story">这里的每一份试卷，都是我们老师们<b>合作完成</b>的成果：大家先一起研读教材，定好单元主题和题型，再借助<b>智谱清言、DeepSeek、豆包</b>等人工智能工具按设计生成题稿，然后老师们逐题审核、修改、试做——<b>题目的科学性、难度和答案始终由老师把关</b>，AI 帮忙提效。每一份都是可以直接进课堂的活试卷。</div>
+  <div class="flow" style="margin-top:16px">
+    <div class="step"><b><span class="no">1</span>教师共研出题</b><p>集体研读教材，定单元主题、题型和难度梯度。</p></div>
+    <div class="step"><b><span class="no">2</span>AI 工具出题稿</b><p>智谱清言、DeepSeek、豆包等按设计生成初稿。</p></div>
+    <div class="step"><b><span class="no">3</span>教师合作定稿</b><p>逐题审核修改、试做打磨，贴合课堂才上线。</p></div>
+  </div>
+  <div class="sec-title"><h2>试卷列表</h2></div>
+  <div class="tblwrap">
   <a class="row" href="unit1-3/" target="_blank" rel="noopener">
     <span class="idx">1</span>
     <div class="info">
@@ -58,8 +78,10 @@ body{background:#f0ede4;min-height:100vh;padding:0 16px 30px;}
     <span class="tag">活试卷 · 含听力</span>
     <span class="go">进入 →</span>
   </a>
-</div>
-<div class="tip">💡 离线使用：整包下载解压后双击 index.html 即可，无需联网。<br><span style="font-size:12px;color:#b0a894;">本工具由羊里中心小学 张玲 与教师团队合作制作 · 多种人工智能工具协同构建</span></div>
+  </div>
+  <p class="tip">💡 离线使用：整包下载解压后双击 index.html 即可，无需联网。</p>
+</main>
+<footer>本工具由羊里中心小学 <b>张玲</b> 与教师团队合作制作 · 多种人工智能工具协同构建<br>人工智能应用平台 · 羊里中心小学 · AI 时代，乡村学校的课堂也能有星辰大海 ✦</footer>
 <script>
 /* 线上：相对链接升为绝对（/exam 无尾斜杠时相对解析会丢层级）；离线 file:// 保持相对 */
 if (location.protocol !== 'file:') {
