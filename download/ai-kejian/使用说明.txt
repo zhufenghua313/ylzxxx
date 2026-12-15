@@ -1,0 +1,5 @@
+《AI辅助课件制作》工具文件区
+
+这个文件夹存放"AI 辅助课件制作"工具产出的课件、学案等文件。
+上传方法：GitHub 网页打开 download/ai-kejian/ → Add file → Upload files → 拖入文件 → Commit。
+传好后刷新 ylzxxx.efcc.cc/download/ai-kejian/ 列表自动出现，无需改任何代码。
