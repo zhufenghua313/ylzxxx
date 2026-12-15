@@ -20,6 +20,13 @@ body{background:#f0ede4;min-height:100vh;padding:30px 16px;}
 .info .d{font-size:13px;color:#8a97a8;margin-top:4px;line-height:1.6;}
 .tag{font-size:12px;color:#b8860b;background:#fdf3d8;border:1px solid #ead198;border-radius:20px;padding:3px 12px;white-space:nowrap;flex:none;}
 .go{color:#b8860b;font-size:14px;flex:none;}
+.story{max-width:860px;margin:26px auto 0;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:16px;padding:22px 26px;font-size:14.5px;line-height:2.05;color:#33415e;box-shadow:0 3px 14px rgba(30,40,60,.08);}
+.story b{color:#14213D;}
+.flow{max-width:860px;margin:14px auto 0;display:flex;gap:12px;flex-wrap:wrap;}
+.step{flex:1;min-width:220px;background:#fffdf7;border:1.5px solid #e0d8c4;border-radius:14px;padding:16px 18px;}
+.step b{display:flex;align-items:center;gap:8px;font-size:15px;color:#1d2b3f;}
+.step .no{width:22px;height:22px;border-radius:50%;background:#14213D;color:#e4b54c;font-size:12px;font-weight:800;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+.step p{font-size:12.5px;color:#8a97a8;line-height:1.8;margin-top:7px;}
 .tip{max-width:860px;margin:22px auto 0;font-size:13px;color:#8a97a8;text-align:center;line-height:1.8;}
 </style>
 </head>
@@ -27,6 +34,12 @@ body{background:#f0ede4;min-height:100vh;padding:30px 16px;}
 <div class="head">
   <h1>📝 智能互动试卷平台</h1>
   <p>点击标题进入 · 也可整包下载离线使用</p>
+</div>
+<div class="story"><b>这些试卷是怎样做出来的：</b>老师们先一起研读教材，定好单元主题和题型，再借助<b>智谱清言、DeepSeek、豆包</b>等人工智能工具按设计生成题稿，然后老师们逐题审核、修改、试做——<b>题目的科学性、难度和答案始终由老师把关</b>，AI 负责帮忙提效。每一份都是可以直接进课堂的活试卷。</div>
+<div class="flow">
+  <div class="step"><b><span class="no">1</span>教师共研出题</b><p>集体研读教材，定单元主题、题型和难度梯度。</p></div>
+  <div class="step"><b><span class="no">2</span>AI 工具出题稿</b><p>智谱清言、DeepSeek、豆包等按设计生成初稿。</p></div>
+  <div class="step"><b><span class="no">3</span>教师合作定稿</b><p>逐题审核修改、试做打磨，贴合课堂才上线。</p></div>
 </div>
 <div class="list">
   <a class="row" href="unit1-3/" target="_blank" rel="noopener">
@@ -39,7 +52,7 @@ body{background:#f0ede4;min-height:100vh;padding:30px 16px;}
     <span class="go">进入 →</span>
   </a>
 </div>
-<div class="tip">💡 离线使用：整包下载解压后双击 index.html 即可，无需联网。<br>新试卷由 WorkBuddy 上传到对应文件夹后自动出现在此列表。<br><span style="font-size:12px;color:#b0a894;">由 WorkBuddy 辅助制作</span></div>
+<div class="tip">💡 离线使用：整包下载解压后双击 index.html 即可，无需联网。<br><span style="font-size:12px;color:#b0a894;">本工具由羊里中心小学 朱凤华 与教师团队合作制作 · 多种人工智能工具协同构建</span></div>
 <script>
 /* 线上：相对链接升为绝对（/exam 无尾斜杠时相对解析会丢层级）；离线 file:// 保持相对 */
 if (location.protocol !== 'file:') {
