@@ -75,8 +75,8 @@
 </main>
 <footer>本工具由羊里中心小学 <b>朱凤华</b> 与教师团队合作建设 · 人工智能搜索引擎驱动<br>人工智能应用平台 · 羊里中心小学 · AI 时代，乡村学校的课堂也能有星辰大海 ✦</footer>
 <script>
-function jump(kw){ window.open("https://so.efcc.cc/search?q="+encodeURIComponent(kw)+"&cat=ppt","_blank"); return false; }
-function go(){ var v=document.getElementById("q").value.trim(); if(!v){ document.getElementById("q").focus(); return; } window.open("https://so.efcc.cc/search?q="+encodeURIComponent(v)+"&cat=ppt","_blank"); }
+function jump(kw){ location.href="/so/search?q="+encodeURIComponent(kw)+"&cat=ppt"; return false; }
+function go(){ var v=document.getElementById("q").value.trim(); if(!v){ document.getElementById("q").focus(); return; } location.href="/so/search?q="+encodeURIComponent(v)+"&cat=ppt"; }
 document.getElementById("q").addEventListener("keydown",function(e){ if(e.key==="Enter") go(); });
 </script>
 </body>
