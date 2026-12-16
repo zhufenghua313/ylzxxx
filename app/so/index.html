@@ -20,6 +20,11 @@
   h1 .ico{margin-right:6px;margin-left:-14px;}
   .searchbox{display:flex;gap:10px;margin-top:30px;width:100%;max-width:640px;}
   .searchbox input{flex:1;border:2px solid #D5DEEA;border-radius:12px;padding:14px 18px;font-size:16px;outline:none;background:#fff;color:#1A2233;}
+  .searchbox button{padding:14px 32px;font-size:16px;border:0;border-radius:12px;background:linear-gradient(135deg,#FF512F,#DD2476);color:#fff;font-weight:700;cursor:pointer;white-space:nowrap;}
+  .searchbox button:hover{filter:brightness(1.08);}
+  .tabs{display:flex;gap:8px;margin-top:20px;flex-wrap:wrap;justify-content:center;}
+  .tab{padding:6px 16px;border-radius:16px;background:#fff;color:#1D3557;text-decoration:none;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);cursor:pointer;border:0;}
+  .tab.on{background:#1D3557;color:#fff;}
   .searchbox input:focus{border-color:#2A4370;}
   .searchbox button{border:none;border-radius:12px;padding:14px 34px;font-size:16px;font-weight:700;letter-spacing:2px;cursor:pointer;background:linear-gradient(135deg,#FF7A45,#E34B4B);color:#fff;}
   .searchbox button:hover{filter:brightness(1.06);}
@@ -36,10 +41,17 @@
     <input id="q" type="text" placeholder="输入关键词，如：角的度量 课件 / 观潮 教案 / 成绩统计表" autofocus>
     <button onclick="go()">去搜索</button>
   </div>
+  <div class="tabs">
+    <button class="tab" data-cat="pan" onclick="pick(this)">网盘</button>
+    <button class="tab" data-cat="img" onclick="pick(this)">图片</button>
+    <button class="tab on" data-cat="ppt" onclick="pick(this)">教学资源</button>
+  </div>
 </div>
 <footer>本工具由羊里中心小学 <b>朱凤华</b> 与教师团队合作制作 · 页面托管于 GitHub 平台存放 · 多种人工智能工具协同构建</footer>
 <script>
-function go(){ var v=document.getElementById("q").value.trim(); if(!v){ document.getElementById("q").focus(); return; } location.href="/so/search?q="+encodeURIComponent(v)+"&cat=ppt"; }
+var CAT="ppt";
+function pick(el){ document.querySelectorAll(".tab").forEach(function(t){ t.classList.remove("on"); }); el.classList.add("on"); CAT=el.dataset.cat; document.getElementById("q").focus(); }
+function go(){ var v=document.getElementById("q").value.trim(); if(!v){ document.getElementById("q").focus(); return; } location.href="/so/search?q="+encodeURIComponent(v)+"&cat="+CAT; }
 document.getElementById("q").addEventListener("keydown",function(e){ if(e.key==="Enter") go(); });
 </script>
 </body>
