@@ -7,6 +7,14 @@
 <style>
   *{margin:0;padding:0;box-sizing:border-box;}
   body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:#F7F9FC;color:#1A2233;min-height:100vh;display:flex;flex-direction:column;}
+  nav{background:rgba(247,249,252,.92);border-bottom:1px solid #DFE4EC;}
+  .nav-in{max-width:1060px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;color:#14213D;text-decoration:none;}
+  .brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);animation:breath 2.6s ease-in-out infinite;}
+  .brand b{font-size:16px;letter-spacing:2px;font-weight:700;}
+  @keyframes breath{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .back{font-size:13px;color:#5B6577;text-decoration:none;border:1px solid #DFE4EC;border-radius:999px;padding:6px 16px;background:#fff;}
+  .back:hover{color:#14213D;background:#EAF0F8;}
   .wrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px 40px;text-align:center;}
   h1{font-size:clamp(26px,5vw,34px);font-weight:800;letter-spacing:2px;color:#14213D;}
   h1 .ico{margin-right:10px;}
@@ -21,6 +29,7 @@
 </style>
 </head>
 <body>
+<nav><div class="nav-in"><a class="brand" href="/"><span class="lamp"></span><b>人工智能应用平台</b></a><a class="back" href="/">← 返回平台首页</a></div></nav>
 <div class="wrap">
   <h1><span class="ico">🔍</span>教学资源搜索</h1>
   <div class="searchbox">
