@@ -37,7 +37,7 @@
     <button onclick="go()">去搜索</button>
   </div>
 </div>
-<footer>羊里中心小学人工智能应用平台 · 干净无广告 · <a href="/">返回平台首页</a></footer>
+<footer>本工具由羊里中心小学 <b>朱凤华</b> 与教师团队合作制作 · 页面托管于 GitHub 平台存放 · 多种人工智能工具协同构建</footer>
 <script>
 function go(){ var v=document.getElementById("q").value.trim(); if(!v){ document.getElementById("q").focus(); return; } location.href="/so/search?q="+encodeURIComponent(v)+"&cat=ppt"; }
 document.getElementById("q").addEventListener("keydown",function(e){ if(e.key==="Enter") go(); });
