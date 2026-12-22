@@ -42,7 +42,8 @@ async function davPropfind(env, dir) {
   const creds = await davCreds(env);
   if (!creds || !creds.account || !creds.password) return { err: "后台未配置 123 网盘凭据" };
   const auth = btoa(creds.account + ":" + creds.password);
-  const r = await fetch("https://webdav.123pan.cn/webdav/" + davSeg(dir), { method: "PROPFIND", headers: { "Authorization": "Basic " + auth, "Depth": "1" } });
+  let r = null;
+  try { r = await fetch("https://webdav.123pan.cn/webdav/" + davSeg(dir), { method: "PROPFIND", headers: { "Authorization": "Basic " + auth, "Depth": "1" } }); } catch (e) { return { err: "123网盘连接异常: " + (e && e.message ? e.message : e) }; }
   if (r.status !== 207) return { err: "123 网盘连接失败（" + r.status + "）" };
   const xml = await r.text();
   const entries = [];
@@ -194,7 +195,7 @@ background:linear-gradient(135deg,var(--gold),var(--goldL));color:#14213D;}
 .msg.ok{color:#7FE0A8;background:rgba(46,125,79,.15);}
 .msg.err{color:#E88;background:rgba(176,58,46,.15);}
 a{color:var(--goldL);font-size:12.5px;text-decoration:none;display:inline-block;margin-top:16px;opacity:.8;}
-</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box">
+</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box">
 <h1><span class="dot"></span>找回密码</h1>
 <p>输入您注册的邮箱<br>我们会发一封改密码的邮件给您</p>
 ${msg ? `<div class="msg ${msg.ok ? "ok" : "err"}">${msg.text}</div>` : ""}
@@ -228,7 +229,7 @@ background:linear-gradient(135deg,var(--gold),var(--goldL));color:#14213D;}
 .msg.ok{color:#7FE0A8;background:rgba(46,125,79,.15);}
 .msg.err{color:#E88;background:rgba(176,58,46,.15);}
 a{color:var(--goldL);font-size:12.5px;text-decoration:none;display:inline-block;margin-top:16px;opacity:.8;}
-</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box">
+</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box">
 <h1><span class="dot"></span>设置新密码</h1>
 <p>来自邮件的重置链接 · 15分钟内有效</p>
 ${msg ? `<div class="msg ${msg.ok ? "ok" : "err"}">${msg.text}</div>` : ""}
@@ -281,14 +282,14 @@ a{color:#1B4A7A;font-size:12.5px;text-decoration:none;display:inline-block;margi
 form.pane{display:none;}form.pane.on{display:block;}
 .hint{color:#8A97A8;font-size:12px;margin-top:6px;line-height:1.6;}
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314213D'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23E8BC4F'%3E${icon}%3C/text%3E%3C/svg%3E">
-</style></head><body>${isStation ? '<a href="/apps/station-admin/index.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">🛠 后台管理</a>' : ''}<div class="box">
+</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></div></nav>${isStation ? '<a href="/apps/station-admin/index.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">🛠 后台管理</a>' : ''}<div class="box">
 <h1><span class="dot"></span>${title}</h1>
 <p>${isStation || isPlatform ? "请输入进入密码" : "请选择身份登录"}</p>
 ${wrong ? '<div class="err">' + (wrongMsg || "密码不对，请重试") + '</div>' : ""}
 ${(isStation || isPlatform) ? `
 <form method="POST" action="/soft/__auth" id="huanleForm" onsubmit="try{var c=document.getElementById('rpChk'),i=document.getElementById('huanlePw'),K='rp-huanle';if(c&&c.checked){localStorage.setItem(K,i.value)}else{localStorage.removeItem(K)}}catch(e){}return true;">
 <div style="position:relative">
-<input type="password" name="${pwName}" placeholder="进入密码" autocomplete="new-password" data-form-id="${isStation ? "station-admin" : "platform"}" id="huanlePw" readonly onfocus="this.removeAttribute('readonly')" required style="padding-right:56px;text-align:left">
+<input type="password" name="${pwName}" placeholder="进入密码" autocomplete="current-password" data-form-id="${isStation ? "station-admin" : "platform"}" id="huanlePw" required style="padding-right:56px;text-align:left">
 <button type="button" id="eyeBtn" tabindex="-1" onclick="var e=document.getElementById('huanlePw');e.type=e.type==='password'?'text':'password';this.textContent=e.type==='password'?'👁':'🙈';e.focus()" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:18px;padding:4px 2px;color:#8A97A8;line-height:1">👁</button>
 </div>
 <label style="display:flex;align-items:flex-start;justify-content:flex-start;gap:8px;color:#5F7188;font-size:12.5px;margin-bottom:10px;cursor:pointer;text-align:left"><input type="checkbox" id="rpChk" style="width:15px;height:15px;margin:1px 0 0;flex-shrink:0;cursor:pointer"> 记住密码（本机·下次自动填好）</label>
@@ -304,7 +305,9 @@ ${(isStation || isPlatform) ? `
   var i=document.getElementById('huanlePw'),c=document.getElementById('rpChk');
   var saved=null;try{saved=localStorage.getItem(K)}catch(e){}
   if(saved){i.value=saved;c.checked=true;}else{i.value='';}
-  addEventListener('load',function(){setTimeout(function(){if(!c.checked)i.value='';},200);});/* 未记住=清空，防浏览器自动填 */
+  /* 2026-12-16 根治"点击登录没反应"：
+     去掉 readonly 锁+200ms 清空——那套防自动填充会跟浏览器自动填密码打架，
+     造成"看着有密码实际是空的"→点进入被浏览器静默拦截。浏览器自动填+本站记住密码，双轨并行 */
   document.getElementById('huanleForm').addEventListener('submit',function(){
     try{ if(c.checked) localStorage.setItem(K,i.value); else localStorage.removeItem(K); }catch(e){}
   });
@@ -317,8 +320,8 @@ ${(isStation || isPlatform) ? `
 <button type="button" class="tab" data-t="admin" onclick="sw('admin')">🛠 管理员</button>
 </div>
 <form method="POST" action="/soft/__auth" class="pane on" id="p-class">
-<input type="text" name="username" placeholder="用户名（如 yinianji1ban）" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" style="margin-bottom:8px" id="clsUser">
-<input type="password" name="pw_user" placeholder="账号密码" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" id="clsPw">
+<input type="text" name="username" placeholder="用户名（如 yinianji1ban）" autocomplete="off" style="margin-bottom:8px" id="clsUser">
+<input type="password" name="pw_user" placeholder="账号密码" autocomplete="new-password" id="clsPw">
 <label style="display:flex;align-items:center;justify-content:center;gap:6px;color:#5F7188;font-size:12px;margin:6px 0 10px;cursor:pointer"><input type="checkbox" id="rpCls" style="width:14px;height:14px;margin:0;flex-shrink:0;cursor:pointer"> 记住账号密码（本机）</label>
 <input type="hidden" name="rt" value="class">
 <input type="hidden" name="next" value="${nextVal}">
@@ -326,8 +329,8 @@ ${(isStation || isPlatform) ? `
 <div class="hint">本班报名表填写 · 查看成绩与各种表格</div>
 </form>
 <form method="POST" action="/soft/__auth" class="pane" id="p-scorer">
-<input type="text" name="username" placeholder="用户名（如 luquyuan1）" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" style="margin-bottom:8px" id="scrUser">
-<input type="password" name="pw_user" placeholder="账号密码" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" id="scrPw">
+<input type="text" name="username" placeholder="用户名（如 luquyuan1）" autocomplete="off" style="margin-bottom:8px" id="scrUser">
+<input type="password" name="pw_user" placeholder="账号密码" autocomplete="new-password" id="scrPw">
 <label style="display:flex;align-items:center;justify-content:center;gap:6px;color:#5F7188;font-size:12px;margin:6px 0 10px;cursor:pointer"><input type="checkbox" id="rpScr" style="width:14px;height:14px;margin:0;flex-shrink:0;cursor:pointer"> 记住账号密码（本机）</label>
 <input type="hidden" name="rt" value="scorer">
 <input type="hidden" name="next" value="${nextVal}">
@@ -336,7 +339,7 @@ ${(isStation || isPlatform) ? `
 </form>
 <form method="POST" action="/soft/__auth" class="pane" id="p-admin">
 <input type="text" name="username" placeholder="管理账号（总管理员留空）" autocomplete="off" style="margin-bottom:8px">
-<input type="password" name="${pwName}" placeholder="密码 / 进入密码" autocomplete="new-password" readonly onfocus="this.removeAttribute('readonly')" id="admPw">
+<input type="password" name="${pwName}" placeholder="密码 / 进入密码" autocomplete="new-password" id="admPw">
 <label style="display:flex;align-items:center;justify-content:center;gap:6px;color:#5F7188;font-size:12px;margin:6px 0 10px;cursor:pointer"><input type="checkbox" id="rpAdm" style="width:14px;height:14px;margin:0;flex-shrink:0;cursor:pointer"> 记住密码（本机·与程序制作平台共用）</label>
 <input type="hidden" name="rt" value="admin">
 <input type="hidden" name="next" value="${nextVal}">
@@ -1422,7 +1425,7 @@ body{font-family:"Microsoft YaHei",sans-serif;min-height:100vh;display:flex;alig
 h1{color:#fff;font-size:19px;margin-bottom:16px;}p{color:#5F7188;font-size:13px;margin-bottom:14px;}
 input{width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;font-size:15px;margin-bottom:12px;outline:none;text-align:center;}
 button{width:100%;padding:12px;border:none;border-radius:10px;cursor:pointer;font-size:15px;font-weight:bold;background:linear-gradient(135deg,#D9A521,#E8BC4F);color:#14213D;}
-</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box"><h1>🔑 重置共享站后台密码</h1>
+</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box"><h1>🔑 重置共享站后台密码</h1>
 <form method="POST" action="/share/__admin/reset?tok=${tok}">
 <input type="password" name="new" placeholder="新密码（至少6位）" minlength="6" autocomplete="new-password" required>
 <button type="submit">保存新密码</button></form></div></body></html>`, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
@@ -2338,15 +2341,26 @@ ${err ? `<div class="err">${err}</div>` : (msg || "")}
         const fidMatch = sess.file === "*" || sess.file === fname || norm(sess.file) === norm(fname) || fname.indexOf(sess.file + "/") === 0; /* v6.4：整体码放行夹内文件 */
         if (!fidMatch) return new Response("这个提取码无权下载此文件", { status: 403 });
         if (!fname || fname.indexOf("..") >= 0) return new Response("文件名不合法", { status: 400 });
-        /* v6.12 直链缓存 v2：命中则 Worker 直接拉 CDN 流（跳过 webdav 慢环节），仍中转套正确头——
-           QQ 系下载器按网址命名，302 裸 CDN 链无扩展名会被兜底成 .bin（站长 15:58 实测教训） */
+        /* v6.20 智能分流（站长 2026-12-16 15:03 拍板方案二，治多人同时下载 502）：
+           普通浏览器 → 302 直链（浏览器直连 123 CDN，几十人并发不挤 worker 通道；
+           实测 CDN 响应头自带 filename*=UTF-8'' 正确文件名，Chrome/Edge/手机浏览器命名无忧）；
+           QQ 系浏览器 → 保持中转（QQ 下载器按网址命名不认文件名头，直链会存成 .bin——站长 15:58 实测教训） */
+        const uaFull = request.headers.get("User-Agent") || "";
+        const isQQ = /MQQBrowser|QQBrowser|QQ\/|MicroMessenger|V1_AND_SQ/i.test(uaFull);
         const MIMES2 = { pdf: "application/pdf", mp4: "video/mp4", mp3: "audio/mpeg", txt: "text/plain; charset=utf-8", zip: "application/zip", rar: "application/vnd.rar", doc: "application/msword", docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", xls: "application/vnd.ms-excel", xlsx: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ppt: "application/vnd.ms-powerpoint", pptx: "application/vnd.openxmlformats-officedocument.presentationml.presentation", jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", gif: "image/gif", webp: "image/webp", apk: "application/vnd.android.package-archive", json: "application/json", js: "text/javascript; charset=utf-8" };
         const dlCacheKey = "share_dl_url:" + fname;
         const dlCached = await TVKV.get(dlCacheKey);
+        /* v6.20b 回滚（16:05 实测毙掉）：WebDAV 302 的 CDN 直链绑定首次请求方，
+           worker 拿的链给浏览器用会被 123 拒（download err: 50002）——全量恢复中转。
+           多人并发 502 治法改为：自动排队重试页（方案一） */
         if (dlCached) {
+          /* —— QQ 系：缓存直链中转（原 v6.12 逻辑，跳过 webdav 慢环节）—— */
           let rc = null;
+          /* v6.9j断点续传：透传浏览器Range头 */
+          const __rngC = request.headers.get("Range");
+          const __cH = __rngC ? { "Range": __rngC } : {};
           for (let i = 0; i < 2; i++) {
-            try { rc = await fetch(dlCached); } catch (e) { rc = null; }
+            try { rc = await fetch(dlCached, { headers: __cH }); } catch (e) { rc = null; }
             if (rc && rc.ok) break;
             if (rc) { try { rc.body && rc.body.cancel(); } catch (e2) {} rc = null; }
             if (i < 1) await new Promise(rs => setTimeout(rs, 400));
@@ -2359,9 +2373,12 @@ ${err ? `<div class="err">${err}</div>` : (msg || "")}
             h2.set("Content-Disposition", "attachment; filename*=UTF-8''" + encodeURIComponent(dn2));
             const cl2 = rc.headers.get("Content-Length");
             if (cl2) h2.set("Content-Length", cl2);
-            return new Response(rc.body, { status: 200, headers: h2 });
+            const cr2 = rc.headers.get("Content-Range");
+            if (cr2) h2.set("Content-Range", cr2);
+            h2.set("Accept-Ranges", "bytes");
+            return new Response(rc.body, { status: rc.status, headers: h2 });
           }
-          try { await TVKV.delete(dlCacheKey); } catch (e) {} /* CDN 链失效：清缓存走老路 */
+          try { await TVKV.delete(dlCacheKey); } catch (e) {}
         }
         let creds = null;
         try { creds = JSON.parse((await TVKV.get("share_webdav_creds")) || "null"); } catch (e) {}
@@ -2370,15 +2387,26 @@ ${err ? `<div class="err">${err}</div>` : (msg || "")}
         /* WebDAV GET 会 302 到 123 CDN 下载链——redirect:follow 自动跟 */
         /* v6.9h：123下载通道偶发522超时——自动重试2次（隔700ms），并把"超时"和"真没了"分开报 */
         let r = null;
+        /* v6.9j断点续传：透传浏览器Range头(上游206原样回传) */
+        const __rng = request.headers.get("Range");
+        const __dH = { "Authorization": "Basic " + auth };
+        if (__rng) __dH["Range"] = __rng;
         for (let i = 0; i < 3; i++) {
-          try { r = await fetch("https://webdav.123pan.cn/webdav/" + davSeg(fname), { headers: { "Authorization": "Basic " + auth }, redirect: "follow" }); } catch (e) { r = null; }
+          try { r = await fetch("https://webdav.123pan.cn/webdav/" + davSeg(fname), { headers: __dH, redirect: "follow" }); } catch (e) { r = null; }
           if (r && r.ok) break;
           if (r && (r.status === 404 || r.status === 403)) break; /* 这两种重试也没用，直接判 */
           if (i < 2) await new Promise(rs => setTimeout(rs, 700));
         }
-        if (!r) return new Response("网盘通道连接失败——请稍后再试", { status: 502 });
+        /* v6.21 方案一（站长 2026-12-16 拍板）：通道忙时不再让用户干点重试——
+           自动排队页（3 秒重载，最多 3 轮），轮到就开始下载，体验上"排队不失败" */
+        const rqN = parseInt(new URL(request.url).searchParams.get("rq") || "0", 10) || 0;
+        const retryPage = (why) => new Response('<!DOCTYPE html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">' + (rqN < 5
+          ? '<meta http-equiv="refresh" content="3;url=' + new URL(request.url).pathname + '?t=' + encodeURIComponent(t) + '&rq=' + (rqN + 1) + '">'
+            + '<body style="background:#f0f2f5;font-family:sans-serif;text-align:center;padding:40vh 0 0;color:#1B4A7A"><b>⏳ 下载排队中…</b><br><span style="font-size:14px;color:#5F7188">' + why + '，马上自动开始（第 ' + (rqN + 1) + ' 次尝试）</span>'
+          : '<body style="background:#f0f2f5;font-family:sans-serif;text-align:center;padding:40vh 0 0;color:#8A5A00"><b>现在下载的人有点多</b><br><span style="font-size:14px;color:#5F7188">请稍等十几秒，回到页面再点一次"下载"就能排上</span>'), { status: 200, headers: { "Content-Type": "text/html; charset=utf-8" } });
+        if (!r) return retryPage("网盘通道稍忙");
         if (r.status === 404) return new Response("文件不存在或已被删除", { status: 404 });
-        if (!r.ok) return new Response("网盘下载通道正忙（" + r.status + "）——请稍等几秒再点一次下载", { status: 502 });
+        if (!r.ok) return retryPage("通道正忙（" + r.status + "）");
         /* v6.11：顺手把最终 CDN 直链存 KV（30 分钟）——下次点下载秒 302 */
         try { if (r.url && r.url.indexOf("webdav") < 0) await TVKV.put(dlCacheKey, r.url, { expirationTtl: 1800 }); } catch (e) {}
         const h = new Headers(r.headers);
@@ -2389,7 +2417,10 @@ ${err ? `<div class="err">${err}</div>` : (msg || "")}
         const ctD = MIMES2[exD];
         if (ctD) h.set("Content-Type", ctD);
         h.set("Content-Disposition", "attachment; filename*=UTF-8''" + encodeURIComponent(dlName));
-        return new Response(r.body, { status: 200, headers: h });
+        h.set("Accept-Ranges", "bytes");
+        const crH = r.headers.get("Content-Range");
+        if (crH) h.set("Content-Range", crH);
+        return new Response(r.body, { status: r.status, headers: h });
       }
 
       /* —— POST = 验证提取码（v4.28b：一码一文件） —— */
@@ -2402,10 +2433,10 @@ ${err ? `<div class="err">${err}</div>` : (msg || "")}
         const hit = codes.find(c => c.pw && c.pw === pw);
         /* v4.29：过期码拒绝（exp=0 永久） */
         if (hit && hit.exp && Date.now() > hit.exp) {
-          return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box">
-<h1>📁 文件分享站</h1><p>输入提取码可以下载文件，<br>输入删除码可以删除文件。</p><p style="margin-top:10px;font-size:14px;color:#5F7188">⏳ 文件上传后默认保存 <b style="color:#8a6d1f">${shareDefDays}</b> 天</p>
+          return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box">
+<h1>📁 文件分享站</h1><p>输入提取码可以下载文件，<br>输入删除码可以删除文件。</p><p style="margin-top:8px;font-size:13.5px;color:#8a6d1f;background:#fff7e0;border:1px solid #f5d98a;border-radius:8px;padding:8px 12px;line-height:1.8">⏳ 点“提 交”后服务器要跑一趟网盘取件，约几秒——请耐心等页面跳转，<b>不要重复点击</b></p><p style="margin-top:10px;font-size:14px;color:#5F7188">⏳ 文件上传后默认保存 <b style="color:#8a6d1f">${shareDefDays}</b> 天</p>
 <div class="err">这个码已过期——请联系分享人获取新码</div>
-<form method="POST" action="/share"><input type="password" name="pw" placeholder="请在这里输入" autocomplete="new-password" autofocus required><button type="submit">提 交</button></form>
+<form method="POST" action="/share" onsubmit="var b=this.querySelector('button[type=submit]');if(b.disabled)return false;b.disabled=true;b.textContent='验证中…请稍候';"><input type="password" name="pw" placeholder="请在这里输入" autocomplete="new-password" autofocus required><button type="submit">提 交</button></form>
 </div><script>/* 防浏览器自动填旧码：进场清空（人打字不受影响） */(function(){var i=document.querySelector('input[name=pw]');if(i){var c=function(){i.value=''};setTimeout(c,50);setTimeout(c,300);addEventListener('load',function(){setTimeout(c,150)})}})();</script></body></html>`, { status: 401, headers: { "Content-Type": "text/html; charset=utf-8" } });
         }
         if (hit) {
@@ -2498,10 +2529,10 @@ ${err ? `<div class="err">${err}</div>` : (msg || "")}
 <a href="/share" style="display:block;text-align:center;padding:12px;border-radius:11px;background:linear-gradient(135deg,var(--gold),var(--goldL));color:#14213D;font-weight:700;font-size:15px;text-decoration:none">返回首页（可继续输码）</a>
 </div></body></html>`, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
         }
-        return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box">
-<h1>📁 文件分享站</h1><p>输入提取码可以下载文件，<br>输入删除码可以删除文件。</p>
+        return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box">
+<h1>📁 文件分享站</h1><p>输入提取码可以下载文件，<br>输入删除码可以删除文件。</p><p style="margin-top:8px;font-size:13.5px;color:#8a6d1f;background:#fff7e0;border:1px solid #f5d98a;border-radius:8px;padding:8px 12px;line-height:1.8">⏳ 点“提 交”后服务器要跑一趟网盘取件，约几秒——请耐心等页面跳转，<b>不要重复点击</b></p>
 <div class="err">码不对，请核对后重试</div>
-<form method="POST" action="/share"><input type="password" name="pw" placeholder="请在这里输入" autocomplete="new-password" autofocus required><button type="submit">提 交</button></form>
+<form method="POST" action="/share" onsubmit="var b=this.querySelector('button[type=submit]');if(b.disabled)return false;b.disabled=true;b.textContent='验证中…请稍候';"><input type="password" name="pw" placeholder="请在这里输入" autocomplete="new-password" autofocus required><button type="submit">提 交</button></form>
 <p style="margin-top:14px;font-size:16px">提取码/删除码请联系文件分享人获取</p>
 <div style="margin-top:18px;padding-top:16px;border-top:1px solid #d7dfea">
 <a href="/share/up" style="display:block;text-align:center;padding:12px;border-radius:11px;background:#fff;color:#1B4A7A;border:1.5px solid rgba(27,74,122,.3);text-decoration:none;font-weight:700;font-size:18px">📤 我要分享文件</a>
@@ -2527,14 +2558,34 @@ ${err ? `<div class="err">${err}</div>` : (msg || "")}
           /* v6.8：批量下载栏（站长15:12：整体码列表一键全部/勾选下载） */
           if (rows && show.length > 1) rows = `<div style="display:flex;align-items:center;gap:10px;margin-bottom:12px;padding:10px 12px;background:rgba(232,188,79,.07);border:1px solid rgba(232,188,79,.3);border-radius:10px;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:6px;font-size:14px;color:#5F7188;cursor:pointer"><input type="checkbox" onchange="var q=document.querySelectorAll('.dlChk');for(var i=0;i<q.length;i++)q[i].checked=this.checked" style="accent-color:#E8BC4F">全选</label><button type="button" onclick="dlBatch(1)" style="background:linear-gradient(135deg,#D9A521,#E8BC4F);color:#14213D;border:none;border-radius:8px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer">⬇ 一键全部下载</button><button type="button" onclick="dlBatch(0)" style="background:#fff;color:#8a6d1f;border:1px solid rgba(232,188,79,.55);border-radius:8px;padding:8px 16px;font-size:14px;cursor:pointer">下载所选</button><span id="dlStat" style="font-size:12.5px;color:#8A97A8"></span></div>` + rows;
         }
-        return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box" style="width:min(94vw,560px)">
+        return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box" style="width:min(94vw,560px)">
 <h1>📁 文件分享站</h1>
 ${rows}
 <div style="margin-top:14px">
 <a href="/share" style="display:block;text-align:center;padding:11px;border-radius:11px;border:1px solid rgba(232,188,79,.6);color:#8a6d1f;text-decoration:none;font-size:14px">← 返回文件分享站主页</a>
 </div>
 ${uaWv ? "<div style=\"margin:0 0 12px;padding:10px 13px;background:#fff;border:1px solid rgba(232,188,79,.45);border-radius:10px;font-size:13.5px;line-height:1.8;color:#5F7188\">📱 您正在<b style=\"color:#8a6d1f\">APP内浏览</b>——下载若不弹窗：点每行 <b style=\"color:#8a6d1f\">📋复制链接</b>，然后打开手机浏览器粘贴打开即可下载</div>" : ""}
-<script>function cpL(btn){var c=btn.parentNode.querySelector('.dlChk');var u=location.origin+c.getAttribute('data-url');var t2=document.createElement('textarea');t2.value=u;t2.style.position='fixed';t2.style.opacity='0';document.body.appendChild(t2);t2.select();t2.setSelectionRange(0,9999);try{document.execCommand('copy');btn.textContent='已复制✓';setTimeout(function(){btn.textContent='📋复制链接';},1800);}catch(e){prompt('请手动复制下载链接：',u);}t2.remove();}
+<script>/* v6.9i防连点：下载链接点击后8秒内禁重复+取件提示 */
+(function(){
+document.addEventListener('click',function(ev){
+var a=ev.target.closest&&ev.target.closest('a[href*="/share/dl/"]');
+if(!a)return;
+if(a.dataset.busy){ev.preventDefault();return}
+a.dataset.busy='1';
+var o=a.textContent;
+a.textContent='已开始取件…请勿重复点击';
+a.style.opacity='.55';
+setTimeout(function(){a.dataset.busy='';a.textContent=o;a.style.opacity=''},8000);
+});
+var fc=document.querySelector('.file');
+if(fc&&fc.parentNode&&!fc.parentNode.previousElementSibling){
+var tip=document.createElement('div');
+tip.style.cssText='margin:0 0 14px;padding:9px 12px;font-size:13.5px;line-height:1.8;color:#8a6d1f;background:#fff7e0;border:1px solid #f5d98a;border-radius:8px';
+tip.innerHTML='⏳ 点“下载”后服务器取件约需几秒到几十秒——浏览器开始下载前请耐心等待，<b>勿重复点击</b>';
+fc.parentNode.parentNode.insertBefore(tip,fc.parentNode);
+}
+})();
+function cpL(btn){var c=btn.parentNode.querySelector('.dlChk');var u=location.origin+c.getAttribute('data-url');var t2=document.createElement('textarea');t2.value=u;t2.style.position='fixed';t2.style.opacity='0';document.body.appendChild(t2);t2.select();t2.setSelectionRange(0,9999);try{document.execCommand('copy');btn.textContent='已复制✓';setTimeout(function(){btn.textContent='📋复制链接';},1800);}catch(e){prompt('请手动复制下载链接：',u);}t2.remove();}
 function dlBatch(all){var q=[].slice.call(document.querySelectorAll('.dlChk'));var list=all?q:q.filter(function(c){return c.checked});var st=document.getElementById('dlStat');if(!list.length){st.textContent='请先勾选要下载的文件';return;}st.textContent='开始下载 '+list.length+' 个文件…（多个文件会逐个开始，请允许浏览器连续下载）';list.forEach(function(c,i){setTimeout(function(){var f=document.createElement('iframe');f.style.display='none';f.src=c.getAttribute('data-url');document.body.appendChild(f);},i*1500);});}
 /* v6.11 预热钟：页面打开后静默逐个备好直链（每个一次，完成后下一个）——之后点下载秒开始 */
 (function(){var qs=[].slice.call(document.querySelectorAll('.dlChk')).map(function(c){return c.getAttribute('data-url')}).filter(Boolean);var wi=0;function wnext(){if(wi>=qs.length)return;var u=qs[wi++];var fm=u.match(/\/share\/dl\/([^?]+)/);var tm=u.match(/[?&]t=([^&]+)/);if(!fm||!tm)return wnext();try{fetch('/share/warm?f='+fm[1]+'&t='+tm[1]).then(function(){wnext()}).catch(function(){wnext()});}catch(e){wnext()}}wnext();})();</script></body></html>`, { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
@@ -2543,10 +2594,10 @@ function dlBatch(all){var q=[].slice.call(document.querySelectorAll('.dlChk'));v
 
       /* —— GET 无 token = 密码页 —— */
       const shareDefDays = await shareDefaultDays();
-      return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box">
-<h1>📁 文件分享站</h1><p>输入提取码可以下载文件，<br>输入删除码可以删除文件。</p>
+      return new Response(`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>文件分享站</title><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2316233b'/%3E%3Cpath d='M13 21a4 4 0 0 1 4-4h10.5l4.5 5.5H47a4 4 0 0 1 4 4V43a4 4 0 0 1-4 4H17a4 4 0 0 1-4-4z' fill='%23E8BC4F'/%3E%3Cpath d='M13 27h38' stroke='%2316233b' stroke-width='1.6' opacity='.35'/%3E%3C/svg%3E"/><style>${pageCSS}</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box">
+<h1>📁 文件分享站</h1><p>输入提取码可以下载文件，<br>输入删除码可以删除文件。</p><p style="margin-top:8px;font-size:13.5px;color:#8a6d1f;background:#fff7e0;border:1px solid #f5d98a;border-radius:8px;padding:8px 12px;line-height:1.8">⏳ 点“提 交”后服务器要跑一趟网盘取件，约几秒——请耐心等页面跳转，<b>不要重复点击</b></p>
 <p style="margin-top:10px;font-size:16px">提取码/删除码请联系文件分享人获取</p>
-<form method="POST" action="/share"><input type="password" name="pw" placeholder="请在这里输入" autocomplete="new-password" autofocus required><button type="submit">提 交</button></form>
+<form method="POST" action="/share" onsubmit="var b=this.querySelector('button[type=submit]');if(b.disabled)return false;b.disabled=true;b.textContent='验证中…请稍候';"><input type="password" name="pw" placeholder="请在这里输入" autocomplete="new-password" autofocus required><button type="submit">提 交</button></form>
 <div style="margin-top:18px;padding-top:16px;border-top:1px solid #d7dfea">
 <a href="/share/up" style="display:block;text-align:center;padding:12px;border-radius:11px;background:#fff;color:#1B4A7A;border:1.5px solid rgba(27,74,122,.3);text-decoration:none;font-weight:700;font-size:18px">📤 点此去上传并分享文件</a>
 <p style="font-size:14px;color:#5F7188;margin-top:8px;margin-bottom:0">⏳ 文件上传后默认保存 <b style="color:#8a6d1f">${shareDefDays}</b> 天</p>
@@ -2567,7 +2618,7 @@ input:focus{border-color:var(--gold);}
 button{width:100%;padding:15px;border:none;border-radius:10px;cursor:pointer;font-size:18px;font-weight:bold;background:linear-gradient(135deg,var(--gold),var(--goldL));color:#14213D;}
 .ok{color:#7ED8A0;margin-bottom:12px;font-size:14px;}.err{color:#E88;margin-bottom:12px;font-size:13.5px;}
 a{color:var(--goldL);font-size:12.5px;text-decoration:none;display:inline-block;margin-top:14px;}
-</style></head><body><a href="/share/admin.html" style="position:fixed;top:12px;right:14px;font-size:14px;color:#5F7188;text-decoration:none;border:1px solid #d7dfea;padding:7px 14px;border-radius:99px;background:#fff;box-shadow:0 2px 8px rgba(9,30,66,.08)">⚙️ 后台管理</a><div class="box">
+</style></head><body><nav style="position:fixed;top:0;left:0;right:0;z-index:50;background:#f0f2f5;backdrop-filter:blur(8px)"><div style="max-width:900px;margin:0 auto;padding:10px 18px;display:flex;align-items:center;justify-content:space-between;box-sizing:border-box"><a href="/" style="display:flex;align-items:center;gap:9px;color:#1B4A7A;font-weight:700;font-size:14.5px;letter-spacing:1.5px;text-decoration:none"><span style="width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);flex:none"></span>欢乐工具站</a><span style="display:flex;gap:8px"><a href="/share/admin.html" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">⚙️ 后台管理</a><a href="/" style="font-size:13.5px;color:#1B4A7A;text-decoration:none;border:1px solid rgba(27,74,122,.3);padding:6px 14px;border-radius:99px;background:#fff;font-weight:600;white-space:nowrap">← 返回工具站</a></span></div></nav><div class="box">
 <h1>🔑 找回 GitHub 令牌</h1>
 <p>输入本站的找回邮箱，云端备份的令牌将发送到邮箱</p>
 ${info && info.ok ? '<div class="ok">✅ ' + info.text + '</div>' : ""}
@@ -2992,23 +3043,144 @@ export default {
       if (p === "/" || p === "/index") {
         return new Response(WORKBUDDY_HOME, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=600" } });
       }
+      /* 【2026-12-15】课件资源搜索：/so → 仓库落地页（app/so/index.html）；
+         /so/xxx → 反代 so.efcc.cc + 品牌改写（引擎共用欢乐搜索，外观是学校专用） */
+      if (p === "/so" || p === "/so/" || p.startsWith("/so/")) {
+        if (p === "/so" || p === "/so/") {
+          const __scb = Math.floor(Date.now()/10000);
+          const __sr = await fetch("https://raw.githubusercontent.com/zhufenghua313/ylzxxx/main/app/so/index.html?cb=" + __scb, { cf: { cacheTtl: 0 } });
+          if (__sr.ok) return new Response(__sr.body, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+          return new Response("so: not found", { status: 404 });
+        }
+        const __sub = p.slice(4);
+        const __up = "https://so.efcc.cc/" + __sub + __u.search;
+        let __ur;
+        /* 同 zone Worker 互 fetch 实测 522（20s 超时实锤），workers.dev 被墙——
+           改走 Service Binding：env.AFC 直连 afcc-search worker（CF 官方 worker 间通道） */
+        try { __ur = await env.AFC.fetch(new Request(__up, { headers: { "User-Agent": "Mozilla/5.0", "Accept-Language": "zh-CN,zh;q=0.9" } })); }
+        catch (e) { return new Response("SO-PROXY-ERR: " + e.message + " | " + __up, { status: 502, headers: { "Content-Type": "text/plain; charset=utf-8" } }); }
+        const __uct = __ur.headers.get("Content-Type") || "text/html; charset=utf-8";
+        if (__uct.includes("text/html")) {
+          let html = await __ur.text();
+          html = html.split('action="/search"').join('action="/so/search"');
+          html = html.split('href="/search').join('href="/so/search');
+          html = html.split("🔍 欢乐搜索").join("🔍 教学资源搜索");
+          html = html.split("<title>欢乐搜索").join("<title>教学资源搜索");
+          /* 【2026-12-16】结果页与落地页四项统一（站长拍板）：
+             ① 顶栏（品牌灯+返回平台首页）② 按钮"搜索"→"去搜索" ③ 页脚换定稿文案 ④ favicon 指回平台图标 */
+          html = html.replace(/<link rel="icon"[^>]*>/, '<link rel="icon" href="/favicon.ico">');
+          html = html.split("<button>搜索</button>").join("<button>去搜索</button>");
+          html = html.split("afcc.cc · 站长私人搜索 · 干净无广告 · 结果按新鲜度排序").join("本工具由羊里中心小学 <b>朱凤华</b> 与教师团队合作制作 · 页面托管于 GitHub 平台存放 · 多种人工智能工具协同构建");
+          if (html.includes("<body>") && !html.includes("yltop")) {
+            html = html.replace("<body>", `<body><style>.yltop{background:rgba(247,249,252,.92)}.yltop .in{max-width:760px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between}.yltop .bd{display:flex;align-items:center;gap:10px;color:#14213D;font-weight:700;font-size:16px;letter-spacing:2px;text-decoration:none}.yltop .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);animation:ylb 2.6s ease-in-out infinite}@keyframes ylb{0%,100%{opacity:1}50%{opacity:.3}}.yltop .bk{font-size:13px;color:#5B6577;border:1px solid #DFE4EC;border-radius:999px;padding:6px 16px;background:#fff;text-decoration:none}.yltop .bk:hover{color:#14213D;background:#EAF0F8}/* 结果页松绑（与落地页节奏对齐） */body>h1{margin-top:36px;margin-bottom:28px}form{margin-bottom:22px}.tabs{margin-bottom:30px}.item{margin:16px auto;padding:16px 18px}</style><div class="yltop"><div class="in"><a class="bd" href="/"><span class="lamp"></span>人工智能应用平台</a><a class="bk" href="/">← 返回平台首页</a></div></div>`);
+          }
+          return new Response(html, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+        }
+        return new Response(__ur.body, { status: __ur.status, headers: { "Content-Type": __uct, "Cache-Control": "public, max-age=600" } });
+      }
+      if (p === "/kt" || p.startsWith("/kt/")) {
+        let __kfp = (p === "/kt" || p === "/kt/") ? "app/kt/index.html" : "app/kt/" + p.slice(4);
+        if (!/\.[a-z0-9]+$/i.test(__kfp)) __kfp = __kfp.replace(/\/$/, "") + "/index.html";
+        const __kcb = Math.floor(Date.now()/10000);
+        const __kr = await fetch("https://raw.githubusercontent.com/zhufenghua313/ylzxxx/main/" + __kfp + "?cb=" + __kcb, { cf: { cacheTtl: 0 } });
+        const __kext = __kfp.split(".").pop();
+        const __kct = __kext === "html" ? "text/html; charset=utf-8" : __kext === "jpg" || __kext === "jpeg" ? "image/jpeg" : __kext === "png" ? "image/png" : "application/octet-stream";
+        const __kcc = __kext === "html" ? "no-store" : "public, max-age=3600";
+        return new Response(__kr.body, { status: __kr.status, headers: { "Content-Type": __kct, "Cache-Control": __kcc } });
+      }
+      if (p === "/download" || p.startsWith("/download/")) {
+        const __dcb = Math.floor(Date.now()/10000);
+        let __dsub = (p === "/download") ? "/" : p.slice(9);
+        try { __dsub = decodeURIComponent(__dsub); } catch (e) {}
+        if (/\.[a-z0-9]+$/i.test(__dsub)) {
+          const __dfp = "download/" + __dsub.split("/").filter(Boolean).map(encodeURIComponent).join("/");
+          const __dr = await fetch("https://raw.githubusercontent.com/zhufenghua313/ylzxxx/main/" + __dfp + "?cb=" + __dcb, { cf: { cacheTtl: 0 } });
+          const __dext = __dsub.split(".").pop().toLowerCase();
+          const __dmime = { html:"text/html; charset=utf-8", pdf:"application/pdf", zip:"application/zip", doc:"application/msword", docx:"application/vnd.openxmlformats-officedocument.wordprocessingml.document", ppt:"application/vnd.ms-powerpoint", pptx:"application/vnd.openxmlformats-officedocument.presentationml.presentation", xls:"application/vnd.ms-excel", xlsx:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", mp3:"audio/mpeg", mp4:"video/mp4", jpg:"image/jpeg", jpeg:"image/jpeg", png:"image/png", gif:"image/gif", webp:"image/webp", txt:"text/plain; charset=utf-8" }[__dext] || "application/octet-stream";
+          const __dhd = { "Content-Type": __dmime, "Cache-Control": __dext === "html" ? "no-store" : "public, max-age=3600" };
+          if (__dmime === "application/octet-stream") __dhd["Content-Disposition"] = "attachment";
+          return new Response(__dr.body, { status: __dr.status, headers: __dhd });
+        }
+        const __dparts = __dsub.split("/").filter(Boolean);
+        const __ddir = ("download" + (__dparts.length ? "/" + __dparts.map(encodeURIComponent).join("/") : "")).replace(/\/+$/, "");
+        const __lr = await fetch("https://api.github.com/repos/zhufenghua313/ylzxxx/contents/" + __ddir + "?cb=" + __dcb, { headers: { "User-Agent": "ylzxxx-dl", "Accept": "application/vnd.github+json" }, cf: { cacheTtl: 0 } });
+        let __items = [];
+        try { const __j = await __lr.json(); if (Array.isArray(__j)) __items = __j; } catch (e) {}
+        const __base = "/download/" + (__dparts.length ? __dparts.map(encodeURIComponent).join("/") + "/" : "");
+        const __rows = __items.filter(it => it.name !== ".gitkeep").map(it => it.type === "dir"
+          ? `<li class="d">📁 <a href="${__base}${encodeURIComponent(it.name)}/">${it.name}/</a></li>`
+          : `<li class="f">📄 <a href="${__base}${encodeURIComponent(it.name)}">${it.name}</a></li>`).join("") || '<li class="empty">（这个文件夹暂时是空的）</li>';
+        const __up = __dparts.length ? `<p class="up"><a href="/download/${__dparts.slice(0,-1).map(encodeURIComponent).join("/")}${__dparts.length > 1 ? "/" : ""}">⬅ 上一级</a>　<a href="/download/">📁 根目录</a></p>` : "";
+        const __dhtml = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文件下载 · 人工智能应用平台</title><style>body{font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f5f7fb;margin:0;color:#2b3a55}.wrap{max-width:720px;margin:0 auto;padding:32px 18px 48px}h1{font-size:22px;margin:0 0 4px}p.sub{color:#5f7188;font-size:13px;margin:0 0 20px}ul{list-style:none;margin:0;padding:0;background:#fff;border:1px solid #dfe6f0;border-radius:10px;overflow:hidden}li{padding:12px 16px;border-bottom:1px solid #eef2f7;font-size:15px}li:last-child{border-bottom:none}li.d{background:#f8fafd}a{color:#1a56db;text-decoration:none}a:hover{text-decoration:underline}li.empty{color:#8a97ab;font-size:14px}p.up{font-size:14px;margin:18px 0 0}footer{margin-top:24px;text-align:center;font-size:12px;color:#8a97ab}</style></head><body><div class="wrap"><h1>📁 文件下载</h1><p class="sub">${__dparts.length ? __dparts.join(" / ") : "根目录"} · 各工具的下载文件放在对应的同名文件夹里</p><ul>${__rows}</ul>${__up}<footer>人工智能应用平台 · 羊里中心小学</footer></div></body></html>`;
+        return new Response(__dhtml, { headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" } });
+      }
+      if (p === "/kejian" || p === "/kejian/") {
+        return __kejianPublic(env);
+      }
+      if (p === "/kejian-admin" || p.startsWith("/kejian-admin/")) {
+        return __kjAdmin(request, env);
+      }
+      if (p === "/exam" || p.startsWith("/exam/")) {
+        const __sub = (p === "/exam" || p === "/exam/") ? "" : p.slice(6);
+        let fp;
+        if (__sub === "") fp = "app/exam/index.html";
+        else if (__sub === "unit1-3" || __sub === "unit1-3/") fp = "app/exam/unit1-3/index.html";
+        else if (__sub.startsWith("unit1-3/")) fp = "app/exam/" + __sub;
+        else fp = "app/" + __sub;
+        if (!/\.[a-z0-9]+$/i.test(fp)) fp = fp.replace(/\/$/, "") + "/index.html";
+        const __cb = Math.floor(Date.now()/10000);
+        const __ext = fp.split(".").pop();
+        let __r;
+        if (__ext === "html") {
+          const __ar = await fetch("https://api.github.com/repos/zhufenghua313/ylzxxx/contents/" + fp.split("/").map(encodeURIComponent).join("/") + "?ref=main&cb=" + __cb, { headers: { Authorization: `token ${(env.GH_YLZ_TOKEN || env.GH_TV_TOKEN)}`, "User-Agent": "exam-src", "Accept": "application/vnd.github+json" }, cf: { cacheTtl: 0 } }).catch(() => null);
+          const __aj = __ar ? await __ar.json().catch(() => null) : null;
+          if (__aj && __aj.content) {
+            const __bytes = Uint8Array.from(atob(__aj.content.replace(/\s/g, "")), c => c.charCodeAt(0));
+            __r = new Response(new TextDecoder("utf-8").decode(__bytes), { status: 200 });
+          } else {
+            __r = await fetch("https://raw.githubusercontent.com/zhufenghua313/ylzxxx/main/" + fp + "?cb=" + __cb, { cf: { cacheTtl: 0 } });
+          }
+        } else {
+          __r = await fetch("https://raw.githubusercontent.com/zhufenghua313/ylzxxx/main/" + fp + "?cb=" + __cb, { cf: { cacheTtl: 0 } });
+        }
+        const __ct2 = __ext === "html" ? "text/html; charset=utf-8" : __ext === "mp3" ? "audio/mpeg" : __ext === "jpg" || __ext === "jpeg" ? "image/jpeg" : __ext === "png" ? "image/png" : "application/octet-stream";
+        let __out = __r.body;
+        if (__ext === "html" && __r.ok) {
+          let __html = await __r.text();
+          __html = __html.split("欢乐工具站").join("人工智能应用平台");
+          __out = __html;
+        }
+        const __cc = __ext === "html" ? "no-store" : "public, max-age=3600";
+        return new Response(__out, { status: __r.status, headers: { "Content-Type": __ct2, "Cache-Control": __cc } });
+      }
       if (p === "/wj" || p.startsWith("/wj/")) {
         __u.hostname = "tl.efcc.cc";
         __u.pathname = "/share" + (p === "/wj" ? "" : p.slice(3));
         const __resp = await __fetchInner(new Request(__u, request), env, ctx);
+        if ([301,302,303,307,308].includes(__resp.status)) {
+          const __loc = __resp.headers.get("Location") || "";
+          if (__loc.includes("tl.efcc.cc")) {
+            const __lh = new Headers(__resp.headers);
+            __lh.set("Location", __loc.split("tl.efcc.cc").join("ylzxxx.efcc.cc"));
+            return new Response(null, { status: __resp.status, headers: __lh });
+          }
+        }
         const __ct = __resp.headers.get("Content-Type") || "";
         if (__ct.includes("text/html")) {
           let __html = await __resp.text();
           __html = __html.split("返回欢乐工具站").join("返回应用平台");
           __html = __html.split("欢乐翻译 · 欢乐工具站").join("WorkBuddy 智能翻译 · 羊里中心小学");
           __html = __html.split("欢乐翻译").join("WorkBuddy 智能翻译");
-          __html = __html.split("欢乐工具站").join("WorkBuddy 应用平台");
+          __html = __html.split("欢乐工具站").join("人工智能应用平台");
           __html = __html.split("返回工具站").join("返回应用平台");
           __html = __html.split("返回文件分享站主页").join("返回应用平台主页");
+          if (__html.includes("</body>") && !__html.includes("作者：羊里中心小学")) __html = __html.replace("</body>", "<div style=\"position:fixed;bottom:0;left:0;right:0;z-index:900;padding:10px 16px;text-align:center;font-size:13px;color:#5F7188;line-height:1.8;background:rgba(245,247,251,.95);border-top:1px solid #dfe6f0;backdrop-filter:blur(4px)\">本工具由羊里中心小学 <b>朱凤华</b> 与教师团队合作制作 · 页面托管于 GitHub 平台存放 · 多种人工智能工具协同构建</div><div style=\"height:64px\"></div>" + "</body>");
           __html = __html.split("tl.efcc.cc/fy").join("ylzxxx.efcc.cc/fy");
           __html = __html.split("tl.efcc.cc/pdf").join("ylzxxx.efcc.cc/pdf");
           __html = __html.split("tl.efcc.cc/webp").join("ylzxxx.efcc.cc/webp");
           __html = __html.split("tl.efcc.cc/sports").join("ylzxxx.efcc.cc/sports");
+          __html = __html.split("tl.efcc.cc/share").join("ylzxxx.efcc.cc/wj");
+          __html = __html.split("tl.efcc.cc").join("ylzxxx.efcc.cc");
           const __h = new Headers(__resp.headers);
           __h.delete("Content-Length");
           if (ctx && ctx.__revive) {
@@ -3027,18 +3199,29 @@ export default {
       }
       __u.hostname = "tl.efcc.cc";
       const __resp = await __fetchInner(new Request(__u, request), env, ctx);
+      if ([301,302,303,307,308].includes(__resp.status)) {
+        const __loc = __resp.headers.get("Location") || "";
+        if (__loc.includes("tl.efcc.cc")) {
+          const __lh = new Headers(__resp.headers);
+          __lh.set("Location", __loc.split("tl.efcc.cc").join("ylzxxx.efcc.cc"));
+          return new Response(null, { status: __resp.status, headers: __lh });
+        }
+      }
       const __ct = __resp.headers.get("Content-Type") || "";
       if (__ct.includes("text/html")) {
         let __html = await __resp.text();
         __html = __html.split("返回欢乐工具站").join("返回应用平台");
         __html = __html.split("欢乐翻译 · 欢乐工具站").join("WorkBuddy 智能翻译 · 羊里中心小学");
         __html = __html.split("欢乐翻译").join("WorkBuddy 智能翻译");
-        __html = __html.split("欢乐工具站").join("WorkBuddy 应用平台");
+        __html = __html.split("欢乐工具站").join("人工智能应用平台");
         __html = __html.split("返回工具站").join("返回应用平台");
         __html = __html.split("tl.efcc.cc/fy").join("ylzxxx.efcc.cc/fy");
+        if ((p.startsWith("/fy") || p.startsWith("/pdf") || p.startsWith("/webp")) && __html.includes("</body>") && !__html.includes("作者：羊里中心小学")) __html = __html.replace("</body>", "<div style=\"margin-top:44px;padding:20px 16px;text-align:center;font-size:14px;color:#5F7188;line-height:2;background:#f0f4fa;border-top:1px solid #e3e9f2\">本工具由羊里中心小学 <b>朱凤华</b> 与教师团队合作制作 · 页面托管于 GitHub 平台存放 · 多种人工智能工具协同构建</div>" + "</body>");
         __html = __html.split("tl.efcc.cc/pdf").join("ylzxxx.efcc.cc/pdf");
         __html = __html.split("tl.efcc.cc/webp").join("ylzxxx.efcc.cc/webp");
         __html = __html.split("tl.efcc.cc/sports").join("ylzxxx.efcc.cc/sports");
+        __html = __html.split("tl.efcc.cc/share").join("ylzxxx.efcc.cc/wj");
+        __html = __html.split("tl.efcc.cc").join("ylzxxx.efcc.cc");
         const __h = new Headers(__resp.headers);
         __h.delete("Content-Length");
         if (ctx && ctx.__revive) {
@@ -3066,4 +3249,121 @@ export default {
   },
 };
 // ═══ ylzxxx.efcc.cc 羊里中心小学 WorkBuddy 应用平台 ═══
-const WORKBUDDY_HOME = "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>羊里中心小学 WorkBuddy 应用平台</title>\n<style>\n  :root{\n    --deep:#14213D; --deep2:#1B2A4A; --deep3:#2A4370;\n    --gold:#D9A521; --goldL:#E8BC4F; --goldXL:#F2D57E;\n    --bg:#F7F9FC; --card:#FFFFFF; --line:#DFE4EC;\n    --ink:#1A2233; --sub:#5B6577; --tint:#EAF0F8;\n  }\n  *{margin:0;padding:0;box-sizing:border-box;}\n  body{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Segoe UI\",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}\n  a{text-decoration:none;color:inherit;}\n\n  /* ═══ 顶栏（清淡白底） ═══ */\n  nav{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;backdrop-filter:blur(8px);}\n  .nav-in{max-width:1060px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}\n  .brand{display:flex;align-items:center;gap:10px;color:var(--deep);}\n  .brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);animation:breath 2.6s ease-in-out infinite;}\n  .brand b{font-size:16px;letter-spacing:2px;font-weight:700;}\n  .brand span{font-size:12px;color:var(--gold);letter-spacing:1px;padding-top:2px;}\n  @keyframes breath{0%,100%{opacity:1;}50%{opacity:.3;}}\n  .nav-links{display:flex;gap:4px;}\n  .nav-links a{color:var(--sub);font-size:13px;padding:6px 12px;border-radius:8px;transition:.2s;}\n  .nav-links a:hover{color:var(--deep);background:var(--tint);}\n\n  /* ═══ Hero（清淡版：浅蓝纸感 + 深蓝字 + 金线点缀） ═══ */\n  .hero{position:relative;overflow:hidden;background:linear-gradient(170deg,#FBFCFE 0%,var(--tint) 70%,#E3EBF6 100%);border-bottom:1px solid var(--line);}\n  .hero::before{content:\"\";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(217,165,33,.09),transparent 62%);top:-160px;right:-100px;animation:float1 9s ease-in-out infinite;}\n  .hero::after{content:\"\";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(42,67,112,.07),transparent 62%);bottom:-140px;left:-90px;animation:float2 11s ease-in-out infinite;}\n  @keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(-24px,20px);}}\n  @keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(22px,-18px);}}\n  .hero-in{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:58px 20px 54px;text-align:center;}\n  .kicker{display:inline-block;font-size:12.5px;letter-spacing:5px;color:var(--gold);border:1px solid rgba(217,165,33,.4);padding:6px 18px;border-radius:999px;margin-bottom:24px;background:rgba(217,165,33,.05);}\n  .hero h1{font-size:clamp(30px,5.6vw,46px);font-weight:800;letter-spacing:3px;line-height:1.25;color:var(--deep);}\n  .hero h1 .gold{color:var(--gold);}\n  .hero .sub{margin-top:16px;font-size:clamp(14px,2.2vw,16px);color:var(--sub);letter-spacing:2px;line-height:1.9;}\n  .hero .intro{margin:24px auto 0;max-width:680px;font-size:14.5px;line-height:2.05;color:#4A5568;text-align:justify;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;padding:18px 24px;}\n  .hero .intro b{color:var(--deep3);font-weight:700;}\n\n  /* ═══ 主区 ═══ */\n  main{max-width:1060px;margin:0 auto;padding:40px 20px 26px;}\n  .sec-title{display:flex;align-items:center;gap:14px;margin:34px 0 22px;}\n  .sec-title::before{content:\"\";width:5px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep3));}\n  .sec-title h2{font-size:20px;letter-spacing:1px;color:var(--deep);}\n  .sec-title span{font-size:13px;color:var(--sub);letter-spacing:1px;}\n  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;}\n  .tool{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;transition:transform .18s,box-shadow .18s,border-color .18s;}\n  .tool::before{content:\"\";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--goldXL),transparent 72%);opacity:.4;transition:opacity .2s;}\n  .tool:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(20,33,61,.09);border-color:rgba(217,165,33,.45);}\n  .tool:hover::before{opacity:1;}\n  .t-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}\n  .icon-box{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--tint);border:1px solid #D8E2F0;flex:none;}\n  .icon-box svg{width:24px;height:24px;stroke:var(--deep3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}\n  .tool h3{font-size:18px;color:var(--deep);letter-spacing:.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}\n  .tool p{font-size:13.5px;color:var(--sub);line-height:1.85;}\n  .tag{font-size:12px;padding:3px 11px;border-radius:999px;letter-spacing:1px;white-space:nowrap;}\n  .tag.on{color:#2E7D4F;background:#E9F5EE;border:1px solid #BFE3CC;}\n  .tag.build{color:#9A6B00;background:#FBF3DD;border:1px solid #EAD198;}\n  .tag.src{color:#4A6BA8;background:#EDF2FA;border:1px solid #C9D7EC;}\n  .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--deep3);letter-spacing:1px;}\n  .go em{font-style:normal;transition:transform .2s;display:inline-block;}\n  .tool:hover .go em{transform:translateX(4px);}\n  .go b{font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.5px;}\n\n  /* ═══ 页脚（清淡版） ═══ */\n  footer{background:var(--tint);border-top:1px solid var(--line);color:var(--sub);margin-top:36px;}\n  .foot-in{max-width:1060px;margin:0 auto;padding:28px 20px 26px;text-align:center;}\n  .foot-note{font-size:12.5px;line-height:2;letter-spacing:.5px;}\n  .foot-note b{color:var(--deep);}\n\n  /* ═══ 进场动画 ═══ */\n  .rise{opacity:0;transform:translateY(14px);animation:rise .7s ease forwards;}\n  .rise.d1{animation-delay:.08s;}.rise.d2{animation-delay:.18s;}.rise.d3{animation-delay:.28s;}.rise.d4{animation-delay:.38s;}\n  @keyframes rise{to{opacity:1;transform:none;}}\n</style>\n</head>\n<body>\n<nav>\n  <div class=\"nav-in\">\n    <a class=\"brand\" href=\"/\"><span class=\"lamp\"></span><b>WorkBuddy 应用平台</b><span>ylzxxx.efcc.cc</span></a>\n  </div>\n</nav>\n\n<section class=\"hero\">\n  <div class=\"hero-in\">\n    <div class=\"kicker rise\">WORKBUDDY · AI 赋能乡村教育</div>\n    <h1 class=\"rise d1\">羊里中心小学 <span class=\"gold\">WorkBuddy</span> 应用平台</h1>\n    <p class=\"sub rise d2\">学习与使用平台 · 分享教师应用成果 · 方便办公备课</p>\n    <p class=\"intro rise d3\">\n      本平台由羊里中心小学使用 WorkBuddy 应用建立。平台上的工具来自<b>老师们的日常应用成果</b>，\n      在此分享使用——这是一个<b>学习与使用平台</b>：备课找素材、办公提效、课堂资源一站直达，\n      让 AI 真正走进乡村学校的每一间办公室与每一节课。\n    </p>\n  </div>\n</section>\n\n<main>\n  <div class=\"sec-title\"><h2>办公备课工具</h2><span>本站直达 · 浏览器就地转换，文件不上传服务器</span></div>\n  <div class=\"grid\">\n    <a class=\"tool rise d1\" href=\"/pdf\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 3h8l4 4v14H7z\"/><path d=\"M15 3v4h4M9 13h6M9 17h4\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>PDF 转换</h3>\n      <p>图片合成 PDF、PDF 拆图片、PDF 提取 Word/Excel——浏览器就地转换，文件不上传服务器，保密免费。</p>\n      <div class=\"go\">打开 <em>→</em><b>/pdf</b></div>\n    </a>\n    <a class=\"tool rise d2\" href=\"/wj\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4\"/><path d=\"M4 21h16\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>羊里中心小学文件分享站</h3>\n      <p>教师课件、资料、大文件的校园内分享通道：上传即得提取码，同事与家长凭码自取，到期自动清理。</p>\n      <div class=\"go\">打开 <em>→</em><b>/wj</b></div>\n    </a>\n    <a class=\"tool rise d3\" href=\"/fy\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 5h8M8 3v2m4 0c-1 4-4 7-8 8m2-6c1 3 4 6 8 8\"/><path d=\"M14 21l4-9 4 9m-6.5-3h5\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>WorkBuddy 智能翻译</h3>\n      <p>中英日韩等 20 种语言 AI 互译，自动识别语种——备课素材、外文资料随手翻。</p>\n      <div class=\"go\">打开 <em>→</em><b>/fy</b></div>\n    </a>\n    <a class=\"tool rise d4\" href=\"/webp\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-5-5-9 9\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>图片转 WebP</h3>\n      <p>PNG/JPG 批量转 WebP，课件配图体积减半，本机转换零上传，附看图软件下载。</p>\n      <div class=\"go\">打开 <em>→</em><b>/webp</b></div>\n    </a>\n  </div>\n\n  <div class=\"sec-title\"><h2>校园教学应用</h2><span>课堂实际在用</span></div>\n  <div class=\"grid\">\n    <a class=\"tool rise d1\" href=\"/sports/\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6h16M4 12h16M4 18h10\"/><path d=\"M17 15l2 2 4-4\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>运动会管理系统</h3>\n      <p>报名、计分、汇总、归档全自动——多校独立部署，每校专属网址。2027 年春季运动会实战目标。</p>\n      <div class=\"go\">打开 <em>→</em><b>/sports/</b></div>\n    </a>\n    <a class=\"tool rise d2\" href=\"https://www.hlchina.cn\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z\"/><path d=\"M9 7h6M9 11h6\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>在线教育资源站</h3>\n      <p>课件下载、儿童成长故事、学习编程、科技启智思维等 20 余个教育栏目，学生与家长随时访问。</p>\n      <div class=\"go\">打开 <em>→</em><b>hlchina.cn</b></div>\n    </a>\n    <a class=\"tool rise d3\" href=\"https://afcc.cc\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>WorkBuddy 资源搜索</h3>\n      <p>学习资源聚合搜索：网盘资源、图片素材一站直达，帮老师和学生快速找到教学材料。</p>\n      <div class=\"go\">打开 <em>→</em><b>afcc.cc</b></div>\n    </a>\n    <a class=\"tool rise d4\" href=\"https://www.hlchina.cn/%E8%AF%BE%E4%BB%B6%E4%B8%8B%E8%BD%BD/\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4\"/><path d=\"M4 21h16\"/></svg></div>\n        <span class=\"tag on\">持续更新</span>\n      </div>\n      <h3>信息科技课件与练习</h3>\n      <p>小学信息科技课件、单元练习卷等教学资源，AI 辅助制作，课堂实际使用中。</p>\n      <div class=\"go\">课件下载栏目 <em>→</em><b>hlchina.cn</b></div>\n    </a>\n  </div>\n\n  <div class=\"sec-title\"><h2>教师应用成果</h2><span>老师们用 WorkBuddy 亲手做出来的</span></div>\n  <div class=\"grid\">\n    <div class=\"tool rise d1\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg></div><span class=\"tag on\">持续更新</span></div>\n      <h3>AI 辅助课件制作</h3>\n      <p>四年级《记录时间学问大》：教师主导 + AI 辅助的双版课件工作流。</p>\n    </div>\n    <div class=\"tool rise d2\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M13 2L3 14h7l-1 8 10-12h-7z\"/></svg></div><span class=\"tag on\">持续更新</span></div>\n      <h3>乡村教师 AI 办公工作流</h3>\n      <p>网站、表格、文稿三大场景：AI 让乡村教师日常提效十倍。</p>\n    </div>\n    <div class=\"tool rise d3\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 4h16v14H4z\"/><path d=\"M4 9h16M9 4v14\"/></svg></div><span class=\"tag on\">持续更新</span></div>\n      <h3>AI 辅助教学设计</h3>\n      <p>五年级《奖品数量好计算》：课标四维素养逐条落实的 AI 备课模板。</p>\n    </div>\n    <div class=\"tool rise d1\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/></svg></div><span class=\"tag on\">持续更新</span></div>\n      <h3>AI 辅助命题</h3>\n      <p>五年级第二单元练习卷：30 分钟出卷，难度梯度可控，附答案。</p>\n    </div>\n    <div class=\"tool rise d2\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/></svg></div><span class=\"tag on\">持续更新</span></div>\n      <h3>AI 辅助教研成果整理</h3>\n      <p>教研组工作报告 + 16 页汇报文稿：一次整理、两种形态输出。</p>\n    </div>\n  </div>\n</main>\n\n<footer>\n  <div class=\"foot-in\">\n    <p class=\"foot-note\"><b>羊里中心小学 WorkBuddy 应用平台</b> · 信息科技组维护<br>\n    AI 时代，乡村学校的课堂也能有星辰大海 ✦</p>\n  </div>\n</footer>\n</body>\n</html>\n";
+// ═══ AI辅助课件制作 · 课题成果页（ylzxxx.efcc.cc/kejian）═══
+async function __kejianPublic(env){
+  let __items=null;
+  try{
+    const __r=await fetch("https://api.github.com/repos/zhufenghua313/ylzxxx/contents/download/ai-kejian?cb="+Math.floor(Date.now()/30000),{headers:{"User-Agent":"ylzxxx-kejian","Accept":"application/vnd.github+json"},cf:{cacheTtl:0}});
+    const __j=await __r.json();
+    if(Array.isArray(__j)) __items=__j;
+  }catch(e){}
+  const __files=(__items||[]).filter(x=>x.type==="file"&&x.name!==".gitkeep"&&x.name!=="使用说明.txt").map(x=>`<tr><td>${x.name.toLowerCase().endsWith(".pptx")?"📊":"📝"} ${__kjE(x.name)}</td><td class="sz">${Math.ceil((x.size||0)/1024)} KB</td><td class="op"><a class="dl" href="/download/ai-kejian/${encodeURIComponent(x.name)}">下载</a></td></tr>`).join("")||`<tr><td colspan="3" class="empty">课件整理中，敬请期待</td></tr>`;
+  const __html=`<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>AI 辅助课件制作 · 羊里中心小学人工智能应用平台</title><style>
+  :root{--deep:#14213D;--deep3:#2A4370;--gold:#D9A521;--goldXL:#F2D57E;--bg:#F7F9FC;--card:#FFFFFF;--line:#DFE4EC;--ink:#1A2233;--sub:#5B6577;--tint:#EAF0F8;}
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{font-family:"Microsoft YaHei","PingFang SC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);}
+  a{text-decoration:none;color:inherit;}
+  nav{background:rgba(255,255,255,.92);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;}
+  .nav-in{max-width:900px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--deep);}
+  .brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);}
+  .brand b{font-size:16px;letter-spacing:2px;}
+  .back{font-size:13px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:6px 16px;}
+  .back:hover{color:var(--deep);background:var(--tint);}
+  .hero{background:linear-gradient(170deg,#FBFCFE 0%,var(--tint) 70%,#E3EBF6 100%);border-bottom:1px solid var(--line);}
+  .hero-in{max-width:900px;margin:0 auto;padding:44px 20px 40px;}
+  .kicker{display:inline-block;font-size:12.5px;letter-spacing:4px;color:var(--gold);border:1px solid rgba(217,165,33,.4);padding:5px 16px;border-radius:999px;margin-bottom:18px;background:rgba(217,165,33,.05);}
+  .hero h1{font-size:clamp(26px,4.5vw,36px);font-weight:800;letter-spacing:2px;color:var(--deep);}
+  .hero p.sub{margin-top:12px;font-size:14.5px;color:var(--sub);line-height:2;max-width:760px;}
+  main{max-width:900px;margin:0 auto;padding:36px 20px 30px;}
+  .sec-title{display:flex;align-items:center;gap:14px;margin:30px 0 18px;}
+  .sec-title::before{content:"";width:5px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep3));}
+  .sec-title h2{font-size:19px;letter-spacing:1px;color:var(--deep);}
+  .flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 18px 16px;position:relative;}
+  .step::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;border-radius:12px 12px 0 0;background:linear-gradient(90deg,var(--gold),var(--goldXL),transparent 75%);opacity:.5;}
+  .step b{display:flex;align-items:center;gap:8px;font-size:15.5px;color:var(--deep);}
+  .step .no{width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--gold),#C49016);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none;}
+  .step p{font-size:13px;color:var(--sub);line-height:1.85;margin-top:8px;}
+  .story{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 26px;font-size:14.5px;line-height:2.1;color:#33415e;}
+  .story b{color:var(--deep3);}
+  table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:14.5px;}
+  .tblwrap{border-radius:12px;overflow:hidden;border:1px solid var(--line);}
+  table{border:none;}
+  td{padding:12px 16px;border-bottom:1px solid #eef2f7;}
+  tr:last-child td{border-bottom:none;}
+  td.sz{color:var(--sub);white-space:nowrap;width:80px;font-size:13px;}
+  td.op{width:96px;text-align:right;}
+  a.dl{color:#fff;background:linear-gradient(135deg,var(--deep3),var(--deep));padding:6px 14px;border-radius:8px;font-size:13px;letter-spacing:1px;white-space:nowrap;display:inline-block;min-width:56px;text-align:center;}
+  a.dl:hover{background:var(--deep);}
+  td.empty{text-align:center;color:#8a97ab;padding:26px;}
+  .note{font-size:13px;color:#8a97ab;margin-top:12px;line-height:1.9;}
+  footer{background:var(--tint);border-top:1px solid var(--line);color:var(--sub);margin-top:30px;text-align:center;padding:24px 20px;font-size:12.5px;letter-spacing:.5px;}
+  </style></head><body>
+  <nav><div class="nav-in"><a class="brand" href="/"><span class="lamp"></span><b>人工智能应用平台</b></a><a class="back" href="/">← 返回平台首页</a></div></nav>
+  <section class="hero"><div class="hero-in">
+    <div class="kicker">教师应用成果 · 莱芜区人工智能教育研究课题</div>
+    <h1>AI 辅助课件制作</h1>
+    <p class="sub">老师们分工合作、借助多种人工智能工具辅助制作课件与学案的实践成果——本页面是课题《人工智能赋能乡村小学教师办公提效的实践研究》的教学应用展示，成果持续更新。</p>
+  </div></section>
+  <main>
+    <div class="sec-title"><h2>我们是怎样用 AI 做课件的</h2></div>
+    <div class="story">这里的每一份课件、学案，都是我们老师们<b>合作完成</b>的成果：大家先一起研读教材、写好教学设计，再借助<b>智谱清言、DeepSeek、豆包</b>等人工智能工具按设计生成初稿和素材，然后老师们逐页修改、互相把关——AI 帮忙提效，方向和质量始终由老师把握。<br>以四年级《记录时间学问大》一课为例，我们尝试了<b>"双版课件"</b>：教师主导版与 AI 辅助版各有侧重，对照着取长补短，最后合成课堂实版。</div>
+    <div class="flow" style="margin-top:16px">
+      <div class="step"><b><span class="no">1</span>教师共研定框架</b><p>老师们集体研课，吃透教材课标，先写好教学设计。</p></div>
+      <div class="step"><b><span class="no">2</span>AI 工具出初稿</b><p>智谱清言、DeepSeek、豆包等按设计生成课件、学案和素材。</p></div>
+      <div class="step"><b><span class="no">3</span>教师合作细打磨</b><p>逐页核改、互提意见，确保科学准确、贴合课堂学情。</p></div>
+    </div>
+    <div class="sec-title"><h2>成果下载</h2></div>
+    <div class="tblwrap"><table><tr><td style="border:none;color:#5B6577;font-size:13px"><b style="color:#14213D">文件</b></td><td style="border:none;color:#5B6577;font-size:13px" class="sz">大小</td><td style="border:none;color:#5B6577;font-size:13px" class="op"></td></tr>${__files}</table></div>
+    <p class="note">· 点击"下载"即取，pptx 可直接在 WPS / PowerPoint 中打开<br>· 新做的课件会陆续更新在这里</p>
+  </main>
+  <footer>本工具由羊里中心小学 朱凤华 与教师团队合作制作 · WorkBuddy 等多种人工智能工具协同构建<br>人工智能应用平台 · 羊里中心小学 · AI 时代，乡村学校的课堂也能有星辰大海 ✦</footer>
+  </body></html>`;
+  return new Response(__html,{headers:{"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"}});
+}
+// ═══ 课件后台管理（ylzxxx.efcc.cc/kejian-admin）═══
+const __kjE=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+async function __kjSha(s){const d=new TextEncoder().encode(s);const h=await crypto.subtle.digest("SHA-1",d);return [...new Uint8Array(h)].map(b=>b.toString(16).padStart(2,"0")).join("");}
+function __kjB64(buf){const u=new Uint8Array(buf);let s="";const CH=0x8000;for(let i=0;i<u.length;i+=CH){s+=String.fromCharCode.apply(null,u.subarray(i,i+CH));}return btoa(s);}
+async function __kjList(env){const r=await fetch("https://api.github.com/repos/zhufenghua313/ylzxxx/contents/download/ai-kejian?cb="+Date.now(),{headers:{Authorization:`token ${env.GH_TV_TOKEN}`,"User-Agent":"kejian-admin"},cf:{cacheTtl:0}});try{const j=await r.json();return Array.isArray(j)?j:null;}catch(e){return null;}}
+function __kjLogin(msg){return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>后台登录 · 课件管理</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#f5f7fb;margin:0;display:flex;align-items:center;justify-content:center;min-height:100vh;color:#1a2233}.box{background:#fff;border:1px solid #dfe4ec;border-radius:14px;padding:34px 30px;width:330px;text-align:center}h1{font-size:19px;color:#14213d;margin:0 0 6px}p.s{font-size:13px;color:#5b6577;margin:0 0 22px}input{width:100%;padding:11px 12px;border:1px solid #d8e2f0;border-radius:9px;font-size:15px;margin-bottom:14px;box-sizing:border-box}button{width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#14213d,#2a4370);color:#e8bc4f;font-size:15px;font-weight:600;cursor:pointer}p.m{font-size:13px;color:#c0392b;margin:0 0 14px}</style></head><body><div class="box"><h1>🔐 课件后台</h1><p class="s">AI辅助课件制作 · 文件管理</p>${msg?`<p class="m">${msg}</p>`:""}<form method="post"><input type="hidden" name="act" value="login"><input type="password" name="pw" placeholder="请输入管理密码" required autofocus><button>登 录</button></form></div></body></html>`;}
+function __kjPage(items,msg){const rows=(items||[]).filter(x=>x.name!==".gitkeep").map(x=>`<tr><td>${x.type==="dir"?"📁":"📄"} <a href="/download/ai-kejian/${encodeURIComponent(x.name)}" target="_blank">${__kjE(x.name)}</a></td><td class="sz">${x.type==="dir"?"—":Math.ceil((x.size||0)/1024)+" KB"}</td><td class="op"><form method="post" onsubmit="return confirm('确定删除「${__kjE(x.name)}」吗？删除后不可恢复！')"><input type="hidden" name="act" value="del"><input type="hidden" name="name" value="${__kjE(x.name)}"><input type="hidden" name="sha" value="${x.sha||""}"><button class="del">删除</button></form></td></tr>`).join("")||`<tr><td colspan="3" class="empty">（文件夹暂时是空的）</td></tr>`;return `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>课件后台 · AI辅助课件制作</title><style>body{font-family:system-ui,"Microsoft YaHei",sans-serif;background:#f5f7fb;margin:0;color:#1a2233}.wrap{max-width:820px;margin:0 auto;padding:30px 18px 50px}h1{font-size:20px;color:#14213d;margin:0 0 4px}p.s{font-size:13px;color:#5b6577;margin:0 0 18px}.msg{font-size:14px;padding:10px 14px;border-radius:9px;margin-bottom:16px;background:#e9f5ee;color:#2e7d4f;border:1px solid #bfe3cc}.msg.err{background:#fdeceb;color:#c0392b;border-color:#f5c6c2}.card{background:#fff;border:1px solid #dfe4ec;border-radius:12px;padding:18px;margin-bottom:18px}table{width:100%;border-collapse:collapse;font-size:14px}td{padding:9px 8px;border-bottom:1px solid #eef2f7}td.sz{color:#5b6577;white-space:nowrap;width:70px}td.op{width:70px;text-align:right}a{color:#1a56db;text-decoration:none}a:hover{text-decoration:underline}button.up{width:100%;padding:11px;border:none;border-radius:9px;background:linear-gradient(135deg,#14213d,#2a4370);color:#e8bc4f;font-size:15px;font-weight:600;cursor:pointer}button.del{padding:4px 10px;border:1px solid #f0c4bf;border-radius:7px;background:#fff;color:#c0392b;font-size:12.5px;cursor:pointer}td.empty{text-align:center;color:#8a97ab;padding:24px}.tip{font-size:12.5px;color:#8a97ab;line-height:1.9;margin-top:14px}</style></head><body><div class="wrap"><h1>📂 课件后台</h1><p class="s">AI辅助课件制作 · download/ai-kejian/ · 前台列表实时同步</p>${msg?`<div class="msg${msg.startsWith("✗")?" err":""}">${msg}</div>`:""}<div class="card"><table>${rows}</table></div><div class="card"><b>上传新文件</b><p class="s" style="margin:8px 0 12px">课件 .pptx / 学案 .docx 等，同名文件会被覆盖更新</p><form method="post" enctype="multipart/form-data"><input type="hidden" name="act" value="up"><input type="file" name="file" required style="font-size:14px;margin-bottom:12px"><button class="up">⬆ 上传到课件文件夹</button></form></div><p class="tip">· 上传后 <a href="/download/ai-kejian/" target="_blank">前台列表页</a> 立即可见<br>· 单文件建议 90MB 以内<br>· 删除操作不可恢复，请谨慎</p></div></body></html>`;}
+async function __kjAdmin(request, env){
+  const __pwd=(env&&env.SPORTS_PASSWORD)||"";
+  const __tok=await __kjSha(__pwd+":kejian-salt");
+  const __ck=(request.headers.get("Cookie")||"").match(/kjm=([a-f0-9]{40})/);
+  const __auth=!!(__ck&&__ck[1]===__tok&&__pwd);
+  const __hdr={"Content-Type":"text/html; charset=utf-8","Cache-Control":"no-store"};
+  if(request.method==="GET"){
+    if(__auth){const __it=await __kjList(env);return new Response(__kjPage(__it,""),{headers:__hdr});}
+    return new Response(__kjLogin(""),{headers:__hdr});
+  }
+  const __fd=await request.formData();
+  const __act=__fd.get("act")||"";
+  const __pw=__fd.get("pw")||"";
+  if(__act==="login"){
+    if(__pw&&__pw===__pwd){
+      const __it=await __kjList(env);
+      return new Response(__kjPage(__it,"✓ 登录成功，欢迎回来"),{headers:{...__hdr,"Set-Cookie":`kjm=${__tok}; Path=/kejian-admin; HttpOnly; Max-Age=86400`}});
+    }
+    return new Response(__kjLogin("✗ 密码不对，再想想"),{headers:__hdr});
+  }
+  if(!__auth){return new Response(__kjLogin("✗ 登录已过期，请重新登录"),{headers:__hdr});}
+  const __api={Authorization:`token ${env.GH_TV_TOKEN}`,"User-Agent":"kejian-admin","Content-Type":"application/json","Accept":"application/vnd.github+json"};
+  if(__act==="up"){
+    const __f=__fd.get("file");
+    if(!__f||!__f.name){return new Response(__kjPage(await __kjList(env),"✗ 没有选文件"),{headers:__hdr});}
+    const __b64=__kjB64(await __f.arrayBuffer());
+    const __r=await fetch(`https://api.github.com/repos/zhufenghua313/ylzxxx/contents/download/ai-kejian/${encodeURIComponent(__f.name)}`,{method:"PUT",headers:__api,body:JSON.stringify({message:`课件后台上传：${__f.name}`,content:__b64})});
+    const __ok=__r.ok;
+    return new Response(__kjPage(await __kjList(env),__ok?`✓ 「${__kjE(__f.name)}」上传成功，前台已同步`:`✗ 上传失败（GitHub 返回 ${__r.status}），稍后再试`),{headers:__hdr});
+  }
+  if(__act==="del"){
+    const __n=__fd.get("name")||"";const __sha=__fd.get("sha")||"";
+    const __r=await fetch(`https://api.github.com/repos/zhufenghua313/ylzxxx/contents/download/ai-kejian/${encodeURIComponent(__n)}`,{method:"DELETE",headers:__api,body:JSON.stringify({message:`课件后台删除：${__n}`,sha:__sha})});
+    return new Response(__kjPage(await __kjList(env),__r.ok?`✓ 「${__kjE(__n)}」已删除`:`✗ 删除失败（GitHub 返回 ${__r.status}）`),{headers:__hdr});
+  }
+  return new Response(__kjPage(await __kjList(env),""),{headers:__hdr});
+}
+const WORKBUDDY_HOME = "<!DOCTYPE html>\n<html lang=\"zh-CN\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>羊里中心小学人工智能应用平台</title>\n<style>\n  :root{\n    --deep:#14213D; --deep2:#1B2A4A; --deep3:#2A4370;\n    --gold:#D9A521; --goldL:#E8BC4F; --goldXL:#F2D57E;\n    --bg:#F7F9FC; --card:#FFFFFF; --line:#DFE4EC;\n    --ink:#1A2233; --sub:#5B6577; --tint:#EAF0F8;\n  }\n  *{margin:0;padding:0;box-sizing:border-box;}\n  body{font-family:\"Microsoft YaHei\",\"PingFang SC\",\"Segoe UI\",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;}\n  a{text-decoration:none;color:inherit;}\n\n  /* ═══ 顶栏（清淡白底） ═══ */\n  nav{background:rgba(247,249,252,.92);position:sticky;top:0;z-index:5;}\n  .nav-in{max-width:1060px;margin:0 auto;padding:13px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;}\n  .brand{display:flex;align-items:center;gap:10px;color:var(--deep);}\n  .brand .lamp{width:9px;height:9px;border-radius:50%;background:#E34B4B;box-shadow:0 0 10px 2px rgba(227,75,75,.7);animation:breath 2.6s ease-in-out infinite;}\n  .brand b{font-size:16px;letter-spacing:2px;font-weight:700;}\n  .brand span{font-size:12px;color:var(--gold);letter-spacing:1px;padding-top:2px;}\n  @keyframes breath{0%,100%{opacity:1;}50%{opacity:.3;}}\n  .nav-links{display:flex;gap:4px;}\n  .nav-links a{color:var(--sub);font-size:13px;padding:6px 12px;border-radius:8px;transition:.2s;}\n  .nav-links a:hover{color:var(--deep);background:var(--tint);}\n\n  /* ═══ Hero（清淡版：浅蓝纸感 + 深蓝字 + 金线点缀） ═══ */\n  .hero{position:relative;overflow:hidden;background:linear-gradient(170deg,#FBFCFE 0%,var(--tint) 70%,#E3EBF6 100%);border-bottom:1px solid var(--line);}\n  .hero::before{content:\"\";position:absolute;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(217,165,33,.09),transparent 62%);top:-160px;right:-100px;animation:float1 9s ease-in-out infinite;}\n  .hero::after{content:\"\";position:absolute;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(42,67,112,.07),transparent 62%);bottom:-140px;left:-90px;animation:float2 11s ease-in-out infinite;}\n  @keyframes float1{0%,100%{transform:translate(0,0);}50%{transform:translate(-24px,20px);}}\n  @keyframes float2{0%,100%{transform:translate(0,0);}50%{transform:translate(22px,-18px);}}\n  .hero-in{position:relative;z-index:2;max-width:900px;margin:0 auto;padding:58px 20px 54px;text-align:center;}\n  .kicker{display:inline-block;font-size:12.5px;letter-spacing:5px;color:var(--gold);border:1px solid rgba(217,165,33,.4);padding:6px 18px;border-radius:999px;margin-bottom:24px;background:rgba(217,165,33,.05);}\n  .hero h1{font-size:clamp(30px,5.6vw,46px);font-weight:800;letter-spacing:3px;line-height:1.25;color:var(--deep);}\n  .hero h1 .gold{color:var(--gold);}\n  .hero .sub{margin-top:16px;font-size:clamp(14px,2.2vw,16px);color:var(--sub);letter-spacing:2px;line-height:1.9;}\n  .hero .intro{margin:24px auto 0;max-width:680px;font-size:14.5px;line-height:2.05;color:#4A5568;text-align:justify;background:rgba(255,255,255,.72);border:1px solid var(--line);border-radius:14px;padding:18px 24px;}\n  .hero .intro b{color:var(--deep3);font-weight:700;}\n\n  /* ═══ 主区 ═══ */\n  main{max-width:1060px;margin:0 auto;padding:40px 20px 26px;}\n  .sec-title{display:flex;align-items:center;gap:14px;margin:34px 0 22px;}\n  .sec-title::before{content:\"\";width:5px;height:24px;border-radius:3px;background:linear-gradient(180deg,var(--gold),var(--deep3));}\n  .sec-title h2{font-size:20px;letter-spacing:1px;color:var(--deep);}\n  .sec-title span{font-size:13px;color:var(--sub);letter-spacing:1px;}\n  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:18px;}\n  .tool{position:relative;display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 20px;transition:transform .18s,box-shadow .18s,border-color .18s;}\n  .tool::before{content:\"\";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--goldXL),transparent 72%);opacity:.4;transition:opacity .2s;}\n  .tool:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(20,33,61,.09);border-color:rgba(217,165,33,.45);}\n  .tool:hover::before{opacity:1;}\n  .t-top{display:flex;align-items:center;justify-content:space-between;gap:10px;}\n  .icon-box{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--tint);border:1px solid #D8E2F0;flex:none;}\n  .icon-box svg{width:24px;height:24px;stroke:var(--deep3);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}\n  .tool h3{font-size:18px;color:var(--deep);letter-spacing:.5px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;}\n  .tool p{font-size:13.5px;color:var(--sub);line-height:1.85;}\n  .tag{font-size:12px;padding:3px 11px;border-radius:999px;letter-spacing:1px;white-space:nowrap;}\n  .tag.on{color:#2E7D4F;background:#E9F5EE;border:1px solid #BFE3CC;}\n  .tag.building{color:#8a94a6;background:#f0f2f5;border:1px solid #dfe6f0;}\n  .tool.building{cursor:default;filter:grayscale(1);opacity:.68;}\n  .tool.building h3{color:#8a97ab;}\n  .tool.building p{color:#9aa5b5;}\n  .tool.building:hover{transform:none;box-shadow:0 4px 14px rgba(20,33,61,.08);border-color:#e3e9f2;}\n  .tag.build{color:#9A6B00;background:#FBF3DD;border:1px solid #EAD198;}\n  .tag.src{color:#4A6BA8;background:#EDF2FA;border:1px solid #C9D7EC;}\n  .go{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--deep3);letter-spacing:1px;}\n  .go em{font-style:normal;transition:transform .2s;display:inline-block;}\n  .tool:hover .go em{transform:translateX(4px);}\n  .go b{font-size:12.5px;font-weight:600;color:var(--gold);letter-spacing:.5px;}\n\n  /* ═══ 页脚（清淡版） ═══ */\n  footer{background:var(--tint);border-top:1px solid var(--line);color:var(--sub);margin-top:36px;}\n  .foot-in{max-width:1060px;margin:0 auto;padding:28px 20px 26px;text-align:center;}\n  .foot-note{font-size:12.5px;line-height:2;letter-spacing:.5px;}\n  .foot-note b{color:var(--deep);}\n\n  /* ═══ 进场动画 ═══ */\n  .rise{opacity:0;transform:translateY(14px);animation:rise .7s ease forwards;}\n  .rise.d1{animation-delay:.08s;}.rise.d2{animation-delay:.18s;}.rise.d3{animation-delay:.28s;}.rise.d4{animation-delay:.38s;}\n  @keyframes rise{to{opacity:1;transform:none;}}\n</style>\n</head>\n<body>\n<nav>\n  <div class=\"nav-in\">\n    <a class=\"brand\" href=\"/\"><span class=\"lamp\"></span><b>人工智能应用平台</b><span>ylzxxx.efcc.cc</span></a>\n    \n  </div>\n</nav>\n\n<section class=\"hero\">\n  <div class=\"hero-in\">\n    <div class=\"kicker rise\">AI 赋能乡村教育 · 多模型协同</div>\n    <h1 class=\"rise d1\">羊里中心小学 <span class=\"gold\">人工智能</span> 应用平台</h1>\n    <p class=\"sub rise d2\">学习与使用平台 · 分享教师应用成果 · 方便办公备课</p>\n    <p class=\"intro rise d3\">\n      本平台由羊里中心小学教师团队建设，应用了 WorkBuddy、智谱清言、DeepSeek、豆包等多种人工智能工具，\n      并经过老师们大量的修改完善。这里的工具来自<b>老师们的日常应用成果</b>：备课找素材、办公提效、\n      课堂资源一站直达，让人工智能真正走进乡村学校的每一间办公室与每一节课。\n    </p>\n    \n  </div>\n</section>\n\n<main>\n  <div class=\"sec-title\"><h2>办公备课工具</h2><span>本站直达 · 浏览器就地转换，文件不上传服务器</span></div>\n  <div class=\"grid\">\n    <a class=\"tool rise d1\" href=\"/pdf\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M7 3h8l4 4v14H7z\"/><path d=\"M15 3v4h4M9 13h6M9 17h4\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>PDF 转换</h3>\n      <p>图片合成 PDF、PDF 拆图片、PDF 提取 Word/Excel——浏览器就地转换，文件不上传服务器，保密免费。</p>\n      <div class=\"go\">打开 <em>→</em><b>/pdf</b></div>\n    </a>\n    <a class=\"tool rise d2\" href=\"/wj\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4\"/><path d=\"M4 21h16\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>羊里中心小学文件分享站</h3>\n      <p>教师课件、资料、大文件的校园内分享通道：上传即得提取码，同事与家长凭码自取，到期自动清理。</p>\n      <div class=\"go\">打开 <em>→</em><b>/wj</b></div>\n    </a>\n    <a class=\"tool rise d3\" href=\"/fy\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 5h8M8 3v2m4 0c-1 4-4 7-8 8m2-6c1 3 4 6 8 8\"/><path d=\"M14 21l4-9 4 9m-6.5-3h5\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>WorkBuddy 智能翻译</h3>\n      <p>中英日韩等 20 种语言 AI 互译，自动识别语种——备课素材、外文资料随手翻。</p>\n      <div class=\"go\">打开 <em>→</em><b>/fy</b></div>\n    </a>\n    <a class=\"tool rise d1\" href=\"/webp\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"M21 15l-5-5-9 9\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>图片转 WebP</h3>\n      <p>PNG/JPG 批量转 WebP，课件配图体积减半，本机转换零上传，附看图软件下载。</p>\n      <div class=\"go\">打开 <em>→</em><b>/webp</b></div>\n    </div>\n  </a>\n\n  <div class=\"sec-title\"><h2>校园教学应用</h2><span>课堂实际在用</span></div>\n  <div class=\"grid\">\n    <a class=\"tool rise d1\" href=\"/sports/\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 6h16M4 12h16M4 18h10\"/><path d=\"M17 15l2 2 4-4\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>运动会管理系统</h3>\n      <p>报名、计分、汇总、归档全自动——羊里中心小学专属部署，2027 年春季运动会实战目标。</p>\n      <div class=\"go\">打开 <em>→</em><b>/sports/</b></div>\n    </a>\n    <a class=\"tool rise d3\" href=\"/exam\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 2h9l5 5v15H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z\"/><path d=\"M9 13l2 2 4-4M9 8h6\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>活试卷 · 互动订正</h3>\n      <p>三年级 Unit1-3 单元卷搬上大屏：学生作答自动判分，老师讲评点选揭晓、撒彩带、抢答计时，听力录音在线放。</p>\n      <div class=\"go\">打开 <em>→</em><b>/exam</b></div>\n    </a>\n    <a class=\"tool rise d3\" href=\"/so\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"M21 21l-4.3-4.3\"/></svg></div>\n        <span class=\"tag on\">已上线</span>\n      </div>\n      <h3>教学资源搜索</h3>\n      <p>备课一站直达：课件 PPT、教案 doc、成绩表格 excel 全能搜，教习网、学科网、百度文库优质资源直达；另有网盘资源、图片搜索。</p>\n      <div class=\"go\">打开 <em>→</em><b>/so</b></div>\n    </a>\n    <div class=\"tool building d2\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 19V5a2 2 0 0 1 2-2h13v18H6a2 2 0 0 1-2-2z\"/><path d=\"M9 7h6M9 11h6\"/></svg></div>\n        <span class=\"tag building\">待上线</span>\n      </div>\n      <h3>在线教育资源站</h3>\n      <p>课件下载、儿童成长故事、学习编程、科技启智思维等 20 余个教育栏目，学生与家长随时访问。</p>\n      <div class=\"go\">待上线 · 敬请期待</div>\n    </div>\n    <div class=\"tool building d4\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3v12m0 0l-4-4m4 4l4-4\"/><path d=\"M4 21h16\"/></svg></div>\n        <span class=\"tag on\">待上线</span>\n      </div>\n      <h3>信息科技课件与练习</h3>\n      <p>小学信息科技课件、单元练习卷等教学资源，AI 辅助制作，课堂实际使用中。</p>\n      <div class=\"go\">待上线 · 敬请期待</div>\n    </div>\n  </div>\n\n  <div class=\"sec-title\"><h2>教师应用成果</h2><span>老师们用 WorkBuddy 等多种人工智能工具亲手做出来的</span></div>\n  <div class=\"grid\">\n    <a class=\"tool rise d1\" href=\"/kejian/\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><rect x=\"3\" y=\"4\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 21h8M12 17v4\"/></svg></div><span class=\"tag on\">已上线</span></div>\n      <h3>AI 辅助课件制作</h3>\n      <p>四年级《记录时间学问大》：教师主导 + AI 辅助的双版课件工作流。课件、学案随时下载。</p>\n      <div class=\"go\">进入工具 <em>→</em><b>/kejian</b></div>\n    </a>\n    <div class=\"tool building rise d2\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M13 2L3 14h7l-1 8 10-12h-7z\"/></svg></div><span class=\"tag on\">待上线</span></div>\n      <h3>乡村教师 AI 办公工作流</h3>\n      <p>网站、表格、文稿三大场景：AI 让乡村教师日常提效十倍。</p>\n      <div class=\"go\">待上线 · 敬请期待</div>\n    </div>\n    <div class=\"tool building rise d3\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M4 4h16v14H4z\"/><path d=\"M4 9h16M9 4v14\"/></svg></div><span class=\"tag on\">待上线</span></div>\n      <h3>AI 辅助教学设计</h3>\n      <p>五年级《奖品数量好计算》：课标四维素养逐条落实的 AI 备课模板。</p>\n      <div class=\"go\">待上线 · 敬请期待</div>\n    </div>\n    <div class=\"tool building rise d1\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/></svg></div><span class=\"tag on\">待上线</span></div>\n      <h3>AI 辅助命题</h3>\n      <p>五年级第二单元练习卷：30 分钟出卷，难度梯度可控，附答案。</p>\n      <div class=\"go\">待上线 · 敬请期待</div>\n    </div>\n    <div class=\"tool building rise d2\">\n      <div class=\"t-top\"><div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/></svg></div><span class=\"tag on\">待上线</span></div>\n      <h3>AI 辅助教研成果整理</h3>\n      <p>教研组工作报告 + 16 页汇报文稿：一次整理、两种形态输出。</p>\n      <div class=\"go\">待上线 · 敬请期待</div>\n    </div>\n  </div>\n  <div class=\"sec-title\"><h2>课题研究</h2><span>AI 赋能乡村教育</span></div>\n  <div class=\"grid\">\n    <a class=\"tool rise d1\" href=\"/kt/\" target=\"_blank\" rel=\"noopener\">\n      <div class=\"t-top\">\n        <div class=\"icon-box\"><svg viewBox=\"0 0 24 24\"><path d=\"M12 3l9 5-9 5-9-5z\"/><path d=\"M3 13l9 5 9-5\"/><path d=\"M3 18l9 5 9-5\" opacity=\".45\"/></svg></div>\n        <span class=\"tag on\">申报中</span>\n      </div>\n      <h3>区级课题研究专栏</h3>\n      <p>《人工智能赋能乡村小学教师办公提效的实践研究》：课题简介、研究动态、成果展示——本平台正是课题的实践载体与成果网站。</p>\n      <div class=\"go\">进入专栏 <em>→</em><b>/kt/</b></div>\n    </a>\n  </div>\n</main>\n\n<footer>\n  <div class=\"foot-in\">\n    <p class=\"foot-note\"><b>羊里中心小学人工智能应用平台</b><br>\n    AI 时代，乡村学校的课堂也能有星辰大海 ✦</p>\n  </div>\n</footer>\n</body>\n</html>\n";
