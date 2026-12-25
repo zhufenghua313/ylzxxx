@@ -3035,9 +3035,82 @@ window.addEventListener("pagehide", function(){
       : new Response("all upstreams failed", { status: 502 });
 };
 
+const __VISIT_JS = "(function(){var s=document.currentScript;if(!s)return;var t=s.getAttribute(\"data-vt\")||\"home\",sum=t===\"home\"?1:0;\nfetch(\"/__visit\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({t:t,sum:sum})}).then(function(r){return r.json()}).then(function(d){\nvar e=document.createElement(\"div\");e.style.cssText=\"text-align:center;font-size:12.5px;opacity:.6;padding:8px 0 12px\";\ne.textContent=sum?(\"📊 平台累计浏览 \"+d.total+\" 次 · 本页 \"+d.pv+\" 次\"):(\"📊 本工具浏览 \"+d.pv+\" 次 · 访客 \"+d.uv+\" 人\");\ndocument.body.appendChild(e);}).catch(function(){})})();";
+/* ═══【2026-12-25 浏览量统计】站内工具页 PV/UV + 地区分布（ylzxxx 不计）═══ */
+const VISIT_TOOLS = ["home","share","ip","pdf","platform","fy","webp","sp","gh","station","about","portal","apps"];
+function __visitTool(p) {
+  if (p === "/" || p === "/index.html") return "home";
+  if (p === "/share" || p.startsWith("/share/")) return "share";
+  if (p === "/fy" || p === "/fy/" || p.startsWith("/fy/")) return "fy";
+  if (p === "/pdf" || p === "/pdf/" || p.startsWith("/pdf/")) return "pdf";
+  if (p === "/webp" || p === "/webp/" || p.startsWith("/webp/")) return "webp";
+  if (p === "/sp" || p === "/sp/" || p.startsWith("/sp/")) return "sp";
+  if (p.startsWith("/apps/ip")) return "ip";
+  if (p.startsWith("/apps/platform")) return "platform";
+  if (p.startsWith("/apps/station-admin")) return "station";
+  if (p.startsWith("/apps/github")) return "gh";
+  if (p === "/about" || p === "/about.html") return "about";
+  if (p === "/portal" || p === "/portal/") return "portal";
+  if (p.startsWith("/apps/")) return "apps";
+  return null;
+}
+async function __visitHandle(request, env) {
+  const H = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" };
+  const __u = new URL(request.url);
+  const __cf = request.cf || {};
+  const __rk = "r:" + (__cf.country || "未知") + "|" + (__cf.region || "?") + "|" + (__cf.city || "?");
+  const __urk = "ur:" + (__cf.country || "未知") + "|" + (__cf.region || "?");
+  if (request.method === "POST") {
+    let t = "", sum = 0;
+    try { const j = await request.json(); t = String(j.t || ""); sum = j.sum ? 1 : 0; } catch (e) {}
+    if (!t || VISIT_TOOLS.indexOf(t) < 0) return new Response('{"err":"bad tool"}', { status: 400, headers: H });
+    let pv = 0, uv = 0, total = 0;
+    try {
+      pv = (parseInt(await env.TL_CONFIG.get("v:" + t)) || 0) + 1;
+      await env.TL_CONFIG.put("v:" + t, String(pv));
+      const rc = (parseInt(await env.TL_CONFIG.get(__rk)) || 0) + 1;
+      await env.TL_CONFIG.put(__rk, String(rc));
+      const __ck = request.headers.get("Cookie") || "";
+      if (__ck.indexOf("__vued=1") < 0) {
+        uv = (parseInt(await env.TL_CONFIG.get("u:" + t)) || 0) + 1;
+        await env.TL_CONFIG.put("u:" + t, String(uv));
+        const urc = (parseInt(await env.TL_CONFIG.get(__urk)) || 0) + 1;
+        await env.TL_CONFIG.put(__urk, String(urc));
+      }
+      if (sum) {
+        for (const tt of VISIT_TOOLS) total += parseInt(await env.TL_CONFIG.get("v:" + tt)) || 0;
+      }
+    } catch (e) {}
+    const HH = new Headers(H);
+    if (uv > 0) HH.append("Set-Cookie", "__vued=1; Path=/; Max-Age=31536000; SameSite=Lax; Secure");
+    return new Response(JSON.stringify({ pv: pv, uv: uv, total: total }), { headers: HH });
+  }
+  /* GET ?report=1&k=口令 → 站长专属报告（工具 PV/UV + 地区分布） */
+  if (__u.searchParams.get("report") === "1") {
+    if (__u.searchParams.get("k") !== (env.SPORTS_PASSWORD || "")) return new Response('{"err":"bad key"}', { status: 403, headers: H });
+    const out = { tools: {}, regions: {}, uvRegions: {}, total: 0 };
+    for (const pre of ["v:", "u:", "r:", "ur:"]) {
+      let done = false, cursor = undefined;
+      while (!done) {
+        const __l = await env.TL_CONFIG.list({ prefix: pre, cursor: cursor });
+        for (const kk of __l.keys) {
+          const val = parseInt(await env.TL_CONFIG.get(kk.name)) || 0;
+          if (pre === "v:") { const tk = kk.name.slice(2); out.tools[tk] = { pv: val }; out.total += val; }
+          else if (pre === "u:") { const tk = kk.name.slice(2); if (out.tools[tk]) out.tools[tk].uv = val; }
+          else if (pre === "r:") out.regions[kk.name.slice(2)] = val;
+          else out.uvRegions[kk.name.slice(3)] = val;
+        }
+        if (__l.list_complete || !__l.cursor) done = true; else cursor = __l.cursor;
+      }
+    }
+    return new Response(JSON.stringify(out), { headers: H });
+  }
+  return new Response('{"err":"nothing"}', { status: 400, headers: H });
+}
 export default {
   async fetch(request, env, ctx) {
     const __u = new URL(request.url);
+    if (__u.pathname === "/__visit") { try { return await __visitHandle(request, env); } catch (e) {} }
     if (__u.hostname === "ylzxxx.efcc.cc") {
       const p = __u.pathname;
       if (p === "/" || p === "/index") {
@@ -3239,11 +3312,28 @@ export default {
       return __resp;
     }
     const resp = await __fetchInner(request, env, ctx);
+    /* 【2026-12-25 浏览量统计】tl.efcc.cc 站内工具页注入页脚计数脚本（不含数字，缓存无碍） */
+    try {
+      const __vct = resp.headers.get("Content-Type") || "";
+      if (request.method === "GET" && resp.status === 200 && __vct.includes("text/html")) {
+        const __vk = __visitTool(__u.pathname);
+        if (__vk && !__u.searchParams.get("__novt")) {
+          let __vh = await resp.text();
+          if (__vh.includes("</body>") && __vh.indexOf("data-vt") < 0) {
+            const __sum = __vk === "home" ? 1 : 0;
+            const __vjs = '<script data-vt="' + __vk + '">' + __VISIT_JS + '</script>';
+            __vh = __vh.replace("</body>", __vjs + "</body>");
+            const __vh2 = new Headers(resp.headers);
+            __vh2.delete("Content-Length");
+            return new Response(__vh, { status: resp.status, headers: __vh2 });
+          }
+        }
+      }
+    } catch (e) {}
     if (ctx && ctx.__revive) {
       const h = new Headers(resp.headers);
       h.append("Set-Cookie", ctx.__revive);
       h.append("Set-Cookie", "sports_revive2=; Path=/; Max-Age=0; HttpOnly; Secure; SameSite=Lax");
-      return new Response(resp.body, { status: resp.status, headers: h });
     }
     return resp;
   },
