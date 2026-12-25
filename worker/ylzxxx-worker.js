@@ -3035,7 +3035,7 @@ window.addEventListener("pagehide", function(){
       : new Response("all upstreams failed", { status: 502 });
 };
 
-const __VISIT_JS = "(function(){var s=document.currentScript;if(!s)return;var t=s.getAttribute(\"data-vt\")||\"home\",sum=t===\"home\"?1:0;\nfetch(\"/__visit\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({t:t,sum:sum})}).then(function(r){return r.json()}).then(function(d){\nvar e=document.createElement(\"div\");e.style.cssText=\"text-align:center;font-size:12.5px;opacity:.6;padding:8px 0 12px\";\ne.textContent=sum?(\"📊 平台累计浏览 \"+d.total+\" 次 · 本页 \"+d.pv+\" 次\"):(\"📊 本工具浏览 \"+d.pv+\" 次 · 访客 \"+d.uv+\" 人\");\ndocument.body.appendChild(e);}).catch(function(){})})();";
+const __VISIT_JS = "(function(){var s=document.currentScript;if(!s)return;var t=s.getAttribute(\"data-vt\")||\"home\",sum=t===\"home\"?1:0;\nfetch(\"/__visit\",{method:\"POST\",headers:{\"Content-Type\":\"application/json\"},body:JSON.stringify({t:t,sum:sum})}).then(function(r){return r.json()}).then(function(d){\nvar e=document.createElement(\"div\");e.style.cssText=\"position:fixed;left:0;right:0;bottom:5px;z-index:50;pointer-events:none;text-align:center;font-size:12.5px;opacity:.62\";\ne.textContent=sum?(\"📊 平台累计浏览 \"+d.total+\" 次 · 本页 \"+d.pv+\" 次\"):(\"📊 本工具浏览 \"+d.pv+\" 次 · 访客 \"+d.uv+\" 人\");\ndocument.body.appendChild(e);}).catch(function(){})})();";
 /* ═══【2026-12-25 浏览量统计】站内工具页 PV/UV + 地区分布（ylzxxx 不计）═══ */
 const VISIT_TOOLS = ["home","share","ip","pdf","platform","fy","webp","sp","gh","station","about","portal","apps"];
 function __visitTool(p) {
@@ -3076,6 +3076,8 @@ async function __visitHandle(request, env) {
         await env.TL_CONFIG.put("u:" + t, String(uv));
         const urc = (parseInt(await env.TL_CONFIG.get(__urk)) || 0) + 1;
         await env.TL_CONFIG.put(__urk, String(urc));
+      } else {
+        uv = parseInt(await env.TL_CONFIG.get("u:" + t)) || 0;
       }
       if (sum) {
         for (const tt of VISIT_TOOLS) total += parseInt(await env.TL_CONFIG.get("v:" + tt)) || 0;
